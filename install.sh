@@ -2,13 +2,13 @@
 # VortexMC installer for Linux. Installs the system libraries the AppImage uses, downloads the latest release and adds
 # it to the app menu. Everything goes in your home folder; sudo is used only for the distribution packages.
 #
-#   curl -fsSL https://raw.githubusercontent.com/PABLO-EXT0/VortexMC/main/install.sh | bash
+#   curl -fsSL https://vortexmc.space/install.sh | bash
 #   ... | bash -s -- --uninstall        remove VortexMC (your instances and worlds in ~/.local/share/vortexmc stay)
 #
 # VORTEXMC_APPIMAGE=/path/to/file.AppImage installs a local file instead of downloading (for testing a build).
 set -euo pipefail
 
-REPO="PABLO-EXT0/VortexMC"
+REPO="PABLO-EXT0/VortexMC-releases"
 BIN_DIR="$HOME/.local/bin"
 APPIMAGE="$BIN_DIR/VortexMC.AppImage"
 DESKTOP="$HOME/.local/share/applications/vortexmc.desktop"
