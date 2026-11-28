@@ -7,7 +7,7 @@ const changed = () => dispatchEvent(new Event('vmc:change'));
 
 // Motion is on for everyone by default; this switch turns it off and remembers the choice.
 const motion = $('motion');
-const label = () => { motion.textContent = calm() ? 'Motion off' : 'Motion on'; motion.setAttribute('aria-pressed', String(!calm())); };
+const label = () => { motion.textContent = calm() ? 'Motion off' : 'Motion on'; };
 motion.addEventListener('click', () => {
   root.classList.toggle('calm');
   try { localStorage.setItem('vmc-motion', calm() ? 'calm' : 'full'); } catch (e) {}
@@ -56,7 +56,7 @@ function tilt() {
     let rx = over ? -((py - box.top) / box.height - .5) * 7 : 0, ry = over ? ((px - box.left) / box.width - .5) * 9 : 0, s = 1;
     if (el.dataset.tilt === 'scroll') {
       const p = Math.max(0, Math.min(1, (r.top + r.height * .1) / (innerHeight * .85)));
-      rx += p * 28; s = 1 - p * .12; ry *= .5; rx *= 1;
+      rx += p * 28; s = 1 - p * .12; ry *= .5;
     }
     el.style.transform = `perspective(1600px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${s.toFixed(3)})`;
   }

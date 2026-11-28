@@ -289,6 +289,8 @@ addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY;
 for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, e => { if (e.pointerType !== 'mouse') mouse = {x: -1e5, y: -1e5}; });
 document.addEventListener('mouseleave', () => mouse = {x: -1e5, y: -1e5});
 addEventListener('vmc:change', () => { calm = root.classList.contains('calm'); request(); });
+// with motion off nothing redraws by itself, so follow layout changes (fonts arriving, an answer opening)
+new ResizeObserver(request).observe(document.querySelector('main'));
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; flat(); });
 canvas.addEventListener('webglcontextrestored', () => { setup(); root.classList.remove('nogl'); request(); });
 try { setup(); resize(); } catch (err) { console.warn('VortexMC blocks are off:', err.message); flat(); }
