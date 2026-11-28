@@ -58,9 +58,9 @@ h3{font-size:22px;line-height:1.25;font-weight:650;margin-bottom:8px}
 
 /* layout: .slot is where the blocks gather; vortex.js follows its box, so CSS alone places every shape */
 section{max-width:var(--max);margin:auto;padding:0 var(--pad)}
-.fallback{display:none;width:70%;height:70%;fill:var(--accent)}
-.nogl .fallback{display:block}
-.nogl #vortex{display:none}
+.slot canvas{display:none;width:min(80%,420px);height:auto;aspect-ratio:1}
+.nogl .slot canvas{display:block}
+.nogl #vortex,.nogl .stage .slot{display:none}
 
 .hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:24px;padding-top:80px;padding-bottom:32px}
 .hero .copy{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;justify-items:start}

@@ -4,7 +4,6 @@
 'use strict';
 const root = document.documentElement, canvas = document.getElementById('vortex');
 const gl = canvas.getContext('webgl2', {antialias: true, alpha: true});
-if (!gl) { root.classList.add('nogl'); return; }
 
 /* ---------- shapes: drawn on a small 2D canvas, one block per filled cell ---------- */
 const GRID = 34;
@@ -49,6 +48,20 @@ function shape(name) {
   pts.sort((p, q) => Math.atan2(p[1], p[0]) - Math.atan2(q[1], q[0]) || p[2] - q[2]);
   return (cache[name] = pts);
 }
+
+/* ---------- without WebGL: the same shapes as flat block art, one still picture per slot ---------- */
+function flat() {
+  root.classList.add('nogl');
+  for (const s of document.querySelectorAll('.slot[data-shape]')) {
+    const c = s.querySelector('canvas') || s.appendChild(document.createElement('canvas')), g = c.getContext('2d');
+    c.width = c.height = GRID * 12; g.clearRect(0, 0, c.width, c.height);
+    for (const [x, y, z] of shape(s.dataset.shape)) {
+      if (z !== .5) continue;
+      g.fillStyle = `hsl(${28 + (x + y + 34) / 4} 92% ${48 + (x + y) / 6}%)`; g.fillRect((x + GRID / 2 - .5) * 12, (y + GRID / 2 - .5) * 12, 11, 11);
+    }
+  }
+}
+if (!gl) { flat(); addEventListener('vmc:change', flat); return; }
 
 /* ---------- particles ---------- */
 const SHAPE_MAX = Math.max(...Object.keys(DRAW).map(n => shape(n).length));
@@ -276,7 +289,7 @@ addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY;
 for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, e => { if (e.pointerType !== 'mouse') mouse = {x: -1e5, y: -1e5}; });
 document.addEventListener('mouseleave', () => mouse = {x: -1e5, y: -1e5});
 addEventListener('vmc:change', () => { calm = root.classList.contains('calm'); request(); });
-canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; root.classList.add('nogl'); });
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; flat(); });
 canvas.addEventListener('webglcontextrestored', () => { setup(); root.classList.remove('nogl'); request(); });
-try { setup(); resize(); } catch (err) { console.warn('VortexMC blocks are off:', err.message); root.classList.add('nogl'); }
+try { setup(); resize(); } catch (err) { console.warn('VortexMC blocks are off:', err.message); flat(); }
 })();
