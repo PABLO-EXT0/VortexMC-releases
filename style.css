@@ -128,6 +128,16 @@ details[open] summary::after{transform:rotate(45deg)}
 details::details-content{height:0;overflow:clip;transition:height .35s var(--ease),content-visibility .35s allow-discrete}
 details[open]::details-content{height:auto}
 details p{color:var(--text-2);padding-bottom:22px;max-width:60ch}
+.faq h3{margin:48px 0 8px;color:var(--accent-2)}
+details .cmd{margin:-8px 0 22px;padding:14px 18px}
+
+/* flatpak.html: one reading column with the site's header, headings, command boxes and footer */
+.doc{max-width:760px;margin:auto;padding:120px var(--pad) 72px;display:grid;gap:48px}
+.doc>div{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;justify-items:start}
+.doc h1{font-size:clamp(40px,6vw,72px)}
+.doc h2{font-size:clamp(26px,3vw,34px)}
+.doc .cmd{width:100%;margin:0}
+.doc p{color:var(--text-2)}
 
 .join{min-height:100svh;display:grid;justify-items:center;align-content:center;gap:24px;text-align:center;padding-top:100px;padding-bottom:80px}
 .join .slot{width:min(100%,560px);height:min(46vh,440px);display:grid;place-items:center}
