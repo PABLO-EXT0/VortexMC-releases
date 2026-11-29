@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The VortexMC logo built from blocks, with the words Every loader. One vortex.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"VortexMC","url":"https://vortexmc.space/"},{"@type":"SoftwareApplication","name":"VortexMC","url":"https://vortexmc.space/","description":"VortexMC is a free Minecraft launcher for Windows and Linux with Fabric, Quilt, Forge, NeoForge and Horizon support.","applicationCategory":"GameApplication","operatingSystem":"Windows, Linux","softwareVersion":"1.1.1","screenshot":"https://vortexmc.space/img/home-dark.webp","downloadUrl":"https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"VortexMC","url":"https://vortexmc.space/"},{"@type":"SoftwareApplication","name":"VortexMC","url":"https://vortexmc.space/","description":"VortexMC is a free Minecraft launcher for Windows and Linux with Fabric, Quilt, Forge, NeoForge and Horizon support.","applicationCategory":"GameApplication","operatingSystem":"Windows, Linux","softwareVersion":"1.2.0","screenshot":"https://vortexmc.space/img/home-dark.webp","downloadUrl":"https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
 <meta name="theme-color" content="#060d12">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="img/icon.svg">
@@ -163,7 +163,7 @@ try{if(localStorage.getItem('vmc-motion')==='calm')document.documentElement.clas
   <section class="scene flip" id="install" data-scene>
     <div class="copy">
       <h2 data-reveal>Get VortexMC</h2>
-      <p class="lead" data-reveal>The latest release is 1.1.1, downloaded from the GitHub releases page. No Java needed.</p>
+      <p class="lead" data-reveal>The latest release is 1.2.0, downloaded from the GitHub releases page. No Java needed.</p>
       <div class="os" data-reveal>
         <div>
           <h3>Windows</h3>
@@ -172,8 +172,8 @@ try{if(localStorage.getItem('vmc-motion')==='calm')document.documentElement.clas
         </div>
         <div>
           <h3>Linux</h3>
-          <p class="meta" id="file-linux">AppImage or portable zip, x86_64</p>
-          <div class="btns"><a class="btn go" id="dl-linux" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest">Linux AppImage</a><a class="more" id="zip-linux" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest">Portable zip</a></div>
+          <p class="meta" id="file-linux">AppImage or portable tar.gz, x86_64</p>
+          <div class="btns"><a class="btn go" id="dl-linux" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest">Linux AppImage</a><a class="more" id="zip-linux" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest">Portable tar.gz</a></div>
         </div>
       </div>
       <div data-reveal>
@@ -194,8 +194,8 @@ try{if(localStorage.getItem('vmc-motion')==='calm')document.documentElement.clas
         <h3>Requirements</h3>
         <ul class="plain">
           <li>VortexMC downloads the right Java for each Minecraft version</li>
-          <li>Windows: Microsoft Edge WebView2, already on current Windows 10 and 11</li>
-          <li>Linux: GTK and WebKitGTK (on Debian and Ubuntu usually <code>python3-gi</code> and <code>gir1.2-webkit2-4.1</code>), and FUSE 2 for the AppImage</li>
+          <li>Windows 10 or 11</li>
+          <li>Linux: Wayland or X11 and the usual system fonts, and FUSE 2 for the AppImage</li>
           <li>macOS is not officially supported yet</li>
         </ul>
       </div>
@@ -226,7 +226,7 @@ try{if(localStorage.getItem('vmc-motion')==='calm')document.documentElement.clas
       <h2 data-reveal>Quick answers</h2>
       <div class="faq" data-reveal>
         <details name="faq"><summary>Is VortexMC free?</summary><p>Yes. It is free to download and it has no telemetry.</p></details>
-        <details name="faq"><summary>Which systems does it run on?</summary><p>Windows and Linux. On Windows you can use the installer or a portable zip. On Linux there is an AppImage and a portable zip.</p></details>
+        <details name="faq"><summary>Which systems does it run on?</summary><p>Windows and Linux. On Windows you can use the installer or a portable zip. On Linux there is an AppImage and a portable tar.gz.</p></details>
         <details name="faq"><summary>Do I need a Microsoft account?</summary><p>You can sign in with Microsoft or use an offline profile. You must own Minecraft and accept the Minecraft EULA to play online.</p></details>
         <details name="faq"><summary>Do Java mods work on Horizon?</summary><p>Not for now. Java mods do not run on Horizon, multiplayer is offline-only, and Horizon support is unofficial and experimental.</p></details>
         <details name="faq"><summary>Are updates safe?</summary><p>Updates are signed with Ed25519 and checked against their hash before they are installed.</p></details>

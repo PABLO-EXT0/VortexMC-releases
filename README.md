@@ -18,7 +18,7 @@ A modern, fast, secure Minecraft launcher for Windows and Linux, vibecoded for y
 ## Features
 
 ### Launcher
-- Desktop app with a Python backend and a fast HTML/CSS/JS interface
+- Native desktop app written in Rust
 - Create instances for any Minecraft version, with live console output and one-click launch
 - Automatic Java detection and download for each Minecraft version
 - Parallel, resumable downloads with hash verification and a shared asset and library cache
@@ -89,8 +89,8 @@ macOS is not officially supported yet.
 
 **Requirements**
 - You do not need to install Java. VortexMC downloads the right one for each Minecraft version.
-- Windows: the Microsoft Edge WebView2 runtime (already present on current Windows 10 and 11).
-- Linux: GTK and WebKitGTK for the app window. On Debian and Ubuntu that is usually `python3-gi` and `gir1.2-webkit2-4.1`; package names vary by distribution.
+- Windows 10 or 11.
+- Linux: Wayland or X11 and the usual system fonts, and FUSE 2 for the AppImage.
 
 ## Getting started
 
