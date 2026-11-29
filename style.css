@@ -115,6 +115,7 @@ picture{display:block}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:7px;background:var(--surface-2);box-shadow:0 4px 0 #02070a,inset 0 1px 0 #ffffff1f;font:700 18px var(--display);color:var(--accent-2)}
 .plain{list-style:none}
 .plain li{padding:10px 0;border-top:1px solid var(--line);color:var(--text-2)}
+.scene .copy>div:has(>.plain){width:100%}
 .note{border-left:3px solid var(--accent);padding-left:20px;color:var(--text-2)}
 .note h3{color:var(--text)}
 
