@@ -177,8 +177,12 @@ try{if(localStorage.getItem('vmc-motion')==='calm')document.documentElement.clas
         </div>
       </div>
       <div data-reveal>
-        <h3>Linux in one command</h3>
-        <div class="cmd"><code id="cmd">curl -fsSL https://vortexmc.space/install.sh | bash</code><button type="button" id="copy" class="chip">Copy</button></div>
+        <h3>Install in one command</h3>
+        <p class="meta">Windows, in PowerShell</p>
+        <div class="cmd"><code>irm https://vortexmc.space/install.ps1 | iex</code><button type="button" class="chip copy" aria-label="Copy the Windows command">Copy</button></div>
+        <p class="meta">Downloads the latest installer and runs it. Nothing else is needed. <a href="install.ps1">Read the script</a></p>
+        <p class="meta">Linux, in a terminal</p>
+        <div class="cmd"><code>curl -fsSL https://vortexmc.space/install.sh | bash</code><button type="button" class="chip copy" aria-label="Copy the Linux command">Copy</button></div>
         <p class="meta">Installs the system libraries (asks for sudo), downloads the latest AppImage into your home folder and adds it to the app menu. <a href="install.sh">Read the script</a></p>
       </div>
       <div data-reveal>

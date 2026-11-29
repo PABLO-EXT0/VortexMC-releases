@@ -68,12 +68,12 @@ addEventListener('resize', queue);
 bar.classList.toggle('solid', scrollY > 24);
 label(); tilt();
 
-const copy = $('copy');
-copy.addEventListener('click', () => {
+document.querySelectorAll('button.copy').forEach(copy => copy.addEventListener('click', () => {
+  const code = copy.previousElementSibling;
   const done = text => { copy.textContent = text; setTimeout(() => copy.textContent = 'Copy', 2000); };
-  const select = () => { getSelection().selectAllChildren($('cmd')); done('Selected'); };
-  navigator.clipboard ? navigator.clipboard.writeText($('cmd').textContent).then(() => done('Copied'), select) : select();
-});
+  const select = () => { getSelection().selectAllChildren(code); done('Selected'); };
+  navigator.clipboard ? navigator.clipboard.writeText(code.textContent).then(() => done('Copied'), select) : select();
+}));
 })();
 
 // Downloads: ask GitHub for the newest release and point each link at the right file. Remembers the last good
