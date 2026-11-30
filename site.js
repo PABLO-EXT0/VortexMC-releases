@@ -87,11 +87,12 @@ document.querySelectorAll('button.copy').forEach(copy => copy.addEventListener('
     for(const r of rels){
       if(r.draft)continue;
       const d={};for(const k in KINDS)d[k]=pick(r.assets||[],KINDS[k]);
-      if(d.win||d.linux)return d;
+      if(d.win||d.linux){d.ver=String(r.tag_name||'').replace(/^v/,'');return d}
     }
     return null;
   }
   function apply(d){
+    if(d.ver){$('ver-shot').textContent=' '+d.ver;$('ver-lead').textContent=', '+d.ver+','}
     for(const k of ['win','linux']){
       if(d[k]){$('dl-'+k).href=d[k].url;$('file-'+k).textContent=d[k].name+' · '+d[k].mb+' MB'}
       if(d['zip-'+k])$('zip-'+k).href=d['zip-'+k].url;

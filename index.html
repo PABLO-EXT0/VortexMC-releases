@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The VortexMC logo built from blocks, with the words Every loader. One vortex.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"VortexMC","url":"https://vortexmc.space/"},{"@type":"SoftwareApplication","name":"VortexMC","url":"https://vortexmc.space/","description":"VortexMC is a free Minecraft launcher for Windows and Linux with Fabric, Quilt, Forge, NeoForge and Horizon support.","applicationCategory":"GameApplication","operatingSystem":"Windows, Linux","softwareVersion":"1.2.1","screenshot":"https://vortexmc.space/img/home-dark.webp","downloadUrl":"https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"VortexMC","url":"https://vortexmc.space/"},{"@type":"SoftwareApplication","name":"VortexMC","url":"https://vortexmc.space/","description":"VortexMC is a free Minecraft launcher for Windows and Linux with Fabric, Quilt, Forge, NeoForge and Horizon support.","applicationCategory":"GameApplication","operatingSystem":"Windows, Linux","screenshot":"https://vortexmc.space/img/home-dark.webp","downloadUrl":"https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
 <meta name="theme-color" content="#060d12">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="img/icon.svg">
@@ -72,7 +72,7 @@ try{if(localStorage.getItem('vmc-motion')==='calm')document.documentElement.clas
         <source media="(max-width:600px)" srcset="img/home-dark-narrow.webp?v=2" width="752" height="654">
         <img src="img/home-dark.webp?v=2" width="1484" height="818" alt="VortexMC home screen: the last played Horizon instance with a Launch button, a 3D player skin, play time this week, installed mods, recent instances and what is new">
       </picture>
-      <figcaption>VortexMC 1.2.1</figcaption>
+      <figcaption>VortexMC<span id="ver-shot"></span></figcaption>
     </figure>
   </section>
 
@@ -163,7 +163,7 @@ try{if(localStorage.getItem('vmc-motion')==='calm')document.documentElement.clas
   <section class="scene flip" id="install" data-scene>
     <div class="copy">
       <h2 data-reveal>Get VortexMC</h2>
-      <p class="lead" data-reveal>The latest release is 1.2.1, downloaded from the GitHub releases page. No Java needed.</p>
+      <p class="lead" data-reveal>The latest release<span id="ver-lead"></span> is on the GitHub releases page. No Java needed.</p>
       <div class="os" data-reveal>
         <div>
           <h3>Windows</h3>
