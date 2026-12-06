@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gilt — four small apps by Pablo</title>
+<meta name="description" content="Gilt is the home of four apps by Pablo: VortexMC, Ledger, Vesper and Grabbit. A Minecraft launcher, a life organiser, a plugin-based music player and a video downloader.">
+<link rel="canonical" href="https://vortexmc.space/">
+<meta name="theme-color" content="#0E0D0B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gilt">
+<meta property="og:title" content="Gilt — four small stars, one sky">
+<meta property="og:description" content="Four apps by Pablo: VortexMC, Ledger, Vesper and Grabbit.">
+<meta property="og:url" content="https://vortexmc.space/">
+<meta property="og:image" content="https://vortexmc.space/hub/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gilt — four small stars, one sky">
+<meta name="twitter:description" content="Four apps by Pablo: VortexMC, Ledger, Vesper and Grabbit.">
+<meta name="twitter:image" content="https://vortexmc.space/hub/og.jpg">
+<script>
+// Old VortexMC anchors forward before first paint; back/forward skips the intro.
+(function () {
+  var h = location.hash;
+  if (/^#(install|features|faq|flatpak)$/.test(h)) location.replace('/vortexmc/' + h);
+  var n = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  if (n && n.type === 'back_forward') document.documentElement.classList.add('noint');
+  document.documentElement.classList.add('js');
+})();
+</script>
+<link rel="preload" href="/shared/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/shared/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/hub/hub.css">
+<script src="/shared/shell.js"></script>
+<script src="/hub/hub.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the apps</a>
+<div class="sky" aria-hidden="true"><canvas id="sky"></canvas></div>
+<div class="stage" id="stage">
+  <header class="top">
+    <a class="logo" href="/" aria-label="Gilt, home">Gilt</a>
+    <span class="hint"><span class="h-mouse">Drag to explore · Click a star to enter</span><span class="h-touch">Tap a star to enter</span></span>
+    <button type="button" class="motion-switch" data-motion-switch aria-pressed="true">Motion on</button>
+  </header>
+
+  <main id="main" class="cons">
+
+    <!-- Static fallback lines (no JS). With JS the canvas draws them. -->
+    <svg class="lines lines-d" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="20.6" y1="30" x2="47.5" y2="57"/><line x1="47.5" y1="57" x2="71.9" y2="25"/>
+      <line x1="47.5" y1="57" x2="78" y2="66"/><line x1="71.9" y1="25" x2="78" y2="66"/>
+    </svg>
+    <svg class="lines lines-n" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="16" y1="30" x2="36" y2="52"/><line x1="36" y1="52" x2="54" y2="22"/>
+      <line x1="36" y1="52" x2="66" y2="64"/><line x1="54" y1="22" x2="66" y2="64"/>
+    </svg>
+    <svg class="lines lines-m" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="12" y1="3.75" x2="24" y2="28.04"/><line x1="24" y1="28.04" x2="12" y2="52.32"/><line x1="12" y1="52.32" x2="24" y2="76.61"/>
+    </svg>
+
+    <nav aria-label="Apps">
+      <a class="star" id="s-vortex" data-k="vortex" href="/vortexmc/" draggable="false">
+        <span class="at">
+          <span class="core"><i class="halo"></i><i class="ring"></i><i class="dot"></i></span>
+          <span class="lab"><b>VortexMC</b><span>Minecraft launcher</span></span>
+          <span class="card" aria-hidden="true"><img src="/hub/vortexmc.svg" alt="" width="64" height="64" draggable="false"><span><b>VortexMC</b><span>Minecraft launcher</span><em>Enter <i>→</i></em></span></span>
+        </span>
+      </a>
+      <a class="star" id="s-ledger" data-k="ledger" href="/ledger/" draggable="false">
+        <span class="at">
+          <span class="core"><i class="halo"></i><i class="ring"></i><i class="dot"></i></span>
+          <span class="lab"><b>Ledger</b><span>Alarms, routines, budget, timers</span></span>
+          <span class="card" aria-hidden="true"><img src="/hub/ledger.svg" alt="" width="64" height="64" draggable="false"><span><b>Ledger</b><span>Alarms, routines, budget, timers</span><em>Enter <i>→</i></em></span></span>
+        </span>
+      </a>
+      <a class="star" id="s-vesper" data-k="vesper" href="/vesper/" draggable="false">
+        <span class="at">
+          <span class="core"><i class="halo"></i><i class="ring"></i><i class="dot"></i></span>
+          <span class="lab"><b>Vesper</b><span>Plugin-based music player</span></span>
+          <span class="card" aria-hidden="true"><img src="/hub/vesper.png" alt="" width="64" height="64" draggable="false"><span><b>Vesper</b><span>Plugin-based music player</span><em>Enter <i>→</i></em></span></span>
+        </span>
+      </a>
+      <a class="star" id="s-grabbit" data-k="grabbit" href="/grabbit/" draggable="false">
+        <span class="at">
+          <span class="core"><i class="halo"></i><i class="ring"></i><i class="dot"></i></span>
+          <span class="lab"><b>Grabbit</b><span>Video and playlist downloader</span></span>
+          <span class="card" aria-hidden="true"><img src="/hub/grabbit.png" alt="" width="64" height="64" draggable="false"><span><b>Grabbit</b><span>Video and playlist downloader</span><em>Enter <i>→</i></em></span></span>
+        </span>
+      </a>
+    </nav>
+  </main>
+
+  <div class="title">
+    <h1><span class="t1">Four small stars.</span> <em class="t2">One sky.</em></h1>
+    <p class="sub">Apps by Pablo — launcher, ledger, player, downloader.</p>
+  </div>
+</div>
+<div class="bloom" id="bloom" aria-hidden="true"></div>
+<div class="veil" id="veil" aria-hidden="true"></div>
+</body>
+</html>

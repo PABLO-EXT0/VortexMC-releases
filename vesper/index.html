@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vesper: a music player you extend</title>
+<meta name="description" content="Vesper is a music player built on plugins for catalogs, streams and lyrics, with a 5-band equaliser, offline downloads and sync. For Windows, Linux and Android. By Pablo.">
+<link rel="canonical" href="https://vortexmc.space/vesper/">
+<meta name="theme-color" content="#0E0D0B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gilt">
+<meta property="og:title" content="Vesper: a music player you extend">
+<meta property="og:description" content="Plugins for catalogs, streams and lyrics. Equaliser, offline downloads, sync. Windows, Linux and Android.">
+<meta property="og:url" content="https://vortexmc.space/vesper/">
+<meta property="og:image" content="https://vortexmc.space/vesper/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vortexmc.space/vesper/og.jpg">
+<link rel="icon" type="image/webp" href="/vesper/img/icon.webp">
+<link rel="apple-touch-icon" href="/vesper/img/apple-touch-icon.png">
+<link rel="preload" href="/shared/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/shared/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/vesper/vesper.css">
+<script src="/shared/shell.js"></script>
+<script src="/shared/downloads.js" defer></script>
+<script src="/vesper/strings.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vesper","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, Linux, Android","description":"A music player built on plugins for catalogs, stream resolvers and lyrics, with an equaliser, offline downloads and sync.","url":"https://vortexmc.space/vesper/","image":"https://vortexmc.space/vesper/og.jpg","author":{"@type":"Person","name":"Pablo"},"downloadUrl":"https://github.com/PABLO-EXT0/agmusic/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="strings" aria-hidden="true"></canvas>
+<header class="site-header"><div class="wrap">
+  <a class="wordmark" href="/">Gilt</a>
+  <nav aria-label="Apps">
+    <a href="/vortexmc/">VortexMC</a>
+    <a href="/ledger/">Ledger</a>
+    <a href="/vesper/" aria-current="page">Vesper</a>
+    <a href="/grabbit/">Grabbit</a>
+  </nav>
+  <button type="button" class="motion-switch" data-motion-switch aria-pressed="true">Motion on</button>
+</div></header>
+
+<main id="main" data-repo="PABLO-EXT0/agmusic">
+
+<section class="hero">
+  <div class="slot" data-shape="v" aria-hidden="true"></div>
+  <div class="wrap hero-copy">
+    <div class="copy">
+      <img class="app-icon" src="/vesper/img/icon.webp" width="64" height="64" alt="">
+      <h1>Vesper</h1>
+      <p class="lead">A music player that plays through plugins you choose. Catalog, streams and lyrics each come from their own extension.</p>
+      <p class="cta">
+        <a class="btn" data-hero href="#download">Download</a>
+        <a class="alt" href="#download">Linux and Android</a>
+      </p>
+      <p class="muted small">Version <span data-version>on the releases page</span>. Windows, Linux and Android.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene" aria-labelledby="h-home">
+  <div class="slot stage" data-shape="wave" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="copy narrow">
+      <h2 id="h-home">One quiet place for what you play.</h2>
+      <p>Home, search, library, queue and playlists sit in a single dark window. The player rail stays at the bottom: seek, skip, repeat, ten-second jumps and a Song or Video switch.</p>
+    </div>
+    <figure class="shot wide"><img src="/vesper/img/home.webp" width="1800" height="1125" alt="Vesper's home screen on desktop: continue listening, heavy rotation, recent tracks and the player bar. Demo data." fetchpriority="low"></figure>
+  </div>
+</section>
+
+<section class="scene" aria-labelledby="h-plugins">
+  <div class="slot stage" data-shape="sockets" aria-hidden="true"></div>
+  <div class="wrap split">
+    <div class="copy">
+      <h2 id="h-plugins">Plug in what you listen with.</h2>
+      <p>Vesper itself is the player. Where songs, streams and lyrics come from is decided by plugins, and each can be switched on or off in Settings.</p>
+      <dl class="facts">
+        <div><dt>Catalog</dt><dd>Browse and search. Ships with a YouTube Music plugin and a local-files plugin for folders on your device.</dd></div>
+        <div><dt>Stream resolver</dt><dd>Turns a track into audio. On desktop a yt-dlp fallback is available.</dd></div>
+        <div><dt>Lyrics and scrobbler</dt><dd>Lyrics lookup, and a listen log that is off until you enable it.</dd></div>
+        <div><dt>Your own source</dt><dd>Opt in to a 320 kbps or lossless extension server by adding its address.</dd></div>
+      </dl>
+    </div>
+    <figure class="shot"><img src="/vesper/img/plugins.webp" width="1400" height="920" alt="Vesper's Settings page listing installed plugins with Catalog, Stream resolver, Lyrics and Scrobbler tags and Enable or Disable buttons." loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="scene" aria-labelledby="h-lyrics">
+  <div class="slot stage" data-shape="lyrics" aria-hidden="true"></div>
+  <div class="wrap split flip">
+    <div class="copy">
+      <h2 id="h-lyrics">Lyrics that keep time.</h2>
+      <p>Open the lyrics drawer and the current line is highlighted as the song moves. Time-synced lyrics come from the LRCLIB plugin; when a track has none, plain text is shown instead.</p>
+    </div>
+    <figure class="shot tall"><img src="/vesper/img/lyrics.webp" width="600" height="1333" alt="Vesper's lyrics drawer with synced lines and timestamps; one line is highlighted in gold." loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="scene" aria-labelledby="h-eq">
+  <div class="slot stage" data-shape="eq" aria-hidden="true"></div>
+  <div class="wrap split">
+    <div class="copy">
+      <h2 id="h-eq">Shape the sound, five bands wide.</h2>
+      <p>A live five-band equaliser on desktop, from 60 Hz to 14 kHz, saved automatically. Start from Flat, Bass Boost, Vocal, Treble, Rock or Electronic and nudge from there.</p>
+      <p class="muted">Also in the player: crossfade up to 12 seconds, skip silence, loudness normalisation, speed from 0.75x to 2x, a sleep timer and an audio output switcher.</p>
+    </div>
+    <figure class="shot dialog"><img src="/vesper/img/equalizer.webp" width="900" height="723" alt="Vesper's desktop equaliser dialog with six presets and five sliders, the Rock preset selected." loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="scene" aria-labelledby="h-lib">
+  <div class="slot stage" data-shape="grooves" aria-hidden="true"></div>
+  <div class="wrap split flip">
+    <div class="copy">
+      <h2 id="h-lib">Keep it, take it, carry it over.</h2>
+      <dl class="facts">
+        <div><dt>Offline</dt><dd>Download tracks or whole playlists, with retries and pause and resume. Import local folders of mp3, m4a, flac, ogg, opus, wav or aac.</dd></div>
+        <div><dt>Library</dt><dd>Liked songs, history, saved albums and artists, custom playlists you can reorder, and listening stats.</dd></div>
+        <div><dt>Sync and backup</dt><dd>Playlists, likes and settings can sync through a private GitHub Gist. Export to or restore from JSON, or import CSV.</dd></div>
+      </dl>
+    </div>
+    <figure class="shot"><img src="/vesper/img/library.webp" width="1600" height="1000" alt="Vesper's library showing twelve liked tracks with filter chips, sort menu and Play all." loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="scene" id="download" aria-labelledby="h-dl">
+  <div class="slot stage tall-stage" data-shape="horizon" aria-hidden="true"></div>
+  <div class="wrap split">
+    <div class="copy">
+      <h2 id="h-dl">Take it with you.</h2>
+      <p>One release feeds all three platforms. Updates arrive from inside the app, under Settings.</p>
+      <ul class="dl">
+        <li><a data-asset="x64-setup\.exe$" data-os="win" href="https://github.com/PABLO-EXT0/agmusic/releases/latest"><b>Windows</b><span class="what">Installer, 64-bit</span><span class="meta"><span data-version></span> <span data-size></span></span></a></li>
+        <li><a data-asset="\.AppImage$" data-os="linux" href="https://github.com/PABLO-EXT0/agmusic/releases/latest"><b>Linux AppImage</b><span class="what">x86_64, runs anywhere</span><span class="meta"><span data-version></span> <span data-size></span></span></a></li>
+        <li><a data-asset="\.deb$" data-os="linux" href="https://github.com/PABLO-EXT0/agmusic/releases/latest"><b>Linux .deb</b><span class="what">Debian and Ubuntu, x86_64</span><span class="meta"><span data-version></span> <span data-size></span></span></a></li>
+        <li><a data-asset="android-arm64\.apk$" data-os="android" href="https://github.com/PABLO-EXT0/agmusic/releases/latest"><b>Android</b><span class="what">APK, arm64</span><span class="meta"><span data-version></span> <span data-size></span></span></a></li>
+      </ul>
+    </div>
+    <figure class="shot phone"><img src="/vesper/img/mobile.webp" width="560" height="1212" alt="Vesper on a phone: the home screen with the mini player at the bottom." loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <h2 id="h-faq">Before you install</h2>
+    <details><summary>Windows shows a warning when I run the installer.</summary>
+      <p>The installer is not code-signed, so Windows SmartScreen may say it protects your PC. If you downloaded it from the release page above, choose More info, then Run anyway.</p></details>
+    <details><summary>How do I install the Android APK?</summary>
+      <p>Download it on the phone, open it, and allow installs from that browser or file manager when Android asks. It is an arm64 build and does not come from a store, so later updates are checked from Settings inside Vesper.</p></details>
+    <details><summary>How do I run it on Linux?</summary>
+      <p>For the AppImage, make it executable (<code>chmod +x</code>) and open it. On Debian or Ubuntu you can instead install the .deb with <code>sudo apt install ./file.deb</code>.</p></details>
+    <details><summary>Where does the music come from?</summary>
+      <p>From the plugins you enable: a catalog plugin, a stream resolver, and files already on your device. Vesper is an independent project and is not affiliated with the services its plugins talk to.</p></details>
+    <details><summary>Can I see the source or the changelog?</summary>
+      <p>Yes. Both are on GitHub, linked below.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <a href="/vortexmc/">VortexMC</a> <a href="/ledger/">Ledger</a> <a href="/vesper/">Vesper</a> <a href="/grabbit/">Grabbit</a>
+  <a href="https://github.com/PABLO-EXT0/agmusic/releases">Changelog</a>
+  <a href="https://github.com/PABLO-EXT0/agmusic">Source</a>
+  <span>Apps by Pablo</span>
+</div></footer>
+</body>
+</html>

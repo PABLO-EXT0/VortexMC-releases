@@ -1,0 +1,60 @@
+/* Gilt shared tokens, base type, header, footer, button. See README.md. */
+@view-transition { navigation: auto; }
+
+@font-face { font-family: Fraunces; src: url(/shared/fonts/fraunces-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Inter; src: url(/shared/fonts/inter-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --bg: #0E0D0B; --surface: #131210; --raised: #1C1B18;
+  --text: #F1EBDF; --muted: #AAA398; --gold: #CDA866; --on-gold: #1C1506;
+  --line: rgba(241, 235, 223, .1);
+  --display: Fraunces, Georgia, serif;
+  --body: Inter, system-ui, sans-serif;
+  --wrap: 72rem; --pad: clamp(1rem, 4vw, 2rem);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); font: 400 1rem/1.6 var(--body); -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-width: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.1; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.5rem, 7vw, 5rem); }
+h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
+p { margin: 0 0 1em; }
+a { color: inherit; text-decoration-color: var(--gold); text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
+.muted { color: var(--muted); }
+.skip { position: absolute; left: .5rem; top: -4rem; background: var(--gold); color: var(--on-gold); padding: .5rem 1rem; z-index: 10; }
+.skip:focus { top: .5rem; }
+
+/* Primary button: flat gold, dark text. */
+.btn { display: inline-flex; align-items: center; gap: .5em; min-height: 2.75rem; padding: .5rem 1.25rem; border: 0; border-radius: .5rem;
+  background: var(--gold); color: var(--on-gold); font: 600 1rem/1.2 var(--body); text-decoration: none; cursor: pointer; }
+.btn:hover { background: #D9B87E; }
+/* Download link matching the visitor's OS (set by downloads.js). */
+a[data-asset].is-you { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Header: wordmark and switch on row one, app links on row two below 40rem, one row above. */
+.site-header { border-bottom: 1px solid var(--line); background: var(--bg); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; padding-block: .5rem; }
+.wordmark { font: 600 1.5rem/1 var(--display); color: var(--gold); text-decoration: none; padding: .5rem 0; margin-right: auto; }
+.site-header nav { order: 3; flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.site-header nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); text-decoration: none; }
+.site-header nav a:hover, .site-header nav a[aria-current] { color: var(--text); }
+.site-header nav a[aria-current] { text-decoration: underline; }
+.motion-switch { min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); color: var(--text); font: 500 .875rem/1 var(--body); cursor: pointer; }
+.motion-switch:hover { background: var(--raised); }
+@media (min-width: 40rem) {
+  .site-header nav { order: 0; flex: 0 1 auto; margin-right: auto; }
+  .wordmark { margin-right: 0; }
+}
+
+.site-footer { border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); padding-block: 2rem; font-size: .9375rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* Calm mode: no animation, no view transition. Pages add their own html.calm rules for finished static shapes. */
+html.calm *, html.calm *::before, html.calm *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html.calm { view-transition-name: none; }
+html.calm::view-transition-group(*), html.calm::view-transition-old(*), html.calm::view-transition-new(*) { animation: none !important; }

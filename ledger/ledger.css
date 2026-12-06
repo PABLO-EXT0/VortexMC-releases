@@ -1,0 +1,77 @@
+/* Ledger page: a ruled ledger. Hairlines, big Fraunces figures, generous space. The dial canvas sits behind, in the slots. */
+#dial { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.site-header, main, .site-footer { position: relative; z-index: 1; }
+.site-header { background: var(--bg); }
+
+.small { font-size: .875rem; }
+.kicker { font: italic 400 1.125rem/1.3 var(--display); color: var(--muted); margin: 0 0 1rem; }
+.lead { font-size: clamp(1.125rem, 2vw, 1.375rem); line-height: 1.5; max-width: 32rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin: 1.75rem 0 1rem; }
+.textlink { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* slot: where the ticks gather. A hairline box so they have a place even before they arrive. */
+.slot { position: relative; border: 1px solid var(--line); aspect-ratio: 1; width: 100%; max-width: 30rem; margin-inline: auto; }
+.slot::before, .slot::after { content: ""; position: absolute; width: .75rem; height: .75rem; border: 0 solid var(--gold); opacity: .55; }
+.slot::before { left: -1px; top: -1px; border-width: 1px 0 0 1px; }
+.slot::after { right: -1px; bottom: -1px; border-width: 0 1px 1px 0; }
+.slot-ruler::before, .slot-ruler::after { display: none; } /* ticks gather here on scroll; no empty frame at rest */
+.fb { display: none; position: absolute; inset: 15%; width: 70%; height: 70%; }
+.nodial .hero .fb { display: block; }
+
+.hero { display: grid; gap: 2.5rem; padding-block: clamp(2.5rem, 7vw, 6rem); align-items: center; }
+.hero h1 { font-size: clamp(4.5rem, 16vw, 11rem); font-weight: 300; letter-spacing: -.03em; margin: 0 0 .15em; }
+
+.stage { padding-block: 0 clamp(3rem, 8vw, 6rem); }
+.slot-ruler { border-color: transparent; aspect-ratio: auto; height: 6rem; max-width: none; margin-bottom: 2.5rem; }
+.stage-grid { display: grid; gap: 2.5rem; align-items: end; }
+.contents { list-style: none; margin: 0; padding: 0; }
+.contents a { display: grid; grid-template-columns: 2rem 1fr; gap: 0 .5rem; align-items: baseline; padding: 1rem 0; border-top: 1px solid var(--line); text-decoration: none; min-height: 2.75rem; }
+.contents li:last-child a { border-bottom: 1px solid var(--line); }
+.contents .no { font: 400 1rem/1 var(--display); color: var(--gold); }
+.contents .nm { font: 400 clamp(1.75rem, 4vw, 2.5rem)/1.1 var(--display); }
+.contents .ds { grid-column: 2; color: var(--muted); font-size: .9375rem; }
+.contents a:hover .nm { text-decoration: underline; text-decoration-color: var(--gold); }
+
+.phone { margin: 0; padding: 6px; border: 1px solid rgba(241, 235, 223, .2); border-radius: 1.75rem; background: var(--surface); width: min(100%, 17rem); margin-inline: auto; }
+.phone img { display: block; width: 100%; height: auto; border-radius: 1.3rem; }
+.phone-big { width: min(100%, 21rem); }
+
+/* a ledger row: double rule on top, copy, slot, phone */
+.row { position: relative; display: grid; gap: 2.5rem; padding-block: clamp(3.5rem, 9vw, 7rem); align-items: center; }
+.row::before { content: ""; position: absolute; left: var(--pad); right: var(--pad); top: 0; height: 4px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.row .slot { order: -1; }
+.idx { font: italic 400 1.125rem/1.2 var(--display); color: var(--gold); margin: 0 0 .75rem; }
+.fig { font: 300 clamp(4rem, 11vw, 7.5rem)/1 var(--display); letter-spacing: -.02em; margin: 0 0 1rem; }
+.fig .unit { font-size: .38em; margin-left: .2em; color: var(--gold); letter-spacing: 0; }
+.row h2 { font-size: clamp(1.625rem, 3.2vw, 2.25rem); max-width: 22rem; margin-bottom: 1.25rem; }
+.rules { list-style: none; margin: 0; padding: 0; }
+.rules li { display: grid; gap: .15rem; padding: .85rem 0; border-top: 1px solid var(--line); }
+.rules li:last-child { border-bottom: 1px solid var(--line); }
+.rules b { font: 500 1.125rem/1.3 var(--display); }
+.rules span { color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+.steps { counter-reset: s; margin-top: 1.5rem; }
+.steps li::before { counter-increment: s; content: counter(s) "."; font: 400 1rem/1 var(--display); color: var(--gold); }
+
+.download .copy .muted { max-width: 28rem; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-of-type { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding: 1rem 0; min-height: 2.75rem; font: 500 1.125rem/1.4 var(--display); list-style-position: outside; }
+.faq details p { color: var(--muted); margin: 0 0 1.25rem; max-width: 34rem; }
+
+@media (min-width: 62rem) {
+  .hero { grid-template-columns: 1.05fr 1fr; }
+  .stage-grid { grid-template-columns: 1fr auto; gap: 5rem; }
+  .row { grid-template-columns: 5fr 4fr 3fr; gap: 3rem; }
+  .row .slot { order: 0; max-width: none; }
+  .row.flip .copy { order: 3; }
+  .row.flip .phone { order: 1; }
+  .row.flip .slot { order: 2; }
+  .row.download, .row.faq { grid-template-columns: 6fr 5fr; }
+  .row.download .slot, .row.faq .slot { grid-column: 2; }
+  .row.faq .slot { max-width: 20rem; }
+}
+@media (max-width: 40rem) {
+  .slot-ruler { height: 4.5rem; }
+  .phone { width: min(100%, 15rem); }
+}
+html.calm .row::before { opacity: 1; }
