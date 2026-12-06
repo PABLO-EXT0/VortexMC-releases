@@ -67,7 +67,7 @@
   <div class="copy" data-copy>
     <h2><span>A button on</span> <span class="l2">every video.</span></h2>
     <p>With the extension installed, Grabbit finds the video and audio playing on a page and puts a Download button over each one. Click it and that single video goes to the app. The toolbar popup lists everything it detected, including streams, and each entry downloads on its own.</p>
-    <p class="muted">The extension only hands links to the app, so you need both installed.</p>
+    <p class="muted">The extension only hands links to the app, so you need both installed. Its "Check for updates" button opens Firefox's own install prompt there; in Chrome and similar browsers it tells you to update the app or reload the extension.</p>
   </div>
   <div class="slot" data-shape="frame" role="img" aria-label="A video frame with a Download button in its corner"></div>
   <div class="pair">
@@ -127,7 +127,7 @@
     <details><summary>Installing on Android</summary>
       <p>The APK is not from an app store, so Android will ask you to allow installing from this source. The Android app has its own in-app browser that spots videos and downloads them, so it does not use the browser extensions.</p></details>
     <details><summary>"Sign in to confirm you're not a bot"</summary>
-      <p>Some sites, YouTube now and then, ask for proof you are not a robot before they hand over a video. On Windows and Linux, open Settings and pick your browser under "Use browser's sign-in" (it is off by default). yt-dlp then reads that browser's cookies on your computer and sends them only to the site they belong to. On Android, sign in once in the app's Browser tab and download from there. It may not clear the message every time, and sites can restrict an account that is used for downloading.</p></details>
+      <p>YouTube sometimes asks for this. Sign in to YouTube in your browser, then in Grabbit open Settings, choose that browser and turn on "Use browser's sign-in", and try again. This usually helps. In Firefox, sign in in a normal tab, not a container or private one, and use Grabbit 1.2.2 or newer. yt-dlp reads that browser's cookies on your computer and sends them only to the site they belong to. On Android, sign in once in the app's Browser tab and download from there. YouTube can restrict an account that is used for downloading, so a spare account is safer.</p></details>
     <details><summary>Does it phone home?</summary>
       <p>The app asks GitHub for the latest release at startup and once a day; nothing about you is sent. You can turn that off in Settings. An update is checked against the release checksums before it installs, and running downloads are only stopped after you agree.</p></details>
   </div>
