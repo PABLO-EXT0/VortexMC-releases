@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://vortexmc.space/</loc></url>
+  <url><loc>https://vortexmc.space/vortexmc/</loc></url>
+  <url><loc>https://vortexmc.space/ledger/</loc></url>
+  <url><loc>https://vortexmc.space/vesper/</loc></url>
+  <url><loc>https://vortexmc.space/grabbit/</loc></url>
   <url><loc>https://vortexmc.space/flatpak.html</loc></url>
 </urlset>
