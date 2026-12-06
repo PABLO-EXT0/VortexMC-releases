@@ -60,7 +60,7 @@
     <p>Each download is split over several connections to the server: 8 by default, and you can set anything from 1 to 32. Downloads queue, pause, resume and re-download, and a pause survives closing the app.</p>
   </div>
   <div class="slot" data-shape="segments" role="img" aria-label="Parallel segments filling at different speeds"></div>
-  <figure class="shot-img cut"><img src="/grabbit/img/main-window.webp" width="1180" height="400" alt="The Grabbit window: a list of downloads with names, sizes, progress bars, speed, time left and status. Some are running, one is paused, one is queued, the rest are done."></figure>
+  <figure class="shot-img cut"><img src="/grabbit/img/main-window.webp" width="1180" height="400" alt="The Grabbit window: a list of downloads with names, sizes, progress bars, speed, time left and status. Three are running, one is paused, one is queued, one has failed and two are done."></figure>
 </section>
 
 <section class="scene feat f1 wrap" id="button">
@@ -71,7 +71,7 @@
   </div>
   <div class="slot" data-shape="frame" role="img" aria-label="A video frame with a Download button in its corner"></div>
   <div class="pair">
-    <figure class="cut"><img src="/grabbit/img/video-download-button.webp" width="940" height="330" loading="lazy" alt="A video on a web page with a Download button in its top right corner."></figure>
+    <figure class="cut"><img src="/grabbit/img/video-download-button.webp" width="960" height="330" loading="lazy" alt="A video on a web page with a Download button in its top right corner."></figure>
   </div>
 </section>
 
@@ -80,9 +80,9 @@
   <div class="copy" data-copy>
     <h2><span>The whole playlist,</span> <span class="l2">one go.</span></h2>
     <p>Open a playlist, channel or profile page and ask for its list. Tick the videos you want, pick a quality and a folder, and Grabbit saves them numbered in one folder. A single run can list up to 5000 videos.</p>
-    <p class="muted">Playlists need yt-dlp installed. No logins: it only sees what a signed-out visitor sees.</p>
+    <p class="muted">Playlists need yt-dlp installed. No logins by default. If a site asks you to sign in, you can choose to use your browser's sign-in; on Android, you sign in through the app's Browser tab.</p>
   </div>
-  <figure class="dlg cut"><img src="/grabbit/img/playlist-dialog.webp" width="700" height="620" loading="lazy" alt="The Add playlist dialog: a playlist address, a list of ten videos with one unticked, a quality menu, a folder, and a button reading Add 9 downloads."></figure>
+  <figure class="dlg cut"><img src="/grabbit/img/playlist-dialog.webp" width="700" height="620" loading="lazy" alt="The Add playlist dialog: a playlist address, a list of four videos with one unticked, a quality menu, a folder, and a button reading Add 3 downloads."></figure>
 </section>
 
 <section class="scene feat f3 wrap" id="streams">
@@ -126,6 +126,8 @@
       <p>Firefox: open <code>about:addons</code>, use the gear menu, choose Install Add-on From File and pick the .xpi. Chrome, Edge, Brave: unzip, open the extensions page, turn on Developer mode, choose Load unpacked and pick the folder. Keep that folder where it is.</p></details>
     <details><summary>Installing on Android</summary>
       <p>The APK is not from an app store, so Android will ask you to allow installing from this source. The Android app has its own in-app browser that spots videos and downloads them, so it does not use the browser extensions.</p></details>
+    <details><summary>"Sign in to confirm you're not a bot"</summary>
+      <p>Some sites, YouTube now and then, ask for proof you are not a robot before they hand over a video. On Windows and Linux, open Settings and pick your browser under "Use browser's sign-in" (it is off by default). yt-dlp then reads that browser's cookies on your computer and sends them only to the site they belong to. On Android, sign in once in the app's Browser tab and download from there. It may not clear the message every time, and sites can restrict an account that is used for downloading.</p></details>
     <details><summary>Does it phone home?</summary>
       <p>The app asks GitHub for the latest release at startup and once a day; nothing about you is sent. You can turn that off in Settings. An update is checked against the release checksums before it installs, and running downloads are only stopped after you agree.</p></details>
   </div>
