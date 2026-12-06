@@ -54,9 +54,10 @@
       const u = (clk / 10 + (i * .618034) % 1) % 1, arm = i % 3;
       const r = (11 + 80 * Math.pow(1 - u, 1.5)) * s, th = arm * 2.094 + h2(i, 1) * .5 + u * 5.4 + clk * .05;
       const a = Math.pow(Math.sin(Math.PI * u), .8) * .62 * A;
-      cx.fillStyle = i % 4 === 0 ? `rgba(205,168,102,${a})` : `rgba(241,235,223,${a * .8})`;
+      cx.fillStyle = i % 4 === 0 ? GOLD : CREAM; cx.globalAlpha = i % 4 === 0 ? a : a * .8;
       cx.beginPath(); cx.arc(c.x + Math.cos(th) * r, c.y + Math.sin(th) * r, (.6 + h2(i, 2) * 1.1) * Math.max(.8, s), 0, TAU); cx.fill();
     }
+    cx.globalAlpha = 1;
   }
   function fxLedger(c, s, clk, A) {
     const hf = clk * 7.5, hi = Math.floor(hf), fr = hf - hi, head = hi + (fr < .35 ? 1 - Math.pow(1 - fr / .35, 3) : 1);
@@ -64,9 +65,10 @@
     for (let j = 0; j < 60; j++) {
       const d = ((head - j) % 60 + 60) % 60, tr = d < 16 ? Math.pow(1 - d / 16, 1.6) : 0, ang = j / 60 * TAU - Math.PI / 2;
       const r0 = 28 * s, len = ((j % 5 === 0 ? 7 : 4.5) + (d < 1.2 ? 2.5 : 0)) * s, ca = Math.cos(ang), sa = Math.sin(ang);
-      cx.strokeStyle = tr > .02 ? `rgba(205,168,102,${A * (.2 + .8 * tr)})` : `rgba(170,163,152,${A * .2})`;
+      if (tr > .02) { cx.strokeStyle = GOLD; cx.globalAlpha = A * (.2 + .8 * tr); } else { cx.strokeStyle = GREY; cx.globalAlpha = A * .2; }
       cx.beginPath(); cx.moveTo(c.x + ca * r0, c.y + sa * r0); cx.lineTo(c.x + ca * (r0 + len), c.y + sa * (r0 + len)); cx.stroke();
     }
+    cx.globalAlpha = 1;
   }
   function fxVesper(c, s, clk, A) {
     cx.lineWidth = Math.max(1, s);
@@ -91,6 +93,7 @@
         cx.beginPath(); cx.arc(c.x, c.y, (15 + 14 * f) * s, 0, TAU); cx.stroke(); }
     }
   }
+  const GREY = 'rgb(170,163,152)', GOLD = 'rgb(205,168,102)', CREAM = 'rgb(241,235,223)';
   const FX = [fxVortex, fxLedger, fxVesper, fxGrabbit];
 
   // ---------- frame ----------
@@ -136,14 +139,15 @@
         const X = oX + ls * (x - oX), Y = oY + ls * (y - oY);
         if (X < -20 || X > W + 20 || Y < -20 || Y > H + 20) continue;
         const tw = p.tw && !still ? .72 + .28 * Math.sin(T * p.tw + p.ph) : 1, a = p.a * tw * fade;
-        const col = p.gold ? '205,168,102' : '241,235,223';
+        // two fixed colours + globalAlpha: no colour string is built and parsed per star per frame
         if (falling && li > 0) { // streak: stars rush outward as we fall
           const PX = oX + lp * (x - oX), PY = oY + lp * (y - oY);
-          cx.strokeStyle = `rgba(${col},${Math.min(1, a * (1 + fp * 1.2))})`; cx.lineWidth = p.r * (1 + fp); cx.beginPath(); cx.moveTo(PX, PY); cx.lineTo(X, Y); cx.stroke();
+          cx.strokeStyle = p.gold ? GOLD : CREAM; cx.globalAlpha = Math.min(1, a * (1 + fp * 1.2)); cx.lineWidth = p.r * (1 + fp); cx.beginPath(); cx.moveTo(PX, PY); cx.lineTo(X, Y); cx.stroke();
         } else {
-          cx.fillStyle = `rgba(${col},${a})`; cx.beginPath(); cx.arc(X, Y, p.r * (1 + (ls - 1) * .5), 0, TAU); cx.fill();
+          cx.fillStyle = p.gold ? GOLD : CREAM; cx.globalAlpha = a; cx.beginPath(); cx.arc(X, Y, p.r * (1 + (ls - 1) * .5), 0, TAU); cx.fill();
         }
-        if (L.glow) { cx.globalAlpha = a * .45; cx.drawImage(spr, X - p.r * 5, Y - p.r * 5, p.r * 10, p.r * 10); cx.globalAlpha = 1; }
+        if (L.glow) { cx.globalAlpha = a * .45; cx.drawImage(spr, X - p.r * 5, Y - p.r * 5, p.r * 10, p.r * 10); }
+        cx.globalAlpha = 1;
       }
     });
     motes.forEach(m => {

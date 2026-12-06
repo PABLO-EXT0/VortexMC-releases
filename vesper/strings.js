@@ -20,7 +20,7 @@
 
   let vw = 0, vh = 0, dpr = 1, calm = root.classList.contains('calm'), raf = 0, last = 0;
   let active = null, current = '', box = { x: 0, y: 0, w: 1, h: 1 }, started = false;
-  let sockA = 0, horA = 0, pointer = null, lastScroll = scrollY;
+  let sockA = 0, horA = 0, pointer = null, plucked = null, lastScroll = scrollY;
 
   /* ---------- shapes: write the position of point u (0..1) on string i into o ---------- */
   const SOCK_X = [.62, .3, .8, .46, .92, .56];
@@ -81,6 +81,8 @@
     return best;
   }
   const o = { x: 0, y: 0 };
+  const CX = new Float32Array(T * M), CY = new Float32Array(T * M);   // targets, recomputed only when the shape or its box moves
+  let ckey = '', ckeyDirty = true;
   function targetOf(i, b, name) {                   // fills TX/TY for string i
     if (i >= N) {                                   // ambient: long horizontals across the whole window
       const a = (i - N) / (A - 1);
@@ -118,8 +120,8 @@
   }
   addEventListener('pointermove', e => {
     if (calm) return;
-    if (pointer) pluck(pointer.x, pointer.y, e.clientX, e.clientY);
-    pointer = { x: e.clientX, y: e.clientY };
+    pointer = { x: e.clientX, y: e.clientY };   // plucked once per frame, in frame(): a 1000 Hz mouse must not run the hit test 1000 times a second
+    request();
   }, { passive: true });
   addEventListener('pointerleave', () => { pointer = null; });
   document.addEventListener('pointerleave', () => { pointer = null; });
@@ -143,13 +145,17 @@
       }
       box = rect(slot);
     }
+    if (pointer && plucked && !calm) pluck(plucked.x, plucked.y, pointer.x, pointer.y);
+    plucked = pointer;
     const name = current || 'v';
-    sockA += ((name === 'sockets' ? 1 : 0) - sockA) * .06 * dt; horA += ((name === 'horizon' ? 1 : 0) - horA) * .06 * dt;
+    const ea = 1 - Math.pow(.94, dt); sockA += ((name === 'sockets' ? 1 : 0) - sockA) * ea; horA += ((name === 'horizon' ? 1 : 0) - horA) * ea;
 
     for (let i = 0; i < T; i++) {
-      targetOf(i, box, name);
-      const base = i * M, k = calm ? 1 : stiff[i] * dt, damp = Math.pow(.86, dt);
-      hl[i] += ((i < N ? hlOf(name, i) : 0) - hl[i]) * (calm ? 1 : .06);
+      const base = i * M;
+      if (i === 0) { const k = name + box.x + box.y + box.w + box.h + vw + vh; if (k !== ckey) { ckey = k; ckeyDirty = true; } else ckeyDirty = false; }
+      if (ckeyDirty) { targetOf(i, box, name); CX.set(TX, base); CY.set(TY, base); } else { TX.set(CX.subarray(base, base + M)); TY.set(CY.subarray(base, base + M)); }
+      const k = calm ? 1 : stiff[i] * dt, damp = Math.pow(.86, dt);
+      hl[i] += ((i < N ? hlOf(name, i) : 0) - hl[i]) * (calm ? 1 : 1 - Math.pow(.94, dt));
       let sum = 0;
       for (let j = 0; j < M; j++) {
         const p = base + j;
@@ -175,6 +181,7 @@
     if (!calm && !document.hidden) request();
   }
 
+  const UM = Float32Array.from({ length: M }, (_, j) => j / (M - 1)), SU = Float32Array.from(UM, u => Math.sin(Math.PI * u));   // per-point constants
   function draw(t) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, vw, vh);
     if (horA > .01) {                                // dusk behind the horizon
@@ -185,11 +192,11 @@
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     for (let i = 0; i < T; i++) {
       const base = i * M, amb = i >= N, e = Math.min(1, energy[i]);
-      const sway = calm ? 0 : (amb ? 7 : 4.5) * (.6 + hash(i) * .8);
+      const sway = calm ? 0 : (amb ? 7 : 4.5) * (.6 + hash(i) * .8), sf = .55 + hash(i + 9) * .5, sp = i * .45;
       for (let j = 0; j < M; j++) {
         const p = base + j, a = Math.max(0, j - 1), b = Math.min(M - 1, j + 1);
-        let dx = X[base + b] - X[base + a], dy = Y[base + b] - Y[base + a]; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
-        const u = j / (M - 1), s = sway * Math.sin(t * (.55 + hash(i + 9) * .5) + i * .45 + u * 7) * Math.sin(Math.PI * u);
+        let dx = X[base + b] - X[base + a], dy = Y[base + b] - Y[base + a]; const l = Math.sqrt(dx * dx + dy * dy) || 1; dx /= l; dy /= l;
+        const s = sway * Math.sin(t * sf + sp + UM[j] * 7) * SU[j];
         const w = W[p] + s;
         RX[p] = X[p] - dy * w; RY[p] = Y[p] + dx * w;
       }

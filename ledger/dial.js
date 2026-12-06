@@ -8,7 +8,7 @@ if (!g) { root.classList.add('nodial'); return; }
 
 const N = 160, TAU = Math.PI * 2, HP = Math.PI / 2;
 const RGB = [[205, 168, 102], [78, 77, 80], [241, 235, 223]];   // gold, grey, cream
-const DUR = 720, STAGGER = 260, STEPS = 9, SETTLE = 280;
+const DUR = 720, STAGGER = 260, SETTLE = 280;
 
 /* ---------- shapes: [x, y, angle of the tick's axis, length, colour 0 gold|1 grey|2 cream|3 sweep] in units of u, y down ---------- */
 const polar = (n, r, len, start, f) => Array.from({length: n}, (_, i) => { const a = start + i / n * TAU; return [Math.cos(a) * r, Math.sin(a) * r, a, len, f(i)]; });
@@ -61,9 +61,9 @@ function targets(name, ax, ay) {
 const slots = [...document.querySelectorAll('.slot[data-shape]')];
 const D = {x: new Float32Array(N), y: new Float32Array(N), a: new Float32Array(N), l: new Float32Array(N), al: new Float32Array(N), r: new Float32Array(N), gr: new Float32Array(N), b: new Float32Array(N)};
 const F = {x: new Float32Array(N), y: new Float32Array(N), a: new Float32Array(N), l: new Float32Array(N), al: new Float32Array(N), r: new Float32Array(N), gr: new Float32Array(N), b: new Float32Array(N)};
-const start = new Float64Array(N), ro = new Float32Array(N), roT = new Float32Array(N);
+const start = new Float64Array(N), ro = new Float32Array(N), lf = new Float32Array(N);   // ro: ratchet turn, lf: second-hand lift, both glide
 let W = 0, H = 0, active = null, current = '', key = '', T = null, anchor = {x: 0, y: 0, u: 1, ax: 1, ay: 1};
-let calm = root.classList.contains('calm'), raf = 0, mouse = {x: -1e5, y: -1e5}, lastStep = -1, first = true;
+let calm = root.classList.contains('calm'), raf = 0, mouse = {x: -1e5, y: -1e5}, lastMs = 0, first = true;
 
 function resize() {
   W = canvas.clientWidth; H = canvas.clientHeight;
@@ -115,15 +115,15 @@ function frame(ms) {
   if (slot !== active || slot.dataset.shape !== current) switchTo(slot, ms);
   anchor = place(slot);
   T = targets(current, anchor.ax, anchor.ay);
-  const rem = remaining(ms), beat = Math.floor(ms / 1000), step = Math.floor(ms / 90);
-  const stepped = step !== lastStep; lastStep = step;
+  const rem = remaining(ms), beat = Math.floor(ms / 1000), dt = Math.min(100, ms - lastMs || 16.7); lastMs = ms;
+  const glide = 1 - Math.exp(-dt / 55);   // same speed at any refresh rate
   const reach = anchor.u * .8;
   let busy = false;
   for (let i = 0; i < N; i++) {
     const p = calm ? 1 : Math.min(1, Math.max(0, (ms - start[i]) / DUR));
     let f;
     if (p <= 0) f = 0;
-    else if (p < 1) f = Math.floor((1 - Math.pow(1 - p, 2.2)) * STEPS) / STEPS;
+    else if (p < 1) f = 1 - Math.pow(1 - p, 2.2);
     else { const e = calm ? 1 : (ms - start[i] - DUR) / SETTLE; f = e < 1 ? 1 + .05 * Math.sin(e * TAU * 1.5) * (1 - e) : 1; }
     if (p < 1 || f !== 1) busy = true;
     const X = tx(i), Y = ty(i), c = tcol(i, rem);
@@ -132,12 +132,12 @@ function frame(ms) {
     // pointer: ticks near it turn over in quarter steps, like a ratchet
     let want = 0;
     if (!calm && mouse.x > -1e4) { const d = Math.hypot(X - mouse.x, Y - mouse.y); if (d < reach) want = Math.ceil((1 - d / reach) * 4) * Math.PI / 8; }
-    if (stepped) roT[i] = want;
-    if (stepped && ro[i] !== roT[i]) ro[i] = roT[i];
-    if (p >= 1 && !calm && ro[i] !== want) busy = true;
+    if (calm) ro[i] = 0; else { ro[i] += (want - ro[i]) * glide; if (Math.abs(want - ro[i]) < .002) ro[i] = want; }
     // the second hand: one tick lifts each second
-    let lift = 0;
-    if (!calm && p >= 1 && current !== 'sweep' && T.al[i] === 1 && i === beat * 7 % N) { lift = 1; len *= 1.35; }
+    const hand = !calm && p >= 1 && current !== 'sweep' && T.al[i] === 1 && i === beat * 7 % N ? 1 : 0;
+    lf[i] += (hand - lf[i]) * glide; if (lf[i] < .002 && !hand) lf[i] = 0;
+    const lift = lf[i]; len *= 1 + .35 * lift;
+    if (p >= 1 && !calm && (ro[i] !== want || lf[i] !== hand)) busy = true;
     D.x[i] = F.x[i] + (X - F.x[i]) * f; D.y[i] = F.y[i] + (Y - F.y[i]) * f;
     D.a[i] = F.a[i] + da * f; D.l[i] = F.l[i] + (len - F.l[i]) * f;
     // blocks in flight dim, so they never fight the copy they pass under
