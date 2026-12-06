@@ -1,8 +1,11 @@
 // The strings: one set of long thin lines that rebuilds into a new shape for each section.
 // Lines sway at rest, ring when the pointer crosses them, and decay. No sound, no libraries.
 (() => {
-  const canvas = document.getElementById('strings'), ctx = canvas && canvas.getContext('2d');
-  if (!ctx) return;
+  let canvas = document.getElementById('strings');
+  if (!canvas) return;
+  // WebGL2 draws the strings (one buffer of ribbon triangles); the 2D canvas is the fallback when it is missing or fails
+  let gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }), ctx = gl ? null : canvas.getContext('2d');
+  if (!gl && !ctx) return;
   const root = document.documentElement;
   const slots = [...document.querySelectorAll('.slot[data-shape]')];
   const N = 36, A = 8, T = N + A, M = 120;          // shape strings, ambient strings, points per string
@@ -20,7 +23,7 @@
 
   let vw = 0, vh = 0, dpr = 1, calm = root.classList.contains('calm'), raf = 0, last = 0;
   let active = null, current = '', box = { x: 0, y: 0, w: 1, h: 1 }, started = false;
-  let sockA = 0, horA = 0, pointer = null, plucked = null, lastScroll = scrollY;
+  let sockA = 0, horA = 0, pointer = null, lastScroll = scrollY;
 
   /* ---------- shapes: write the position of point u (0..1) on string i into o ---------- */
   const SOCK_X = [.62, .3, .8, .46, .92, .56];
@@ -81,8 +84,6 @@
     return best;
   }
   const o = { x: 0, y: 0 };
-  const CX = new Float32Array(T * M), CY = new Float32Array(T * M);   // targets, recomputed only when the shape or its box moves
-  let ckey = '', ckeyDirty = true;
   function targetOf(i, b, name) {                   // fills TX/TY for string i
     if (i >= N) {                                   // ambient: long horizontals across the whole window
       const a = (i - N) / (A - 1);
@@ -120,8 +121,8 @@
   }
   addEventListener('pointermove', e => {
     if (calm) return;
-    pointer = { x: e.clientX, y: e.clientY };   // plucked once per frame, in frame(): a 1000 Hz mouse must not run the hit test 1000 times a second
-    request();
+    if (pointer) pluck(pointer.x, pointer.y, e.clientX, e.clientY);
+    pointer = { x: e.clientX, y: e.clientY };
   }, { passive: true });
   addEventListener('pointerleave', () => { pointer = null; });
   document.addEventListener('pointerleave', () => { pointer = null; });
@@ -145,17 +146,13 @@
       }
       box = rect(slot);
     }
-    if (pointer && plucked && !calm) pluck(plucked.x, plucked.y, pointer.x, pointer.y);
-    plucked = pointer;
     const name = current || 'v';
-    const ea = 1 - Math.pow(.94, dt); sockA += ((name === 'sockets' ? 1 : 0) - sockA) * ea; horA += ((name === 'horizon' ? 1 : 0) - horA) * ea;
+    sockA += ((name === 'sockets' ? 1 : 0) - sockA) * .06 * dt; horA += ((name === 'horizon' ? 1 : 0) - horA) * .06 * dt;
 
     for (let i = 0; i < T; i++) {
-      const base = i * M;
-      if (i === 0) { const k = name + box.x + box.y + box.w + box.h + vw + vh; if (k !== ckey) { ckey = k; ckeyDirty = true; } else ckeyDirty = false; }
-      if (ckeyDirty) { targetOf(i, box, name); CX.set(TX, base); CY.set(TY, base); } else { TX.set(CX.subarray(base, base + M)); TY.set(CY.subarray(base, base + M)); }
-      const k = calm ? 1 : stiff[i] * dt, damp = Math.pow(.86, dt);
-      hl[i] += ((i < N ? hlOf(name, i) : 0) - hl[i]) * (calm ? 1 : 1 - Math.pow(.94, dt));
+      targetOf(i, box, name);
+      const base = i * M, k = calm ? 1 : stiff[i] * dt, damp = Math.pow(.86, dt);
+      hl[i] += ((i < N ? hlOf(name, i) : 0) - hl[i]) * (calm ? 1 : .06);
       let sum = 0;
       for (let j = 0; j < M; j++) {
         const p = base + j;
@@ -182,32 +179,151 @@
   }
 
   const UM = Float32Array.from({ length: M }, (_, j) => j / (M - 1)), SU = Float32Array.from(UM, u => Math.sin(Math.PI * u));   // per-point constants
+
+  /* ---------- WebGL2: every line is a ribbon in one triangle strip; the shader smooths the edges and premultiplies ---------- */
+  const VMAX = 60000, VB = 24;                        // vertices, bytes per vertex: x y | along across halfwidth | r g b a
+  const vbuf = new ArrayBuffer(VMAX * VB), vf = new Float32Array(vbuf), vb = new Uint8Array(vbuf);
+  const CPX = new Float32Array(2 * M + 8), CPY = new Float32Array(2 * M + 8), NX = new Float32Array(2 * M + 8), NY = new Float32Array(2 * M + 8), TGX = new Float32Array(2 * M + 8), TGY = new Float32Array(2 * M + 8);
+  let nv = 0, sp, dp, su, du, vao, vbo;
+  const VS = `#version 300 es
+layout(location=0) in vec2 p; layout(location=1) in vec3 q; layout(location=2) in vec4 c;
+uniform vec2 view; out vec3 vq; out vec4 vc;
+void main(){ vq=q; vc=c; gl_Position=vec4(p.x/view.x*2.-1., 1.-p.y/view.y*2., 0., 1.); }`;
+  const FS = `#version 300 es
+precision highp float; in vec3 vq; in vec4 vc; uniform float dpr; out vec4 o;
+void main(){ float a=vc.a*clamp((vq.z-length(vq.xy))*dpr+.5,0.,1.); o=vec4(vc.rgb*a,a); }`;
+  const DVS = `#version 300 es
+uniform vec2 view; uniform vec4 d; out vec2 w;
+void main(){ float x=float(gl_VertexID&1)*view.x, y=d.y+(float(gl_VertexID>>1)*2.-1.)*198.; w=vec2(x,y); gl_Position=vec4(x/view.x*2.-1.,1.-y/view.y*2.,0.,1.); }`;
+  const DFS = `#version 300 es
+precision highp float; in vec2 w; uniform vec4 d; out vec4 o;
+void main(){ float a=d.w*max(1.-length(vec2(w.x-d.x,(w.y-d.y)/.22))/d.z,0.); o=vec4(vec3(205.,168.,102.)/255.*a,a); }`;
+  function program(vs, fs) {
+    const p = gl.createProgram();
+    for (const [t, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, src); gl.compileShader(h); gl.attachShader(p, h); }
+    gl.linkProgram(p);
+    return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null;
+  }
+  function initGL() {
+    sp = program(VS, FS); dp = program(DVS, DFS);
+    if (!sp || !dp) return false;
+    su = { view: gl.getUniformLocation(sp, 'view'), dpr: gl.getUniformLocation(sp, 'dpr') };
+    du = { view: gl.getUniformLocation(dp, 'view'), d: gl.getUniformLocation(dp, 'd') };
+    vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+    vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, VMAX * VB, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, VB, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, VB, 8);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.UNSIGNED_BYTE, true, VB, 20);
+    gl.bindVertexArray(null);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    return true;
+  }
+  function use2d() {                                  // WebGL2 could not start: a canvas that has had a GL context cannot give a 2D one, so swap it
+    const c = canvas.cloneNode(false); canvas.replaceWith(c); canvas = c; gl = null; ctx = canvas.getContext('2d');
+  }
+  if (gl && !initGL()) use2d();
+  canvas.addEventListener('webglcontextlost', e => e.preventDefault());
+  canvas.addEventListener('webglcontextrestored', () => { if (gl && initGL()) request(); });
+
+  function put(x, y, qx, qy, hw, c) {
+    if (nv >= VMAX) return;
+    const k = nv * 6; vf[k] = x; vf[k + 1] = y; vf[k + 2] = qx; vf[k + 3] = qy; vf[k + 4] = hw;
+    const o = nv++ * VB + 20; vb[o] = c[0]; vb[o + 1] = c[1]; vb[o + 2] = c[2]; vb[o + 3] = c[3];
+  }
+  function curve(base) {                              // the same smooth curve the 2D path draws, sampled twice per segment
+    let n = 1, sx = RX[base], sy = RY[base]; CPX[0] = sx; CPY[0] = sy;
+    for (let j = 1; j < M - 1; j++) {
+      const p = base + j, ex = (RX[p] + RX[p + 1]) / 2, ey = (RY[p] + RY[p + 1]) / 2;
+      CPX[n] = (sx + 2 * RX[p] + ex) / 4; CPY[n++] = (sy + 2 * RY[p] + ey) / 4; CPX[n] = ex; CPY[n++] = ey; sx = ex; sy = ey;
+    }
+    CPX[n] = RX[base + M - 1]; CPY[n++] = RY[base + M - 1];
+    return n;
+  }
+  function normals(n, closed) {                       // mitred normals and tangents along CPX/CPY
+    for (let k = 0; k < n; k++) {
+      const a = k ? k - 1 : closed ? n - 2 : 0, b = k < n - 1 ? k + 1 : closed ? 1 : n - 1;
+      let ax = CPX[k] - CPX[a], ay = CPY[k] - CPY[a], bx = CPX[b] - CPX[k], by = CPY[b] - CPY[k], la = Math.hypot(ax, ay), lb = Math.hypot(bx, by);
+      if (!la) { ax = bx; ay = by; la = lb; } if (!lb) { bx = ax; by = ay; lb = la; }
+      ax /= la || 1; ay /= la || 1; bx /= lb || 1; by /= lb || 1;
+      let tx = ax + bx, ty = ay + by; const lt = Math.hypot(tx, ty);
+      if (lt < 1e-3) { tx = ax; ty = ay; } else { tx /= lt; ty /= lt; }
+      const m = 1 / Math.max(tx * ax + ty * ay, .5);
+      TGX[k] = tx; TGY[k] = ty; NX[k] = -ty * m; NY[k] = tx * m;
+    }
+  }
+  function strip(n, hw, c, caps) {                    // one ribbon, joined to the previous one by degenerate triangles
+    const h = hw + 1 / dpr, link = nv > 0; let cnt = 0;
+    const v = (x, y, qx, qy) => { put(x, y, qx, qy, hw, c); if (!cnt++ && link) put(x, y, qx, qy, hw, c); };
+    if (caps) { const x = CPX[0] - TGX[0] * h, y = CPY[0] - TGY[0] * h; v(x + NX[0] * h, y + NY[0] * h, h, h); v(x - NX[0] * h, y - NY[0] * h, h, -h); }
+    for (let k = 0; k < n; k++) { v(CPX[k] + NX[k] * h, CPY[k] + NY[k] * h, 0, h); v(CPX[k] - NX[k] * h, CPY[k] - NY[k] * h, 0, -h); }
+    if (caps) { const e = n - 1, x = CPX[e] + TGX[e] * h, y = CPY[e] + TGY[e] * h; v(x + NX[e] * h, y + NY[e] * h, h, h); v(x - NX[e] * h, y - NY[e] * h, h, -h); }
+    if (nv && nv < VMAX) { vb.copyWithin(nv * VB, (nv - 1) * VB, nv * VB); nv++; }
+  }
+  function socket(x0, y0, w, h, c) {                  // outline of a rounded rectangle, radius 4, as a closed ribbon starting mid-top
+    let n = 0; const add = (x, y) => { CPX[n] = x; CPY[n++] = y; };
+    add(x0 + w / 2, y0);
+    for (const [cx, cy, a0] of [[x0 + w - 4, y0 + 4, -90], [x0 + w - 4, y0 + h - 4, 0], [x0 + 4, y0 + h - 4, 90], [x0 + 4, y0 + 4, 180]])
+      for (let s = 0; s <= 6; s++) { const a = (a0 + s * 15) * Math.PI / 180; add(cx + 4 * Math.cos(a), cy + 4 * Math.sin(a)); }
+    add(x0 + w / 2, y0);
+    normals(n, true); strip(n, .75, c, false);
+  }
+  function drawGL(t, paint) {
+    gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    nv = 0;
+    if (horA > .01) {                                // dusk behind the horizon: a squashed radial gradient on one quad
+      const hy = box.y + box.h * .3;
+      gl.useProgram(dp); gl.uniform2f(du.view, vw, vh); gl.uniform4f(du.d, box.x + box.w / 2, hy, Math.max(box.w * .55, 200), .2 * horA);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    paint();
+    if (sockA > .02) {
+      const c = [205, 168, 102, Math.round(.9 * sockA * 255)];
+      for (let g = 0; g < 6; g++) { const x = sockEnd(g, box), y = sockY(g, box), r = Math.max(8, box.h * .05); socket(x - 3, y - r, r * 1.5, r * 2, c); }
+    }
+    if (!nv) return;
+    gl.useProgram(sp); gl.uniform2f(su.view, vw, vh); gl.uniform1f(su.dpr, dpr);
+    gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, vb, 0, nv * VB);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, nv); gl.bindVertexArray(null);
+  }
+
   function draw(t) {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, vw, vh);
+    if (gl) { if (gl.isContextLost()) return; drawGL(t, strings); } else { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, vw, vh); dusk2d(); strings(); sockets2d(); }
+    function strings() {
+      if (!gl) ctx.lineCap = ctx.lineJoin = 'round';
+      for (let i = 0; i < T; i++) {
+        const base = i * M, amb = i >= N, e = Math.min(1, energy[i]);
+        const sway = calm ? 0 : (amb ? 7 : 4.5) * (.6 + hash(i) * .8), sf = .55 + hash(i + 9) * .5, sp = i * .45;
+        for (let j = 0; j < M; j++) {
+          const p = base + j, a = Math.max(0, j - 1), b = Math.min(M - 1, j + 1);
+          let dx = X[base + b] - X[base + a], dy = Y[base + b] - Y[base + a]; const l = Math.sqrt(dx * dx + dy * dy) || 1; dx /= l; dy /= l;
+          const s = sway * Math.sin(t * sf + sp + UM[j] * 7) * SU[j];
+          const w = W[p] + s;
+          RX[p] = X[p] - dy * w; RY[p] = Y[p] + dx * w;
+        }
+        const gold = i % 5 === 0 || hl[i] > .05, mixg = gold ? Math.max(hl[i], .55) : 0;
+        const c = CREAM.map((v, n) => Math.round(v + (GOLD[n] - v) * Math.max(mixg, e * .6)));
+        const al = amb ? .1 + e * .3 : clamp(.34 + hash(i + 2) * .3 + hl[i] * .35 + e * .3, 0, 1);
+        const lw = (amb ? 1 : 1.15) + hl[i] * .9 + e * 1.2, glow = e > .2 || hl[i] > .4, ga = .05 + .1 * Math.max(e, hl[i]);
+        if (gl) {
+          const n = curve(base); normals(n, false);
+          if (glow) strip(n, lw * 2.5, [c[0], c[1], c[2], Math.round(ga * 255)], true);
+          strip(n, lw / 2, [c[0], c[1], c[2], Math.round(al * 255)], true);
+          continue;
+        }
+        path(base);
+        if (glow) { ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${ga})`; ctx.lineWidth = lw * 5; ctx.stroke(); }
+        ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${al})`; ctx.lineWidth = lw; ctx.stroke();
+      }
+    }
+  }
+  function dusk2d() {
     if (horA > .01) {                                // dusk behind the horizon
       const hy = box.y + box.h * .3, g = ctx.createRadialGradient(box.x + box.w / 2, hy, 0, box.x + box.w / 2, hy, Math.max(box.w * .55, 200));
       g.addColorStop(0, `rgba(205,168,102,${.2 * horA})`); g.addColorStop(1, 'rgba(205,168,102,0)');
       ctx.save(); ctx.translate(0, hy); ctx.scale(1, .22); ctx.translate(0, -hy); ctx.fillStyle = g; ctx.fillRect(0, hy - 900, vw, 1800); ctx.restore();
     }
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    for (let i = 0; i < T; i++) {
-      const base = i * M, amb = i >= N, e = Math.min(1, energy[i]);
-      const sway = calm ? 0 : (amb ? 7 : 4.5) * (.6 + hash(i) * .8), sf = .55 + hash(i + 9) * .5, sp = i * .45;
-      for (let j = 0; j < M; j++) {
-        const p = base + j, a = Math.max(0, j - 1), b = Math.min(M - 1, j + 1);
-        let dx = X[base + b] - X[base + a], dy = Y[base + b] - Y[base + a]; const l = Math.sqrt(dx * dx + dy * dy) || 1; dx /= l; dy /= l;
-        const s = sway * Math.sin(t * sf + sp + UM[j] * 7) * SU[j];
-        const w = W[p] + s;
-        RX[p] = X[p] - dy * w; RY[p] = Y[p] + dx * w;
-      }
-      const gold = i % 5 === 0 || hl[i] > .05, mixg = gold ? Math.max(hl[i], .55) : 0;
-      const c = CREAM.map((v, n) => Math.round(v + (GOLD[n] - v) * Math.max(mixg, e * .6)));
-      const al = amb ? .1 + e * .3 : clamp(.34 + hash(i + 2) * .3 + hl[i] * .35 + e * .3, 0, 1);
-      const lw = (amb ? 1 : 1.15) + hl[i] * .9 + e * 1.2;
-      path(base);
-      if (e > .2 || hl[i] > .4) { ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${.05 + .1 * Math.max(e, hl[i])})`; ctx.lineWidth = lw * 5; ctx.stroke(); }
-      ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${al})`; ctx.lineWidth = lw; ctx.stroke();
-    }
+  }
+  function sockets2d() {
     if (sockA > .02) {                               // the sockets the lines plug into
       ctx.strokeStyle = `rgba(205,168,102,${.9 * sockA})`; ctx.lineWidth = 1.5;
       for (let g = 0; g < 6; g++) {
