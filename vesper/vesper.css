@@ -1,54 +1,41 @@
-/* Vesper page: dusky, wide, long horizontals. Uses /shared/tokens.css. */
-#strings { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 0; pointer-events: none; display: block; }
+/* Vesper page: copy on the left, one sticky stage of bars on the right (on top when narrow). Uses /shared/tokens.css. */
+body { overflow-x: clip; }
 .site-header { position: relative; z-index: 3; }
-main { position: relative; z-index: 1; overflow-x: clip; }
-body { background:
-  radial-gradient(120% 60% at 50% 100%, rgba(205,168,102,.07), transparent 70%), var(--bg); }
 .small { font-size: .9375rem; }
 code { font: .9em ui-monospace, monospace; color: var(--text); background: var(--raised); padding: .1em .35em; border-radius: .25rem; }
 
-/* strings in flight stay readable under text: a tight bg-coloured glow hugs the glyphs, no visible blotch */
-.copy { position: relative; max-width: 36rem; }
-.copy :is(h1, h2, p, li, dt, dd, summary) { text-shadow: 0 0 .35em var(--bg), 0 0 .8em var(--bg), 0 0 1.4em var(--bg); }
-.copy.narrow { max-width: 44rem; }
+.show { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.stage { grid-column: 2; grid-row: 1; position: sticky; top: 0; align-self: start; height: 100vh; height: 100svh; overflow: hidden; contain: strict; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.stage:active { cursor: grabbing; }
+.scenes { grid-column: 1; grid-row: 1; padding-left: var(--pad); }
+.scene { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; max-width: 36rem; margin-left: auto; padding: 4rem 0; }
 
 /* hero */
-.hero { position: relative; min-height: calc(100svh - 7rem); display: flex; flex-direction: column; }
-.hero .slot { position: relative; height: 40svh; min-height: 15rem; }
-.hero-copy { position: relative; width: 100%; padding-bottom: 3rem; }
 .app-icon { display: block; width: 4rem; height: 4rem; border-radius: 1rem; margin-bottom: 1.25rem; }
-.hero h1 { font-weight: 300; font-size: clamp(4rem, 15vw, 10.5rem); letter-spacing: -.03em; line-height: .9; margin-bottom: .2em; }
-.lead { font-size: clamp(1.125rem, 2.2vw, 1.4rem); line-height: 1.5; color: var(--text); max-width: 30rem; }
+.hero h1 { font-weight: 300; font-size: clamp(4rem, 10vw, 9rem); letter-spacing: -.03em; line-height: .9; margin-bottom: .2em; }
+.lead { font-size: clamp(1.125rem, 1.6vw, 1.3rem); line-height: 1.5; max-width: 30rem; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-block: 1.5rem 1rem; }
 .cta .alt { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); }
 .cta .alt:hover { color: var(--text); }
 .btn [data-size] { font-weight: 400; opacity: .75; }
-@media (min-width: 62rem) {
-  .hero { min-height: calc(100svh - 4.5rem); justify-content: flex-end; }
-  .hero .slot { position: absolute; inset: 0 0 0 38%; height: auto; }
-  .hero-copy { padding-bottom: clamp(2rem, 8vh, 5rem); }
-}
 
-/* scenes: a full-bleed stage for the strings, then the copy */
-.scene { padding-bottom: clamp(3rem, 9vw, 7rem); }
-.stage { height: clamp(15rem, 40svh, 28rem); }
-.tall-stage { height: clamp(16rem, 46svh, 32rem); }
-.split { display: grid; gap: 2.5rem; align-items: start; }
-@media (min-width: 62rem) {
-  .split { grid-template-columns: 5fr 7fr; gap: 4rem; }
-  .split.flip { grid-template-columns: 7fr 5fr; }
-  .split.flip .copy { order: 2; justify-self: end; }
-}
-.scene h2 { font-weight: 300; font-size: clamp(2.1rem, 5.2vw, 4rem); letter-spacing: -.02em; }
+.scene h2 { font-weight: 300; font-size: clamp(2.1rem, 4vw, 3.5rem); letter-spacing: -.02em; text-wrap: balance; }
 .scene p { color: var(--muted); }
 .scene .copy > p:first-of-type { color: var(--text); }
-.shot { margin: 0; }
-.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); box-shadow: 0 2rem 4rem -1.5rem rgba(0,0,0,.7); }
-.shot.wide { margin-top: 3rem; }
-.shot.tall img { max-width: 20rem; margin-inline: auto; }
-.shot.phone img { max-width: 17rem; margin-inline: auto; }
-.shot.dialog img { max-width: 40rem; }
-@media (min-width: 62rem) { .shot.tall img { margin-inline: 0 auto; } }
+.shot { margin: 2rem 0 0; }
+.shot img { display: block; max-width: 100%; max-height: 60svh; width: auto; height: auto; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); }
+
+/* a piece is centred on the stage and moved by bars.js; sizes are in stage units */
+.pc { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); margin: calc(var(--u) * var(--h) / -2) 0 0 calc(var(--u) * var(--w) / -2); will-change: transform, opacity; opacity: 0; }
+.stage:not(.ready) .pc { visibility: hidden; }
+/* 24 identical rounded bars; every shape comes from where they sit, never from stretching them. */
+.bar { --w: 46; --h: 170; border-radius: calc(var(--u) * 23); }
+.bar > i { position: absolute; inset: 0; border-radius: inherit; background: var(--gold); opacity: 0; }
+.hub { --w: 250; --h: 250; border-radius: 50%; background: var(--gold); }
+.hub::after { content: ""; position: absolute; inset: 44%; border-radius: 50%; background: var(--bg); }
+.word { --w: 240; --h: 50; text-align: center; font: 500 calc(var(--u) * 38)/1.3 var(--body); color: var(--muted); white-space: nowrap; }
+.act { position: absolute; right: 1rem; bottom: 4.5rem; z-index: 5; min-height: 2.75rem; padding: .4rem 1rem; background: var(--bg); border: 1px solid var(--line); border-radius: .5rem; color: var(--muted); font: 400 .875rem/1.4 var(--body); cursor: pointer; }
+.act:hover { color: var(--text); border-color: var(--gold); }
 
 /* facts: long hairline rows, not cards */
 .facts { margin: 1.5rem 0 0; }
@@ -78,10 +65,25 @@ code { font: .9em ui-monospace, monospace; color: var(--text); background: var(-
 .faq details p { color: var(--muted); max-width: 40rem; margin-bottom: 1.25rem; }
 .site-footer { position: relative; z-index: 1; }
 
-/* calm: strings are drawn once as finished shapes by strings.js; copy halo is kept */
-html.calm .shot img { box-shadow: none; }
-@media (max-width: 40rem) { .copy::before { inset: -1.5rem -1rem; } }
+/* faq */
+.faq { position: relative; padding-block: clamp(3rem, 8vw, 6rem); border-top: 1px solid var(--line); }
+.faq h2 { font-weight: 300; }
+.faq details { border-top: 1px solid var(--line); max-width: 52rem; }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding: 1rem 0; min-height: 2.75rem; font: 500 1.125rem/1.4 var(--display); }
+.faq details p { color: var(--muted); max-width: 40rem; margin-bottom: 1.25rem; }
 
-/* strings in flight may pass behind text: a dark glow keeps every letter legible */
-.copy h1, .copy h2, .copy p, .copy dt, .copy dd, .copy .alt { text-shadow: 0 0 .5rem var(--bg), 0 0 1.25rem var(--bg), 0 0 2rem var(--bg); }
-.btn { text-shadow: none; }
+/* motion off: finished still shapes, no "play" button except for unplugging */
+html.calm .stage { cursor: auto; }
+html.calm .stage:not([data-on="2"]) .act { display: none; }
+
+@media (max-width: 61.99rem) {
+  .show { display: block; }
+  .stage { height: 48vh; height: 48svh; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .scenes { padding: 0 var(--pad); }
+  .scene { min-height: 80vh; min-height: 80svh; justify-content: flex-start; margin: 0 auto; padding: 2.5rem 0; scroll-margin-top: 48svh; }
+  .scene:last-child { min-height: 90svh; }
+  .hero h1 { font-size: 4rem; }
+  .act { right: .5rem; bottom: .5rem; font-size: .8125rem; }
+}
+@media (scripting: none) { .stage { display: none; } .show { display: block; } .scene { min-height: 0; margin-inline: auto; padding-inline: var(--pad); } }

@@ -22,17 +22,16 @@
 <link rel="preload" href="/shared/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/shared/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/shared/tokens.css">
-<link rel="stylesheet" href="/vesper/vesper.css">
+<link rel="stylesheet" href="/vesper/vesper.css?v=bars">
 <script src="/shared/shell.js"></script>
 <script src="/shared/downloads.js" defer></script>
-<script src="/vesper/strings.js" defer></script>
+<script src="/vesper/bars.js" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vesper","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, Linux, Android","description":"A music player built on plugins for catalogs, stream resolvers and lyrics, with an equaliser, offline downloads and sync.","url":"https://vortexmc.space/vesper/","image":"https://vortexmc.space/vesper/og.jpg","author":{"@type":"Person","name":"Pablo"},"downloadUrl":"https://github.com/PABLO-EXT0/agmusic/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<canvas id="strings" aria-hidden="true"></canvas>
 <header class="site-header"><div class="wrap">
   <a class="wordmark" href="/">Pablo</a>
   <nav aria-label="Apps">
@@ -46,9 +45,17 @@
 
 <main id="main" data-repo="PABLO-EXT0/agmusic">
 
-<section class="hero">
-  <div class="slot" data-shape="v" aria-hidden="true"></div>
-  <div class="wrap hero-copy">
+<div class="show">
+<div class="stage" data-on="0">
+<div class="pc hub" aria-hidden="true"></div>
+<div class="pc word" aria-hidden="true">Catalog</div>
+<div class="pc word" aria-hidden="true">Streams</div>
+<div class="pc word" aria-hidden="true">Lyrics</div>
+<button class="act" type="button">Play a run</button>
+</div>
+<div class="scenes">
+
+<section class="scene hero" data-scene="0">
     <div class="copy">
       <img class="app-icon" src="/vesper/img/icon.webp" width="64" height="64" alt="">
       <h1>Vesper</h1>
@@ -59,23 +66,17 @@
       </p>
       <p class="muted small">Version <span data-version>on the releases page</span>. Windows, Linux and Android.</p>
     </div>
-  </div>
 </section>
 
-<section class="scene" aria-labelledby="h-home">
-  <div class="slot stage" data-shape="wave" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="copy narrow">
+<section class="scene" data-scene="1" aria-labelledby="h-home">
+    <div class="copy">
       <h2 id="h-home">One quiet place for what you play.</h2>
       <p>Home, search, library, queue and playlists sit in a single dark window. The player rail stays at the bottom: seek, skip, repeat, ten-second jumps and a Song or Video switch.</p>
     </div>
     <figure class="shot wide"><img src="/vesper/img/home.webp" width="1800" height="1125" alt="Vesper's home screen on desktop: continue listening, heavy rotation, recent tracks and the player bar. Demo data." fetchpriority="low"></figure>
-  </div>
 </section>
 
-<section class="scene" aria-labelledby="h-plugins">
-  <div class="slot stage" data-shape="sockets" aria-hidden="true"></div>
-  <div class="wrap split">
+<section class="scene" data-scene="2" aria-labelledby="h-plugins">
     <div class="copy">
       <h2 id="h-plugins">Plug in what you listen with.</h2>
       <p>Vesper itself is the player. Where songs, streams and lyrics come from is decided by plugins, and each can be switched on or off in Settings.</p>
@@ -87,35 +88,26 @@
       </dl>
     </div>
     <figure class="shot"><img src="/vesper/img/plugins.webp" width="1400" height="920" alt="Vesper's Settings page listing installed plugins with Catalog, Stream resolver, Lyrics and Scrobbler tags and Enable or Disable buttons." loading="lazy"></figure>
-  </div>
 </section>
 
-<section class="scene" aria-labelledby="h-lyrics">
-  <div class="slot stage" data-shape="lyrics" aria-hidden="true"></div>
-  <div class="wrap split flip">
+<section class="scene" data-scene="3" aria-labelledby="h-lyrics">
     <div class="copy">
       <h2 id="h-lyrics">Lyrics that keep time.</h2>
       <p>Open the lyrics drawer and the current line is highlighted as the song moves. Time-synced lyrics come from the LRCLIB plugin; when a track has none, plain text is shown instead.</p>
     </div>
     <figure class="shot tall"><img src="/vesper/img/lyrics.webp" width="600" height="1333" alt="Vesper's lyrics drawer with synced lines and timestamps; one line is highlighted in gold." loading="lazy"></figure>
-  </div>
 </section>
 
-<section class="scene" aria-labelledby="h-eq">
-  <div class="slot stage" data-shape="eq" aria-hidden="true"></div>
-  <div class="wrap split">
+<section class="scene" data-scene="4" aria-labelledby="h-eq">
     <div class="copy">
       <h2 id="h-eq">Shape the sound, five bands wide.</h2>
       <p>A live five-band equaliser on desktop, from 60 Hz to 14 kHz, saved automatically. Start from Flat, Bass Boost, Vocal, Treble, Rock or Electronic and nudge from there.</p>
       <p class="muted">Also in the player: crossfade up to 12 seconds, skip silence, loudness normalisation, speed from 0.75x to 2x, a sleep timer and an audio output switcher.</p>
     </div>
     <figure class="shot dialog"><img src="/vesper/img/equalizer.webp" width="900" height="723" alt="Vesper's desktop equaliser dialog with six presets and five sliders, the Rock preset selected." loading="lazy"></figure>
-  </div>
 </section>
 
-<section class="scene" aria-labelledby="h-lib">
-  <div class="slot stage" data-shape="grooves" aria-hidden="true"></div>
-  <div class="wrap split flip">
+<section class="scene" data-scene="5" aria-labelledby="h-lib">
     <div class="copy">
       <h2 id="h-lib">Keep it, take it, carry it over.</h2>
       <dl class="facts">
@@ -125,12 +117,9 @@
       </dl>
     </div>
     <figure class="shot"><img src="/vesper/img/library.webp" width="1600" height="1000" alt="Vesper's library showing twelve liked tracks with filter chips, sort menu and Play all." loading="lazy"></figure>
-  </div>
 </section>
 
-<section class="scene" id="download" aria-labelledby="h-dl">
-  <div class="slot stage tall-stage" data-shape="horizon" aria-hidden="true"></div>
-  <div class="wrap split">
+<section class="scene" data-scene="6" id="download" aria-labelledby="h-dl">
     <div class="copy">
       <h2 id="h-dl">Take it with you.</h2>
       <p>One release feeds all three platforms. Updates arrive from inside the app, under Settings.</p>
@@ -142,8 +131,10 @@
       </ul>
     </div>
     <figure class="shot phone"><img src="/vesper/img/mobile.webp" width="560" height="1212" alt="Vesper on a phone: the home screen with the mini player at the bottom." loading="lazy"></figure>
-  </div>
 </section>
+
+</div>
+</div>
 
 <section class="faq" aria-labelledby="h-faq">
   <div class="wrap">
