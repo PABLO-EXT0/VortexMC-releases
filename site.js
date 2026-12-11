@@ -1,24 +1,12 @@
-// Page behaviour: motion switch, menu, entrance effects, feature tabs, tilting screenshots, downloads.
+// Page behaviour: entrance effects, feature tabs, tilting screenshots, downloads.
 (() => {
 'use strict';
 const root = document.documentElement, $ = id => document.getElementById(id);
 const calm = () => root.classList.contains('calm');
 const changed = () => dispatchEvent(new Event('vmc:change'));
 
-// Motion is on for everyone by default; this switch turns it off and remembers the choice.
-const motion = $('motion');
-const label = () => { motion.textContent = calm() ? 'Motion off' : 'Motion on'; };
-motion.addEventListener('click', () => {
-  root.classList.toggle('calm');
-  try { localStorage.setItem('vmc-motion', calm() ? 'calm' : 'full'); } catch (e) {}
-  label(); tilt(); changed();
-});
-
-const bar = document.querySelector('.bar'), menu = $('menu');
-const open = on => { bar.classList.toggle('open', on); menu.setAttribute('aria-expanded', String(on)); };
-menu.addEventListener('click', () => open(!bar.classList.contains('open')));
-$('links').addEventListener('click', e => { if (e.target.closest('a')) open(false); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) { open(false); menu.focus(); } });
+// Motion switch, calm mode and the header live in shared/shell.js. Changes arrive as the 'motionchange' event.
+addEventListener('motionchange', () => { tilt(); changed(); });
 
 const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
 document.querySelectorAll('[data-reveal]').forEach(el => seen.observe(el));
@@ -63,14 +51,13 @@ function tilt() {
 }
 const queue = () => { if (!queued) { queued = true; requestAnimationFrame(tilt); } };
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { px = e.clientX; py = e.clientY; queue(); } }, {passive: true});
-addEventListener('scroll', () => { bar.classList.toggle('solid', scrollY > 24); queue(); }, {passive: true});
+addEventListener('scroll', queue, {passive: true});
 addEventListener('resize', queue);
-bar.classList.toggle('solid', scrollY > 24);
-label(); tilt();
+tilt();
 
 document.querySelectorAll('button.copy').forEach(copy => copy.addEventListener('click', () => {
   const code = copy.previousElementSibling;
-  const done = text => { copy.textContent = text; setTimeout(() => copy.textContent = 'Copy', 2000); };
+  const done = text => { copy.textContent = text + ' ✓'; copy.classList.add('ok'); setTimeout(() => { copy.textContent = 'Copy'; copy.classList.remove('ok'); }, 2000); };
   const select = () => { getSelection().selectAllChildren(code); done('Selected'); };
   navigator.clipboard ? navigator.clipboard.writeText(code.textContent).then(() => done('Copied'), select) : select();
 }));
@@ -98,7 +85,7 @@ document.querySelectorAll('button.copy').forEach(copy => copy.addEventListener('
       if(d['zip-'+k])$('zip-'+k).href=d['zip-'+k].url;
     }
     const m=d[os];
-    if(m){$('dl-hero').href=m.url;$('dl-hero').textContent='Download for '+(os==='win'?'Windows':'Linux');$('file-hero').textContent=m.name+' · '+m.mb+' MB · free, no telemetry'}
+    if(m){const c=$('card-'+os);if(c)c.classList.add('you');const e=$('dl-end');e.href=m.url;e.textContent='Download for '+(os==='win'?'Windows':'Linux');$('dl-hero').href=m.url;$('dl-hero').textContent='Download for '+(os==='win'?'Windows':'Linux');$('file-hero').textContent=m.name+' · '+m.mb+' MB · free, no telemetry'}
   }
   try{const c=JSON.parse(localStorage.getItem(KEY));if(c)apply(c)}catch(e){}
   fetch('https://api.github.com/repos/PABLO-EXT0/VortexMC-releases/releases?per_page=5',{headers:{Accept:'application/vnd.github+json'}})
