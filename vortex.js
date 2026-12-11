@@ -3,13 +3,12 @@
 (() => {
 'use strict';
 const root = document.documentElement, canvas = document.getElementById('vortex');
-const gl = canvas && canvas.getContext('webgl2', {antialias: true, alpha: true});
-if (!canvas || !gl || !document.querySelector('main')) { root.classList.add('nogl'); return; } // page works without the blocks
+const gl = canvas.getContext('webgl2', {antialias: true, alpha: true});
 
 /* ---------- shapes: drawn on a small 2D canvas, one block per filled cell ---------- */
 const GRID = 34;
 const DRAW = {
-  logo: g => { g.scale(34 / 32, 34 / 32); g.fill(new Path2D((document.getElementById('mark-path') || {getAttribute: () => ''}).getAttribute('d'))); },
+  logo: g => { g.scale(34 / 32, 34 / 32); g.fill(new Path2D(document.getElementById('mark-path').getAttribute('d'))); },
   ring: () => {},
   check: g => { line(g, 5, [4, 18], [13, 27], [30, 8]); },
   grid: g => { for (const [x, y] of [[3, 3], [19, 3], [3, 19], [19, 19]]) { g.lineWidth = 3.4; g.strokeRect(x + 1, y + 1, 10, 10); g.fillRect(x + 4, y + 4, 4, 4); } },
@@ -58,7 +57,7 @@ function flat() {
     c.width = c.height = GRID * 12; g.clearRect(0, 0, c.width, c.height);
     for (const [x, y, z] of shape(s.dataset.shape)) {
       if (z !== .5) continue;
-      g.fillStyle = `hsl(${36 + (x + y + 34) / 12} 50% ${50 + (x + y) / 8}%)`; g.fillRect((x + GRID / 2 - .5) * 12, (y + GRID / 2 - .5) * 12, 11, 11);
+      g.fillStyle = `hsl(${28 + (x + y + 34) / 4} 92% ${48 + (x + y) / 6}%)`; g.fillRect((x + GRID / 2 - .5) * 12, (y + GRID / 2 - .5) * 12, 11, 11);
     }
   }
 }
@@ -72,7 +71,7 @@ const rnd = (() => { let s = 7; return () => (s = s * 16807 % 2147483647) / 2147
 const P = Array.from({length: N}, (_, i) => ({
   amb: i >= SHAPE_MAX, a: rnd(), b: rnd(), c: rnd(),
   x: (rnd() - .5) * 120, y: (rnd() - .5) * 120, z: (rnd() - .5) * 120,
-  vx: 0, vy: 0, vz: 0, spin: 6 * rnd(), col: [.16, .14, .1], glow: 0, size: 0
+  vx: 0, vy: 0, vz: 0, spin: 6 * rnd(), col: [.1, .17, .22], glow: 0, size: 0
 }));
 
 /* ---------- GL ---------- */
@@ -99,20 +98,20 @@ void main(){
   float rim = max(dot(n, normalize(vec3(.9,.25,-.25))), 0.);
   vec3 L = core - vW; float dist = length(L);
   float lamp = max(dot(n, L/dist), 0.) * exp(-dist/reach) * vC.a;
-  vec3 col = vC.rgb * (.26 + .86*key) + vec3(.36,.30,.20)*rim*.38 + vec3(.9,.7,.4)*lamp*1.15;
+  vec3 col = vC.rgb * (.26 + .86*key) + vec3(.10,.42,.55)*rim*.38 + vec3(1.,.62,.2)*lamp*1.15;
   // bevel: a lit lip on each face edge, a soft dark one just inside
   vec3 q = abs(vP); float e = max(min(q.x,q.y), max(min(q.y,q.z), min(q.x,q.z)));
   col *= 1. + .55*smoothstep(.84,.93,e) - .16*smoothstep(.62,.84,e)*(1.-smoothstep(.84,.9,e));
-  col += vec3(1.,.9,.7) * pow(max(dot(reflect(vec3(0.,0.,1.), n), normalize(vec3(-.4,-.7,-.55))),0.),18.) * .28;
+  col += vec3(1.,.8,.5) * pow(max(dot(reflect(vec3(0.,0.,1.), n), normalize(vec3(-.4,-.7,-.55))),0.),18.) * .28;
   float fog = smoothstep(-80., 950., vW.z);
-  o = vec4(mix(col, vec3(.055,.051,.043), fog), 1.);
+  o = vec4(mix(col, vec3(.024,.051,.071), fog), 1.);
 }`;
 const HVS = `#version 300 es
 layout(location=0) in vec2 p; uniform vec2 view, at; uniform float r; out vec2 q;
 void main(){ q=p; vec2 w=at+p*r; gl_Position=vec4(w.x*2./view.x,-w.y*2./view.y,0.,1.); }`;
 const HFS = `#version 300 es
 precision highp float; in vec2 q; out vec4 o; uniform float power;
-void main(){ float d=length(q); float a=power*pow(max(1.-d,0.),2.2); o=vec4(vec3(.8,.66,.4)*a, a); }`;
+void main(){ float d=length(q); float a=power*pow(max(1.-d,0.),2.2); o=vec4(vec3(1.,.6,.16)*a, a); }`;
 
 let prog, halo, vao, hvao, buf, U, HU;
 const data = new Float32Array(N * 9);
@@ -210,7 +209,7 @@ function frame(ms) {
       wx = Math.cos(ang) * rad; wy = Math.sin(ang) * rad * .62 + Math.sin(t * .7 + p.c * 9) * 8; wz = 150 + p.c * 800 + Math.sin(ang) * 120;
       size = (narrow ? 4 : 6) + p.c * p.c * (narrow ? 9 : 16);
       const ember = p.a * 13 % 1 > .82;
-      tr = ember ? .80 : .21; tg = ember ? .66 : .18; tb = ember ? .40 : .13; glow = 0;
+      tr = ember ? .85 : .13; tg = ember ? .46 : .27; tb = ember ? .08 : .35; glow = 0;
       const f = 1 + wz / 1500, dx = wx / f - mx, dy = wy / f - my, d = Math.hypot(dx, dy);
       if (!calm && d < 150) { wx += dx / (d + 1) * (150 - d) * .7; wy += dy / (d + 1) * (150 - d) * .7; }
       p.spin += calm ? 0 : .004 * dt * (p.c - .5) * 3;
@@ -222,13 +221,13 @@ function frame(ms) {
         const q = pts[used]; gx = q[0]; gy = q[1]; gz = q[2]; want = .97;
         if (!calm) gz += Math.sin(t * 1.7 - Math.hypot(gx, gy) * .42) * .55;
         const warm = Math.max(0, Math.min(1, (gx + gy + 22) / 44)), front = gz < -.9 ? 1.1 : 1;
-        tr = (.62 + .27 * warm) * front; tg = (.46 + .31 * warm) * front; tb = (.22 + .28 * warm) * front; glow = 1;
+        tr = (.72 + .28 * warm) * front; tg = (.30 + .38 * warm) * front; tb = .015 + .12 * warm; glow = 1;
       } else {
         // spare blocks orbit the shape as loose debris
         const rad = ring(current) + p.a * 9, ang = p.b * 6.283 + t * (.12 + p.c * .22) * (current === 'ring' ? .5 : 1);
         gx = Math.cos(ang) * rad * (current === 'ring' ? 1.35 : 1); gy = Math.sin(ang) * rad * .8; gz = (p.c - .5) * 10 + Math.sin(ang) * 5;
         want = p.c > (current === 'ring' ? .55 : .86) ? .25 + p.a * .45 : 0;
-        const ember = p.c * 17 % 1 > .55; tr = ember ? .80 : .22; tg = ember ? .66 : .19; tb = ember ? .40 : .14; glow = .4;
+        const ember = p.c * 17 % 1 > .55; tr = ember ? .9 : .14; tg = ember ? .52 : .3; tb = ember ? .1 : .4; glow = .4;
       }
       if (calm) { p.x = gx; p.y = gy; p.z = gz; p.vx = p.vy = p.vz = 0; p.size = want; p.col = [tr, tg, tb]; }
       else {

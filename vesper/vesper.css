@@ -1,5 +1,6 @@
 /* Vesper page: copy on the left, one sticky stage of bars on the right (on top when narrow). Uses /shared/tokens.css. */
 body { overflow-x: clip; }
+.site-header { position: relative; z-index: 3; }
 .small { font-size: .9375rem; }
 code { font: .9em ui-monospace, monospace; color: var(--text); background: var(--raised); padding: .1em .35em; border-radius: .25rem; }
 

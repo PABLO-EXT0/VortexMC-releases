@@ -126,7 +126,6 @@ function Motion(o) {
 
 (() => {
 const N = 24, stage = document.querySelector('.stage');
-if (!stage || !stage.querySelector('.hub')) return;
 const COL = ['#F1EBDF', '#F2C57E', '#E39A5A', '#D0644A'];
 const bars = Array.from({length: N}, () => {
   const el = document.createElement('div');
