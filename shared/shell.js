@@ -6,10 +6,12 @@
   const calm = () => root.classList.contains('calm');
   const initial = stored();
   root.classList.toggle('calm', initial === 'calm' || (initial !== 'full' && matchMedia('(prefers-reduced-motion: reduce)').matches));
+  root.classList.toggle('full', initial === 'full'); // an explicit "Motion on" overrides the OS reduced-motion CSS
 
   // Any page can call this; the header button does.
   function set(on) {
     root.classList.toggle('calm', on);
+    root.classList.toggle('full', !on);
     try { localStorage.setItem(KEY, on ? 'calm' : 'full'); } catch (e) {}
     paint();
     dispatchEvent(new CustomEvent('motionchange', { detail: { calm: on } }));

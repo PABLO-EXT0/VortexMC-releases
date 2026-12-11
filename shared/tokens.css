@@ -8,6 +8,8 @@
   --bg: #0E0D0B; --surface: #131210; --raised: #1C1B18;
   --text: #F1EBDF; --muted: #AAA398; --gold: #CDA866; --on-gold: #1C1506;
   --line: rgba(241, 235, 223, .1);
+  --gold-2: #E2C48F; --gold-glow: rgba(205, 168, 102, .28); --glass: rgba(28, 27, 24, .55);
+  --text-2: #C6BFB1;
   --display: Fraunces, Georgia, serif;
   --body: Inter, system-ui, sans-serif;
   --wrap: 72rem; --pad: clamp(1rem, 4vw, 2rem);
@@ -29,32 +31,91 @@ a { color: inherit; text-decoration-color: var(--gold); text-underline-offset: .
 .skip:focus { top: .5rem; }
 
 /* Primary button: flat gold, dark text. */
-.btn { display: inline-flex; align-items: center; gap: .5em; min-height: 2.75rem; padding: .5rem 1.25rem; border: 0; border-radius: .5rem;
-  background: var(--gold); color: var(--on-gold); font: 600 1rem/1.2 var(--body); text-decoration: none; cursor: pointer; }
-.btn:hover { background: #D9B87E; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 2.75rem; padding: .5rem 1.25rem; border: 0; border-radius: .5rem;
+  background: var(--gold); color: var(--on-gold); font: 600 1rem/1.2 var(--body); text-decoration: none; cursor: pointer;
+  box-shadow: 0 8px 28px -10px var(--gold); transition: box-shadow .25s, background-color .2s, translate .25s; }
+.btn:hover { background: #D9B87E; box-shadow: 0 0 34px 2px var(--gold-glow), 0 8px 28px -8px var(--gold); translate: var(--mx, 0) var(--my, -1px); }
+.btn:active { translate: 0 1px; }
+/* Secondary: quiet outline. */
+.btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.ghost:hover { background: rgba(241, 235, 223, .06); box-shadow: inset 0 0 0 1px var(--gold); translate: 0 -1px; }
 /* Download link matching the visitor's OS (set by downloads.js). */
 a[data-asset].is-you { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-/* Header: wordmark and switch on row one, app links on row two below 40rem, one row above. */
-.site-header { border-bottom: 1px solid var(--line); background: var(--bg); }
+/* Header: sticky glass. Wordmark and switch on row one, app links on row two below 40rem, one row above. */
+.site-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: rgba(14, 13, 11, .62); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-header { background: var(--bg); } }
 .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; padding-block: .5rem; }
-.wordmark { font: 600 1.5rem/1 var(--display); color: var(--gold); text-decoration: none; padding: .5rem 0; margin-right: auto; }
+.wordmark { display: inline-flex; align-items: center; gap: .55rem; font: 600 1.5rem/1 var(--display); color: var(--gold); text-decoration: none; padding: .5rem 0; margin-right: auto; }
+.wordmark svg { width: 1.75rem; height: 1.75rem; fill: currentColor; }
 .site-header nav { order: 3; flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-.site-header nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); text-decoration: none; }
-.site-header nav a:hover, .site-header nav a[aria-current] { color: var(--text); }
-.site-header nav a[aria-current] { text-decoration: underline; }
-.motion-switch { min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); color: var(--text); font: 500 .875rem/1 var(--body); cursor: pointer; }
+.site-header nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
+.site-header nav a:hover { color: var(--text); }
+.site-header nav a[aria-current] { color: var(--text); border-bottom-color: var(--gold); }
+.nav-cta { min-height: 2.5rem; padding: .35rem 1rem; font-size: .9375rem; }
+.motion-switch { min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--line); border-radius: .5rem; background: rgba(19, 18, 16, .7); color: var(--text); font: 500 .875rem/1 var(--body); cursor: pointer; }
 .motion-switch:hover { background: var(--raised); }
 @media (min-width: 40rem) {
   .site-header nav { order: 0; flex: 0 1 auto; margin-right: auto; }
   .wordmark { margin-right: 0; }
+  .site-header .wrap { flex-wrap: nowrap; }
 }
 
 .site-footer { border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); padding-block: 2rem; font-size: .9375rem; }
-.site-footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
+.site-footer .wrap > span { margin-left: auto; }
 .site-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 /* Calm mode: no animation, no view transition. Pages add their own html.calm rules for finished static shapes. */
 html.calm *, html.calm *::before, html.calm *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 html.calm { view-transition-name: none; }
 html.calm::view-transition-group(*), html.calm::view-transition-old(*), html.calm::view-transition-new(*) { animation: none !important; }
+
+
+/* ---- Phase 1.4: light and grain. Static layers, no animation, no blend modes. ---- */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(60rem 34rem at 50% -8%, rgba(205, 168, 102, .13), transparent 70%); }
+body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ---- Phase 2.1: glass surfaces. Blur capped at 14px, solid fill where unsupported. ---- */
+.glass { background: var(--glass); border: 1px solid var(--line); -webkit-backdrop-filter: blur(12px) saturate(1.15); backdrop-filter: blur(12px) saturate(1.15); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: var(--raised); } }
+
+/* ---- Phase 2.2: bento grid. 6 columns on wide screens, one column on phones. Tiles take .span-2..6 and .row-2. ---- */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(8rem, auto); gap: 1rem; margin-block: 1.5rem; }
+.bento > * { grid-column: span 6; }
+.bento .tile { position: relative; display: flex; flex-direction: column; gap: .4rem; padding: 1.25rem; border-radius: 1.125rem; overflow: hidden; transition: border-color .25s, translate .25s; }
+.bento .tile:hover { border-color: rgba(205, 168, 102, .5); translate: 0 -3px; }
+.bento .tile h3 { font-size: 1.35rem; margin: 0; }
+.bento .tile p { margin: 0; color: var(--text-2); font-size: .975rem; }
+.bento .tile .k { color: var(--gold); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+.bento .tile img { margin-top: auto; width: 100%; border-radius: .625rem; border: 1px solid var(--line); object-fit: cover; object-position: top left; }
+@media (min-width: 48rem) {
+  .bento .span-2 { grid-column: span 2; } .bento .span-3 { grid-column: span 3; } .bento .span-4 { grid-column: span 4; }
+  .bento .row-2 { grid-row: span 2; }
+}
+
+/* ---- Phase 2.4: window frame for screenshots. Wrap an <img> in .frame. ---- */
+.frame { position: relative; margin: 0; border: 1px solid var(--line); border-radius: .875rem; overflow: hidden; background: var(--raised);
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .8), 0 30px 80px -50px rgba(205, 168, 102, .35); transition: translate .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s; }
+.frame::before { content: ""; display: block; height: 1.75rem; border-bottom: 1px solid var(--line);
+  background: radial-gradient(circle at .9rem 50%, rgba(241, 235, 223, .28) 0 .2rem, transparent .25rem), radial-gradient(circle at 1.7rem 50%, rgba(241, 235, 223, .28) 0 .2rem, transparent .25rem), radial-gradient(circle at 2.5rem 50%, rgba(241, 235, 223, .28) 0 .2rem, transparent .25rem), rgba(241, 235, 223, .03); }
+.frame > img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; box-shadow: none; }
+.frame:hover { translate: 0 -4px; box-shadow: 0 50px 80px -30px rgba(0, 0, 0, .85), 0 30px 90px -40px rgba(205, 168, 102, .5); }
+
+/* ---- Phase 3.4: leaving a page. Cross-document view transition: the old page zooms and fades, the new one rises in.
+   Browsers without support navigate normally. Calm mode and reduced motion switch it off (rules below). ---- */
+::view-transition-old(root) { animation: vt-out .38s cubic-bezier(.6, 0, .9, .4) both; }
+::view-transition-new(root) { animation: vt-in .5s .1s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes vt-out { to { opacity: 0; transform: scale(1.06); filter: blur(4px); } }
+@keyframes vt-in { from { opacity: 0; transform: scale(.985); } }
+
+/* Hooks for later phases (4 and 5): see shared/HOOKS.md. [data-hero-fx] is an empty, aria-hidden layer behind a hero. */
+[data-hero-fx] { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+
+/* ---- Phase 1.2: reduced motion without JavaScript. shell.js adds html.calm for the same case and for the visitor's own choice. ---- */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.full) *, html:not(.full) *::before, html:not(.full) *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  html:not(.full)::view-transition-group(*), html:not(.full)::view-transition-old(*), html:not(.full)::view-transition-new(*) { animation: none !important; }
+}

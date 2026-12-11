@@ -1,27 +1,25 @@
-// Page behaviour: motion switch, menu, entrance effects, feature tabs, tilting screenshots, downloads.
+// Page behaviour: entrance effects, feature tabs, tilting screenshots, downloads.
 (() => {
 'use strict';
 const root = document.documentElement, $ = id => document.getElementById(id);
+// Reveal hiding in CSS only applies under .js-ready, which is set here, so a mismatched or failed script can never leave content hidden.
+root.classList.add('js-ready');
+const revealAll = () => document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('in'));
+setTimeout(revealAll, 4000); // failsafe
 const calm = () => root.classList.contains('calm');
 const changed = () => dispatchEvent(new Event('vmc:change'));
 
-// Motion is on for everyone by default; this switch turns it off and remembers the choice.
-const motion = $('motion');
-const label = () => { motion.textContent = calm() ? 'Motion off' : 'Motion on'; };
-motion.addEventListener('click', () => {
-  root.classList.toggle('calm');
-  try { localStorage.setItem('vmc-motion', calm() ? 'calm' : 'full'); } catch (e) {}
-  label(); tilt(); changed();
-});
+// Motion switch, calm mode and the header live in shared/shell.js. Changes arrive as the 'motionchange' event.
+addEventListener('motionchange', () => { tilt(); changed(); });
 
-const bar = document.querySelector('.bar'), menu = $('menu');
-const open = on => { bar.classList.toggle('open', on); menu.setAttribute('aria-expanded', String(on)); };
-menu.addEventListener('click', () => open(!bar.classList.contains('open')));
-$('links').addEventListener('click', e => { if (e.target.closest('a')) open(false); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) { open(false); menu.focus(); } });
-
-const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
-document.querySelectorAll('[data-reveal]').forEach(el => seen.observe(el));
+// Reveals: browsers with CSS scroll timelines animate [data-reveal] in style.css with no script (phase 4.1).
+// Others get the same effect from this observer, which adds .in.
+// .in is always added as a fallback; with scroll timelines the animation drives the look and .in is harmless.
+if (!('IntersectionObserver' in window)) revealAll();
+else {
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+  document.querySelectorAll('[data-reveal]').forEach(el => seen.observe(el));
+}
 
 // Feature tabs: the selected topic also decides which shape the blocks build.
 const tabs = [...document.querySelectorAll('[role="tab"]')], slot = $('tab-slot');
@@ -29,9 +27,10 @@ function select(tab, animate) {
   for (const t of tabs) {
     const on = t === tab, panel = $(t.getAttribute('aria-controls'));
     t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
-    panel.hidden = !on; panel.classList.toggle('enter', on && animate);
+    if (panel) { panel.hidden = !on; panel.classList.toggle('enter', on && animate); }
   }
-  slot.dataset.shape = tab.dataset.shape; changed();
+  if (slot && tab.dataset.shape) slot.dataset.shape = tab.dataset.shape;
+  changed();
 }
 tabs.forEach((t, i) => {
   t.addEventListener('click', () => select(t, true));
@@ -41,7 +40,7 @@ tabs.forEach((t, i) => {
     e.preventDefault(); const n = tabs[(to + tabs.length) % tabs.length]; n.focus(); select(n, true);
   });
 });
-select(tabs[0], false);
+if (tabs.length) select(tabs[0], false);
 
 // Screenshots lean toward the cursor; the large one also stands up as it scrolls into view.
 const shots = [...document.querySelectorAll('[data-tilt]')];
@@ -50,6 +49,7 @@ function tilt() {
   queued = false;
   for (const el of shots) {
     if (calm()) { el.style.transform = ''; continue; }
+    if (!el.parentElement) continue;
     const r = el.parentElement.getBoundingClientRect(), box = el.getBoundingClientRect();
     if (box.bottom < -100 || box.top > innerHeight + 100) continue;
     const over = px !== null && px > box.left && px < box.right && py > box.top && py < box.bottom;
@@ -63,14 +63,14 @@ function tilt() {
 }
 const queue = () => { if (!queued) { queued = true; requestAnimationFrame(tilt); } };
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { px = e.clientX; py = e.clientY; queue(); } }, {passive: true});
-addEventListener('scroll', () => { bar.classList.toggle('solid', scrollY > 24); queue(); }, {passive: true});
+addEventListener('scroll', queue, {passive: true});
 addEventListener('resize', queue);
-bar.classList.toggle('solid', scrollY > 24);
-label(); tilt();
+tilt();
 
 document.querySelectorAll('button.copy').forEach(copy => copy.addEventListener('click', () => {
   const code = copy.previousElementSibling;
-  const done = text => { copy.textContent = text; setTimeout(() => copy.textContent = 'Copy', 2000); };
+  if (!code) return;
+  const done = text => { copy.textContent = text + ' ✓'; copy.classList.add('ok'); setTimeout(() => { copy.textContent = 'Copy'; copy.classList.remove('ok'); }, 2000); };
   const select = () => { getSelection().selectAllChildren(code); done('Selected'); };
   navigator.clipboard ? navigator.clipboard.writeText(code.textContent).then(() => done('Copied'), select) : select();
 }));
@@ -92,13 +92,14 @@ document.querySelectorAll('button.copy').forEach(copy => copy.addEventListener('
     return null;
   }
   function apply(d){
-    if(d.ver){$('ver-shot').textContent=' '+d.ver;$('ver-lead').textContent=', '+d.ver+','}
+    const set=(id,fn)=>{const el=$(id);if(el)fn(el)};
+    if(d.ver){set('ver-shot',e=>e.textContent=' '+d.ver);set('ver-lead',e=>e.textContent=', '+d.ver+',')}
     for(const k of ['win','linux']){
-      if(d[k]){$('dl-'+k).href=d[k].url;$('file-'+k).textContent=d[k].name+' · '+d[k].mb+' MB'}
-      if(d['zip-'+k])$('zip-'+k).href=d['zip-'+k].url;
+      if(d[k]){set('dl-'+k,e=>e.href=d[k].url);set('file-'+k,e=>e.textContent=d[k].name+' · '+d[k].mb+' MB')}
+      if(d['zip-'+k])set('zip-'+k,e=>e.href=d['zip-'+k].url);
     }
     const m=d[os];
-    if(m){$('dl-hero').href=m.url;$('dl-hero').textContent='Download for '+(os==='win'?'Windows':'Linux');$('file-hero').textContent=m.name+' · '+m.mb+' MB · free, no telemetry'}
+    if(m){const lbl='Download for '+(os==='win'?'Windows':'Linux');set('card-'+os,c=>c.classList.add('you'));set('dl-end',e=>{e.href=m.url;e.textContent=lbl});set('dl-hero',e=>{e.href=m.url;e.textContent=lbl});set('file-hero',e=>e.textContent=m.name+' · '+m.mb+' MB · free, no telemetry')}
   }
   try{const c=JSON.parse(localStorage.getItem(KEY));if(c)apply(c)}catch(e){}
   fetch('https://api.github.com/repos/PABLO-EXT0/VortexMC-releases/releases?per_page=5',{headers:{Accept:'application/vnd.github+json'}})
