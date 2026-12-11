@@ -1,6 +1,6 @@
 /* Grabbit page: the catch. Layout is dense and leans on diagonals; the canvas sits behind everything. */
 #catch { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
-main, .site-footer { position: relative; z-index: 1; }
+.site-header, main, .site-footer { position: relative; z-index: 1; }
 .small { font-size: .9375rem; }
 
 .scene { position: relative; display: grid; gap: 1.5rem 2rem; padding-block: clamp(3.5rem, 9vw, 7rem); align-items: center; }

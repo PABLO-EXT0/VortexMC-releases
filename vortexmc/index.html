@@ -17,57 +17,58 @@
 <meta property="og:image:alt" content="The VortexMC logo built from blocks, with the words Every loader. One vortex.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"VortexMC","url":"https://vortexmc.space/vortexmc/"},{"@type":"SoftwareApplication","name":"VortexMC","url":"https://vortexmc.space/vortexmc/","description":"VortexMC is a free Minecraft launcher for Windows and Linux with Fabric, Quilt, Forge, NeoForge and Horizon support.","applicationCategory":"GameApplication","operatingSystem":"Windows, Linux","screenshot":"https://vortexmc.space/img/home-dark.webp","downloadUrl":"https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
-<meta name="theme-color" content="#0E0D0B">
+<meta name="theme-color" content="#060d12">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
-<link rel="preload" href="/shared/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/shared/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/shared/tokens.css?v=20261211">
-<link rel="stylesheet" href="/style.css?v=20261211">
-<script>document.documentElement.classList.add('js');</script>
-<script src="/shared/shell.js?v=20261211"></script>
-<script src="/shared/ui.js?v=20261211" defer></script>
-<script src="/vortex.js?v=20261211" defer></script>
-<script src="/site.js?v=20261211" defer></script>
-<script src="/vortexmc/hero.js?v=20261211" defer></script>
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script>
+// Runs before paint so the page does not flash: "js" enables entrance effects, "calm" is the visitor's own choice.
+document.documentElement.classList.add('js');
+try{if(localStorage.getItem('vmc-motion')==='calm')document.documentElement.classList.add('calm')}catch(e){}
+</script>
+<script src="/vortex.js" defer></script>
+<script src="/site.js" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><path id="mark-path" d="M21.35 8.88L20.00 8.28L18.89 8.01L18.36 7.94L17.38 7.94L16.37 8.11L15.83 8.28L15.09 8.61L14.22 9.22L13.61 9.82L13.27 10.26L13.07 10.67L13.07 10.97L13.27 11.14L13.44 11.14L14.75 10.40L15.70 10.09L16.47 9.99L17.68 10.06L18.69 10.33L19.90 10.94L20.71 11.54L21.69 12.55L22.33 13.49L22.90 14.70L23.24 15.85L23.40 16.93L23.40 18.47L23.13 20.09L22.63 21.57L22.02 22.78L21.12 24.09L20.34 24.97L19.67 25.61L18.89 26.25L18.15 26.75L16.84 27.46L16.13 27.76L14.99 28.13L13.04 28.50L11.19 28.57L9.37 28.37L9.24 28.44L9.10 28.64L9.17 28.91L9.37 29.07L10.08 29.31L11.32 29.58L12.67 29.71L13.78 29.71L14.92 29.61L16.07 29.41L17.85 28.87L18.59 28.57L19.77 27.96L21.38 26.85L22.33 26.01L22.97 25.34L23.64 24.50L24.41 23.32L24.95 22.28L25.29 21.47L25.56 20.63L25.86 19.25L26.00 18.04L26.00 16.96L25.76 15.11L25.59 14.44L25.09 13.06L24.18 11.47L23.57 10.70L22.76 9.89L22.09 9.35ZM7.15 11.57L7.15 12.82L7.42 14.37L7.75 15.31L8.06 15.92L8.56 16.69L9.54 17.73L10.55 18.41L11.15 18.68L11.86 18.88L12.47 18.98L12.94 18.94L13.14 18.74L13.07 18.44L11.79 17.60L10.95 16.79L10.35 15.92L9.88 14.81L9.64 13.73L9.57 12.65L9.77 11.14L10.18 9.93L10.78 8.78L11.69 7.60L12.67 6.69L13.81 5.92L15.02 5.35L16.13 5.01L17.41 4.81L19.03 4.81L20.51 5.05L21.86 5.45L23.44 6.19L24.88 7.13L25.69 7.81L26.63 8.75L27.58 9.93L28.45 11.34L29.43 13.49L29.60 13.66L29.80 13.69L29.90 13.63L30.00 13.39L29.93 12.75L29.43 11.10L28.59 9.29L27.38 7.44L26.67 6.59L25.79 5.72L24.92 4.98L23.91 4.27L22.19 3.36L20.34 2.72L19.16 2.49L18.22 2.39L16.37 2.42L15.29 2.59L14.38 2.82L13.44 3.16L12.47 3.63L11.39 4.31L10.78 4.78L9.54 5.99L8.90 6.80L8.33 7.70L7.82 8.75L7.49 9.69L7.28 10.53ZM6.41 2.32L5.94 2.69L5.33 3.36L4.59 4.34L4.02 5.25L3.48 6.26L3.01 7.33L2.71 8.18L2.34 9.52L2.13 10.60L2.00 11.88L2.03 13.83L2.20 15.04L2.44 16.12L2.74 17.09L3.21 18.24L3.68 19.15L4.36 20.19L5.00 21.00L5.84 21.87L6.58 22.51L7.59 23.22L9.03 23.96L10.11 24.33L11.19 24.56L12.06 24.67L13.24 24.67L14.99 24.36L16.34 23.86L17.48 23.19L18.66 22.18L19.53 21.06L19.87 20.49L20.21 19.72L20.51 18.54L20.58 17.73L20.54 17.03L20.27 15.81L19.97 15.18L19.74 14.91L19.50 14.84L19.26 15.11L19.26 16.49L19.13 17.30L18.93 17.97L18.46 18.91L17.82 19.75L16.94 20.56L16.07 21.13L14.82 21.67L13.58 21.94L12.50 21.97L11.29 21.81L10.18 21.47L8.73 20.73L7.49 19.79L6.58 18.88L5.57 17.53L4.86 16.22L4.36 14.91L3.95 13.16L3.82 11.57L3.92 9.66L4.32 7.70L4.93 5.99L5.67 4.51L6.81 2.76L6.81 2.42L6.68 2.29Z"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="vortex" aria-hidden="true"></canvas>
 
-<header class="site-header"><div class="wrap">
-  <a class="wordmark" href="/" aria-label="Pablo, all apps">Pablo</a>
-  <nav aria-label="Apps">
-    <a href="/vortexmc/" aria-current="page">VortexMC</a>
-    <a href="/ledger/">Ledger</a>
-    <a href="/vesper/">Vesper</a>
-    <a href="/grabbit/">Grabbit</a>
+<header class="bar">
+  <nav aria-label="Main">
+    <a class="back" href="/" aria-label="All apps"><span aria-hidden="true">←</span><span class="back-t"> All apps</span></a>
+    <a class="logo" href="#main"><svg aria-hidden="true"><use href="#mark"/></svg>VortexMC</a>
+    <div class="links" id="links">
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://discord.gg/PFhXETJvDB" target="_blank" rel="noopener">Discord</a>
+      <a href="https://github.com/PABLO-EXT0/VortexMC-releases">GitHub</a>
+    </div>
+    <button type="button" id="motion" class="chip">Motion on</button>
+    <button type="button" id="menu" class="chip" aria-expanded="false" aria-controls="links">Menu</button>
   </nav>
-  <a class="btn nav-cta" href="#install">Download</a>
-  <button type="button" class="motion-switch" data-motion-switch aria-pressed="true">Motion on</button>
-</div></header>
+</header>
 
 <main id="main">
   <section class="hero" data-scene>
-    <div data-hero-fx aria-hidden="true"><i class="scrim"></i></div><!-- 4.3 2D swirl (vortexmc/hero.js), 5.1 WebGL swirl (vortexmc/hero-gl.js, lazy); static CSS fallback in style.css -->
     <div class="copy">
       <h1><span class="line"><span>Every loader.</span></span> <span class="line"><span>One vortex.</span></span></h1>
       <p class="lead">A free Minecraft launcher for Windows and Linux. Vanilla, Fabric, Quilt, Forge, NeoForge and Horizon, side by side.</p>
       <div class="btns">
-        <a class="btn" id="dl-hero" href="#install">Download</a>
-        <a class="btn ghost" href="https://discord.gg/PFhXETJvDB" target="_blank" rel="noopener">Join Discord</a>
+        <a class="btn go" id="dl-hero" href="#install">Download</a>
+        <a class="btn" href="https://discord.gg/PFhXETJvDB" target="_blank" rel="noopener">Join Discord</a>
       </div>
       <p class="meta" id="file-hero">Free · Windows and Linux · No telemetry</p>
-      <p class="also">Also: <a href="#install">Windows installer</a> · <a href="#install">Portable zip</a> · <a href="#install">Linux AppImage</a> · <a href="/flatpak.html">Flatpak</a></p>
-      <a class="cue" href="#story"><span>Scroll</span><i></i></a>
     </div>
     <div class="slot" data-shape="logo" aria-hidden="true"></div>
   </section>
 
   <section class="stage" data-scene>
     <div class="slot" data-shape="ring" aria-hidden="true"></div>
-    <figure class="window frame" data-tilt="scroll">
+    <figure class="window" data-tilt="scroll">
       <picture>
         <source media="(max-width:600px)" srcset="/img/home-dark-narrow.webp?v=2" width="752" height="654">
         <img src="/img/home-dark.webp?v=2" width="1484" height="818" alt="VortexMC home screen: the last played Horizon instance with a Launch button, a 3D player skin, play time this week, installed mods, recent instances and what is new">
@@ -76,37 +77,38 @@
     </figure>
   </section>
 
-  <section class="story" id="story" aria-labelledby="story-h">
-    <div class="pin">
-      <h2 id="story-h" data-reveal>Check. Organise. Launch.</h2>
-      <ol>
-        <li class="glass"><div class="t"><b>Check</b><span>Each instance is checked before the game starts. A problem is named, and many have a fix on the same card.</span></div><figure class="shot"><img src="/img/health-dark.webp" width="744" height="280" loading="lazy" decoding="async" alt="The Issues list in VortexMC: two copies of the same mod are named, with a button to turn one off"></figure></li>
-        <li class="glass"><div class="t"><b>Organise</b><span>Every instance side by side, each with its own version, mods and memory.</span></div><figure class="shot"><img src="/img/new-dark.webp" width="960" height="885" loading="lazy" decoding="async" alt="The New instance dialog: a type, a mod loader, a version and a memory slider"></figure></li>
-        <li class="glass"><div class="t"><b>Launch</b><span>Sign in, pick an instance, play. The right Java is found or downloaded for you.</span></div><figure class="shot"><img src="/img/home-dark.webp?v=2" width="1484" height="818" loading="lazy" decoding="async" alt="The VortexMC home screen with a Launch button on the last played instance"></figure></li>
-      </ol>
-      <div class="prog" aria-hidden="true"><i></i></div>
+  <section class="scene" id="features" data-scene>
+    <div class="copy">
+      <h2 data-reveal>It tells you what will break before you launch</h2>
+      <p class="lead" data-reveal>Each instance is checked before the game starts. A problem is named, and many have a fix you can apply from the same card.</p>
+      <figure class="window" data-tilt data-reveal>
+        <img src="/img/health-dark.webp" width="744" height="280" loading="lazy" alt="Health tab of an instance: two versions of the same mod are enabled, marked Will not launch, with a button that turns one of them off">
+        <figcaption>The Health tab of a sample instance</figcaption>
+      </figure>
+      <dl class="rows" data-reveal>
+        <div><dt>Repair</dt><dd>Verifies game files and downloads only what is damaged</dd></div>
+        <div><dt>Crash analyzer</dt><dd>Names the mod most likely to be the cause</dd></div>
+        <div><dt>Safe mode</dt><dd>Starts without mods, so you can tell whether a mod is the cause</dd></div>
+      </dl>
     </div>
+    <div class="slot" data-shape="check" aria-hidden="true"></div>
   </section>
 
-  <section class="bentoed" id="features" aria-labelledby="features-h">
-    <h2 id="features-h" data-reveal>It tells you what will break before you launch</h2>
-    <p class="lead" data-reveal>Each instance is checked before the game starts. A problem is named, and many have a fix you can apply from the same card.</p>
-    <div class="bento">
-      <article class="tile glass span-4 row-2" data-reveal>
-        <span class="k">Health</span><h3>Know before you launch</h3><p>Two versions of the same mod, a missing dependency, a wrong Java: each one is named, with a button that fixes it.</p>
-        <img src="/img/health-dark.webp" width="744" height="280" loading="lazy" alt="Health tab of an instance: two versions of the same mod are enabled, marked Will not launch, with a button that turns one of them off">
-      </article>
-      <article class="tile glass span-2" data-reveal><span class="k">Repair</span><h3>Fix only what is damaged</h3><p>Verifies game files and downloads only what is damaged.</p></article>
-      <article class="tile glass span-2" data-reveal><span class="k">Crash analyzer</span><h3>Blame the right mod</h3><p>Names the mod most likely to be the cause.</p></article>
-      <article class="tile glass span-2" data-reveal><span class="k">Safe mode</span><h3>Mods off, one click</h3><p>Starts without mods, so you can tell whether a mod is the cause.</p></article>
-      <article class="tile glass span-4 row-2" data-reveal>
-        <span class="k">Instances</span><h3>Every instance side by side</h3><p>Vanilla, Fabric, Quilt, Forge, NeoForge and Horizon instances live in one list, each with its own version, mods and memory.</p>
+  <section class="scene flip" data-scene>
+    <div class="copy">
+      <h2 data-reveal>Every instance side by side</h2>
+      <p class="lead" data-reveal>Vanilla, Fabric, Quilt, Forge, NeoForge and Horizon instances live in one list, each with its own version, mods and memory.</p>
+      <figure class="window tall" data-tilt data-reveal>
         <img src="/img/new-dark.webp" width="960" height="885" loading="lazy" alt="New instance dialog with the types Minecraft, Fast and Horizon, the mod loaders Fabric, Quilt, Forge and NeoForge, a version list and a memory slider">
-      </article>
-      <article class="tile glass span-2" data-reveal><span class="k">Java handled</span><h3>Nothing to install</h3><p>The right version is found or downloaded for each Minecraft version.</p></article>
-      <article class="tile glass span-3" data-reveal><span class="k">Fast instances</span><h3>Set up for your computer</h3><p>Fabric with performance mods, configured for your hardware.</p></article>
-      <article class="tile glass span-3" data-reveal><span class="k">Import</span><h3>Bring what you have</h3><p>Import from the official launcher, Prism, MultiMC and other launchers, or from a modpack file.</p></article>
+        <figcaption>Creating an instance</figcaption>
+      </figure>
+      <dl class="rows" data-reveal>
+        <div><dt>Java handled</dt><dd>The right version is found or downloaded for each Minecraft version</dd></div>
+        <div><dt>Fast instances</dt><dd>Fabric with performance mods, set up for your computer</dd></div>
+        <div><dt>Bring what you have</dt><dd>Import from the official launcher, Prism, MultiMC and other launchers, or from a modpack file</dd></div>
+      </dl>
     </div>
+    <div class="slot" data-shape="grid" aria-hidden="true"></div>
   </section>
 
   <section class="scene" data-scene>
@@ -121,7 +123,7 @@
         <button type="button" role="tab" id="t-app" aria-controls="p-app" aria-selected="false" tabindex="-1" data-shape="play">The launcher</button>
         <button type="button" role="tab" id="t-look" aria-controls="p-look" aria-selected="false" tabindex="-1" data-shape="look">Look and feel</button>
       </div>
-      <div class="panels glass" data-reveal>
+      <div class="panels" data-reveal>
         <ul role="tabpanel" id="p-mods" aria-labelledby="t-mods">
           <li>Search Modrinth and CurseForge together for mods, modpacks, shaders, resource packs and data packs</li>
           <li>Install with required dependencies, switch versions, update all with rollback</li>
@@ -164,15 +166,15 @@
       <h2 data-reveal>Get VortexMC</h2>
       <p class="lead" data-reveal>The latest release<span id="ver-lead"></span> is on the GitHub releases page. No Java needed.</p>
       <div class="os" data-reveal>
-        <div class="glass" id="card-win">
+        <div>
           <h3>Windows</h3>
           <p class="meta" id="file-win">Installer or portable zip</p>
-          <div class="btns"><a class="btn" id="dl-win" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest">Windows installer</a><a class="btn" id="zip-win" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest">Portable zip</a></div>
+          <div class="btns"><a class="btn go" id="dl-win" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest">Windows installer</a><a class="btn go" id="zip-win" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest">Portable zip</a></div>
         </div>
-        <div class="glass" id="card-linux">
+        <div>
           <h3>Linux</h3>
           <p class="meta" id="file-linux">AppImage or portable tar.gz, x86_64</p>
-          <div class="btns"><a class="btn" id="dl-linux" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest">Linux AppImage</a><a class="btn" id="zip-linux" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest">Portable tar.gz</a><a class="btn" href="/flatpak.html">Flatpak</a></div>
+          <div class="btns"><a class="btn go" id="dl-linux" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest">Linux AppImage</a><a class="btn go" id="zip-linux" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest">Portable tar.gz</a><a class="btn go" href="/flatpak.html">Flatpak</a></div>
         </div>
       </div>
       <div data-reveal>
@@ -248,31 +250,18 @@
     <div class="slot" data-shape="question" aria-hidden="true"></div>
   </section>
 
-  <section class="cta-wrap" aria-labelledby="cta-h">
-    <div class="cta-end glass" data-reveal>
-      <h2 id="cta-h">Ready when you are.</h2>
-      <p class="lead">Free, no telemetry, Windows and Linux. Java is handled for you.</p>
-      <div class="btns"><a class="btn" id="dl-end" href="#install">Download</a><a class="btn ghost" href="/flatpak.html">Flatpak</a></div>
-    </div>
-  </section>
-
   <section class="join" data-scene>
     <div class="slot" data-shape="chat" aria-hidden="true"></div>
     <h2 data-reveal>Questions or a bug?</h2>
     <p class="lead" data-reveal>Ask for help, report a bug or suggest a feature on Discord.</p>
-    <div class="btns" data-reveal><a class="btn" href="https://discord.gg/PFhXETJvDB" target="_blank" rel="noopener">Join the Discord</a><a class="btn ghost" href="#install">Download VortexMC</a></div>
+    <div class="btns" data-reveal><a class="btn go" href="https://discord.gg/PFhXETJvDB" target="_blank" rel="noopener">Join the Discord</a><a class="btn" href="#install">Download VortexMC</a></div>
   </section>
 </main>
 
-<div class="legal">
+<footer>
+  <div class="links"><a href="https://discord.gg/PFhXETJvDB" target="_blank" rel="noopener">Discord</a><a href="https://github.com/PABLO-EXT0/VortexMC-releases">GitHub releases</a><a href="/">All apps by Pablo</a></div>
   <p>VortexMC is an independent project. It is not affiliated with, endorsed by or connected to Mojang AB, Microsoft or Minecraft. "Minecraft" is a trademark of Mojang. VortexMC never bundles Minecraft files: game files are downloaded from Mojang's official servers, and you must own Minecraft and accept the <a href="https://www.minecraft.net/eula">Minecraft EULA</a> to play online.</p>
-  <p>Thanks to Modrinth and CurseForge for their APIs, to the Horizon project, and to the authors of the open-source libraries, fonts and icons VortexMC uses. This page uses <a href="/shared/fonts/Fraunces-OFL.txt">Fraunces</a> and <a href="/shared/fonts/Inter-OFL.txt">Inter</a> (SIL Open Font License).</p>
-</div>
-<footer class="site-footer"><div class="wrap">
-  <a href="/">All apps</a> <a href="/ledger/">Ledger</a> <a href="/vesper/">Vesper</a> <a href="/grabbit/">Grabbit</a>
-  <a href="https://discord.gg/PFhXETJvDB" target="_blank" rel="noopener">Discord</a>
-  <a href="https://github.com/PABLO-EXT0/VortexMC-releases">GitHub releases</a>
-  <span>Apps by Pablo</span>
-</div></footer>
+  <p>Thanks to Modrinth and CurseForge for their APIs, to the Horizon project, and to the authors of the open-source libraries, fonts and icons VortexMC uses. This page uses <a href="/fonts/bricolage-grotesque-OFL.txt">Bricolage Grotesque</a> and <a href="/fonts/onest-OFL.txt">Onest</a> (SIL Open Font License).</p>
+</footer>
 </body>
 </html>
