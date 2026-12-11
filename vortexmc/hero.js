@@ -93,7 +93,7 @@ async function loadGL() {
   if (c.saveData || /(^|-)2g$/.test(c.effectiveType || '') || (navigator.hardwareConcurrency || 4) <= 2) return; // stay on the 2D swirl
   glTried = true;
   try {
-    const mod = await import('/vortexmc/hero-gl.js');
+    const mod = await import('/vortexmc/hero-gl.js?v=20261211');
     if (isCalm()) { glTried = false; return; }
     const old = layers.slice();
     const l = addLayer(mod.create, 0);

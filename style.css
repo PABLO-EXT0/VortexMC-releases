@@ -129,8 +129,8 @@ details .cmd{margin:-8px 0 22px;padding:14px 18px}
 .legal p{max-width:90ch}
 
 /* entrance effects; only when script runs and motion is on */
-.js:not(.calm) [data-reveal]{opacity:0;translate:0 48px;transition:opacity .8s var(--ease),translate .9s var(--ease),transform .25s ease-out}
-.js:not(.calm) [data-reveal].in{opacity:1;translate:0 0}
+.js-ready:not(.calm) [data-reveal]{opacity:0;translate:0 48px;transition:opacity .8s var(--ease),translate .9s var(--ease),transform .25s ease-out}
+.js-ready:not(.calm) [data-reveal].in{opacity:1;translate:0 0}
 .js:not(.calm) h1 .line>span{animation:up 1s var(--ease) .1s backwards}
 .js:not(.calm) h1 .line+.line>span{animation-delay:.24s}
 .js:not(.calm) .hero .copy>:not(h1){animation:rise .9s var(--ease) .45s backwards}
@@ -207,7 +207,7 @@ details .cmd{margin:-8px 0 22px;padding:14px 18px}
 /* 4.1 Reveals driven by the scroll position (CSS scroll timelines, transform and opacity only). Without support, site.js adds .in as before. */
 @keyframes reveal{from{opacity:0;translate:0 48px}to{opacity:1;translate:0 0}}
 @supports (animation-timeline:view()){
-  .js:not(.calm) [data-reveal]{transition:transform .25s ease-out;animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  .js-ready:not(.calm) [data-reveal]{transition:transform .25s ease-out;animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
 }
 
 /* 4.2 The Check / Organise / Launch story. Three cards by default; with scroll timelines the section pins and the stages take turns. */

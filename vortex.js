@@ -3,12 +3,13 @@
 (() => {
 'use strict';
 const root = document.documentElement, canvas = document.getElementById('vortex');
-const gl = canvas.getContext('webgl2', {antialias: true, alpha: true});
+const gl = canvas && canvas.getContext('webgl2', {antialias: true, alpha: true});
+if (!canvas || !gl || !document.querySelector('main')) { root.classList.add('nogl'); return; } // page works without the blocks
 
 /* ---------- shapes: drawn on a small 2D canvas, one block per filled cell ---------- */
 const GRID = 34;
 const DRAW = {
-  logo: g => { g.scale(34 / 32, 34 / 32); g.fill(new Path2D(document.getElementById('mark-path').getAttribute('d'))); },
+  logo: g => { g.scale(34 / 32, 34 / 32); g.fill(new Path2D((document.getElementById('mark-path') || {getAttribute: () => ''}).getAttribute('d'))); },
   ring: () => {},
   check: g => { line(g, 5, [4, 18], [13, 27], [30, 8]); },
   grid: g => { for (const [x, y] of [[3, 3], [19, 3], [3, 19], [19, 19]]) { g.lineWidth = 3.4; g.strokeRect(x + 1, y + 1, 10, 10); g.fillRect(x + 4, y + 4, 4, 4); } },
