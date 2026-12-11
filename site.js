@@ -8,8 +8,12 @@ const changed = () => dispatchEvent(new Event('vmc:change'));
 // Motion switch, calm mode and the header live in shared/shell.js. Changes arrive as the 'motionchange' event.
 addEventListener('motionchange', () => { tilt(); changed(); });
 
-const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
-document.querySelectorAll('[data-reveal]').forEach(el => seen.observe(el));
+// Reveals: browsers with CSS scroll timelines animate [data-reveal] in style.css with no script (phase 4.1).
+// Others get the same effect from this observer, which adds .in.
+if (!CSS.supports('animation-timeline: view()')) {
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+  document.querySelectorAll('[data-reveal]').forEach(el => seen.observe(el));
+}
 
 // Feature tabs: the selected topic also decides which shape the blocks build.
 const tabs = [...document.querySelectorAll('[role="tab"]')], slot = $('tab-slot');

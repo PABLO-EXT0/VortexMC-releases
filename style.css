@@ -200,3 +200,61 @@ details .cmd{margin:-8px 0 22px;padding:14px 18px}
 .bentoed .lead{margin-top:18px}
 .btns{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:center}
 .os .btns{display:grid;gap:12px}
+
+
+/* ---- Phase 4: scroll storytelling ---- */
+
+/* 4.1 Reveals driven by the scroll position (CSS scroll timelines, transform and opacity only). Without support, site.js adds .in as before. */
+@keyframes reveal{from{opacity:0;translate:0 48px}to{opacity:1;translate:0 0}}
+@supports (animation-timeline:view()){
+  .js:not(.calm) [data-reveal]{transition:transform .25s ease-out;animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+}
+
+/* 4.2 The Check / Organise / Launch story. Three cards by default; with scroll timelines the section pins and the stages take turns. */
+.story .shot{margin:0}
+.story .shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.story .t{display:grid;gap:8px;align-content:start}
+.story .prog{display:none}
+@supports (animation-timeline:view()){
+  @keyframes st-in{from{opacity:0;translate:0 44px}to{opacity:1;translate:0 0}}
+  @keyframes st-out{from{opacity:1;translate:0 0}to{opacity:0;translate:0 -44px}}
+  @keyframes st-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .js:not(.calm) .story{view-timeline:--story block;height:360svh;padding-top:0;padding-bottom:0}
+  .js:not(.calm) .story .pin{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:20px;padding-top:92px;padding-bottom:28px}
+  .js:not(.calm) .story ol{position:relative;display:block;margin:0}
+  .js:not(.calm) .story li{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);grid-template-rows:minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(18px,3vw,40px);animation-timeline:--story;animation-timing-function:linear;animation-fill-mode:both}
+  .js:not(.calm) .story li::before{position:absolute;top:clamp(16px,2vw,28px);left:clamp(18px,3vw,40px)}
+  .js:not(.calm) .story li .t{align-self:center}
+  .js:not(.calm) .story li b{font-size:clamp(30px,3.4vw,56px)}
+  .js:not(.calm) .story li span{font-size:clamp(16px,1.4vw,20px)}
+  .js:not(.calm) .story .shot{display:grid;place-items:center;min-height:0;height:100%}
+  .js:not(.calm) .story .shot img{width:auto;max-width:100%;max-height:100%;object-fit:contain}
+  .js:not(.calm) .story li:nth-child(1){animation-name:st-out;animation-range:cover 37% cover 43%}
+  .js:not(.calm) .story li:nth-child(2){animation-name:st-in,st-out;animation-range:cover 37% cover 43%,cover 56% cover 62%}
+  .js:not(.calm) .story li:nth-child(3){animation-name:st-in;animation-range:cover 56% cover 62%}
+  .js:not(.calm) .story .prog{display:block;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+  .js:not(.calm) .story .prog i{display:block;height:100%;background:var(--accent);transform-origin:left;animation:st-bar linear both;animation-timeline:--story;animation-range:cover 22% cover 78%}
+  @media(max-width:760px){
+    .js:not(.calm) .story li{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:16px}
+    .js:not(.calm) .story .shot{place-items:start center}
+  }
+}
+
+/* 4.3 / 5.1 Hero vortex. The CSS below is the static version: a gold glow and a still swirl. hero.js draws a 2D swirl on top of it,
+   and vortexmc/hero-gl.js swaps in a WebGL one. Calm mode, or no script, keeps this. */
+.hero>.copy,.hero>.slot{position:relative;z-index:1}
+[data-hero-fx]{--fx-x:68%;--fx-y:50%}
+[data-hero-fx]::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(34% 44% at var(--fx-x) var(--fx-y),rgba(226,196,143,.20),transparent 70%),
+  radial-gradient(60% 70% at var(--fx-x) var(--fx-y),rgba(205,168,102,.10),transparent 75%)}
+[data-hero-fx]::after{content:"";position:absolute;inset:-20%;left:calc(var(--fx-x) - 40%);top:calc(var(--fx-y) - 60%);width:80%;height:120%;opacity:.5;
+  background:repeating-conic-gradient(from 10deg at 50% 50%,rgba(226,196,143,.34) 0 6deg,transparent 6deg 30deg);
+  -webkit-mask-image:radial-gradient(closest-side,#000 0,transparent 78%);mask-image:radial-gradient(closest-side,#000 0,transparent 78%);transform:rotate(-14deg) scaleY(.62)}
+[data-hero-fx].live::after{opacity:0;transition:opacity 1s}
+[data-hero-fx] canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .9s ease}
+/* keep the headline readable: the swirl dims toward the left, where the copy sits */
+[data-hero-fx] .scrim{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,var(--bg) 0,rgba(14,13,11,.55) 34%,transparent 62%)}
+@media(max-width:900px){
+  [data-hero-fx]{--fx-x:50%;--fx-y:26%}
+  [data-hero-fx] .scrim{background:linear-gradient(0deg,var(--bg) 0,rgba(14,13,11,.4) 45%,transparent 75%)}
+}
