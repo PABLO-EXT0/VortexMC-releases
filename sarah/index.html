@@ -48,7 +48,7 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align
       <g clip-path="url(#hc)"><rect class="fill" id="fill" x="0" y="0" width="100" height="90" fill="#ff3d6e" style="transform:translateY(90px)"/></g>
     </svg>
   </button>
-  <div id="hint">اضغطي على القلب ❤ (٥ مرات)</div>
+  <div id="hint">اضغطي على القلب ❤ (٣ مرات)</div>
 </section>
 
 <main id="msg">
@@ -57,7 +57,6 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align
     <p>ازيك؟ يارب تكوني بخير.</p>
     <p>لو فتحتي اللينك ده يبقى أنا أخيراً اتشجعت وقررت أقولك اللي في قلبي.</p>
     <p>أنا معجب بيكي جداً، وكان نفسي أقرب منك أكتر. للأسف ظروف شغلي مش مخلياني أقعد في الجامعة كتير فمش بشوفك كتير، بس بجد ببقى مبسوط أوي لما أكلمك أو أشوفك، حتى وأنا معدي كل يوم بالأتوبيس 😅</p>
-    <p>بحب عينيكي أوي، وبحب هدوءك اللي بيريّحني.</p>
     <p>أنا مش كامل، بس عايز أحاول بجد وأكون حد يستاهلك.</p>
     <p>خدي وقتك وفكري، وأياً كان قرارك هحترمه طبعاً. مفيش أي ضغط ولا استعجال.</p>
     <p class="end">❤</p>
@@ -66,10 +65,10 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align
 
 <script>
 (function(){
-  var TOTAL=5,n=0,done=false;
+  var TOTAL=3,n=0,done=false;
   var heart=document.getElementById('heart'),fill=document.getElementById('fill'),
       hint=document.getElementById('hint'),intro=document.getElementById('intro'),msg=document.getElementById('msg');
-  var ar=['١','٢','٣','٤','٥'];
+  var ar=['١','٢','٣'];
   heart.addEventListener('click',function(e){
     if(done)return;
     n++;
@@ -88,8 +87,14 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align
         intro.classList.add('gone');
         setTimeout(function(){
           msg.classList.add('show');
-          var ps=msg.querySelectorAll('p');
-          ps.forEach(function(p,i){setTimeout(function(){p.classList.add('in')},700+i*1100)});
+          // Each line appears only after the previous one has had time to read:
+          // ~1.5s base plus ~200ms per word.
+          var ps=msg.querySelectorAll('p'),t=700;
+          ps.forEach(function(p){
+            setTimeout(function(){p.classList.add('in')},t);
+            var words=p.textContent.trim().split(/\s+/).length;
+            t+=1500+words*200;
+          });
         },700);
       },700);
     }
