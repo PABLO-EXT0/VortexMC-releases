@@ -1,104 +1,80 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-build="1d6fee906f">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apps by Pablo</title>
-<meta name="description" content="Four small apps: VortexMC, Ledger, Cueform and Grabbit. A Minecraft launcher, a life organiser, a plugin-based music player and a video downloader.">
+<meta name="description" content="Five small apps: VortexMC, Ledger, Cueform, Grabbit and VidSize. A Minecraft launcher, a life organiser, a plugin-based music player, a video downloader and a video compressor.">
 <link rel="canonical" href="https://vortexmc.space/">
-<meta name="theme-color" content="#0E0D0B">
+<meta name="theme-color" content="#04191f">
+<link rel="icon" type="image/svg+xml" href="/img/icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Apps by Pablo">
-<meta property="og:title" content="Pick a star. Take it home.">
-<meta property="og:description" content="Four apps: VortexMC, Ledger, Cueform and Grabbit.">
+<meta property="og:title" content="Pick a world. Take it home.">
+<meta property="og:description" content="Five apps: VortexMC, Ledger, Cueform, Grabbit and VidSize.">
 <meta property="og:url" content="https://vortexmc.space/">
-<meta property="og:image" content="https://vortexmc.space/hub/og.jpg">
+<meta property="og:image" content="https://vortexmc.space/hub/og-universe.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pick a star. Take it home.">
-<meta name="twitter:description" content="Four apps: VortexMC, Ledger, Cueform and Grabbit.">
-<meta name="twitter:image" content="https://vortexmc.space/hub/og.jpg">
 <script>
-// Old VortexMC anchors forward before first paint; back/forward skips the intro.
-(function () {
-  var h = location.hash;
-  if (/^#(install|features|faq|flatpak)$/.test(h)) location.replace('/vortexmc/' + h);
-  var n = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-  if (n && n.type === 'back_forward') document.documentElement.classList.add('noint');
-  document.documentElement.classList.add('js');
-})();
+// Old VortexMC anchors, from when it was the home page.
+if (/^#(install|features|faq|flatpak)$/.test(location.hash)) location.replace('/vortexmc/' + location.hash);
 </script>
-<link rel="preload" href="/shared/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/shared/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/shared/tokens.css">
-<link rel="stylesheet" href="/hub/hub.css">
-<script src="/shared/shell.js"></script>
-<script src="/hub/hub.js" defer></script>
+<link rel="preload" href="/universe/fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/universe/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/universe/css/style.css?v=1d6fee906f">
+<script>try{var m=localStorage.getItem('vmc-motion');if(m?m==='calm':matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('calm')}catch(e){}</script>
+<script type="module" src="/universe/js/main.js?v=1d6fee906f"></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to the apps</a>
-<div class="sky" aria-hidden="true"><canvas id="sky"></canvas></div>
-<div class="stage" id="stage">
-  <header class="top">
-    <a class="logo" href="/" aria-label="Pablo, home">Pablo</a>
-    <span class="hint"><span class="h-mouse">Drag to explore · Click a star to enter</span><span class="h-touch">Tap a star to enter</span></span>
-    <button type="button" class="motion-switch" data-motion-switch aria-pressed="true">Motion on</button>
-  </header>
+<body class="on-hub" data-page="" data-light="hub">
+<a class="skip" href="#content">Skip to the text</a>
 
-  <main id="main" class="cons">
+<div id="flat" aria-hidden="true">
+  <img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480">
+  <img src="/universe/img/world-ledger.webp" alt="" width="480" height="480">
+  <img src="/universe/img/world-cueform.webp" alt="" width="480" height="480">
+  <img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480">
+  <img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480"></div>
+<div id="stage" aria-hidden="true"><picture><source id="still-tall" media="(max-aspect-ratio:8/10),(max-width:1000px) and (min-height:521px) and (max-aspect-ratio:12/10)"><img id="still" alt="" hidden></picture><canvas id="view"></canvas></div>
+<div class="bars" aria-hidden="true"><i></i><i></i></div>
 
-    <!-- Static fallback lines (no JS). With JS the canvas draws them. -->
-    <svg class="lines lines-d" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <line x1="20.6" y1="30" x2="47.5" y2="57"/><line x1="47.5" y1="57" x2="71.9" y2="25"/>
-      <line x1="47.5" y1="57" x2="78" y2="66"/><line x1="71.9" y1="25" x2="78" y2="66"/>
-    </svg>
-    <svg class="lines lines-n" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <line x1="16" y1="30" x2="36" y2="52"/><line x1="36" y1="52" x2="54" y2="22"/>
-      <line x1="36" y1="52" x2="66" y2="64"/><line x1="54" y1="22" x2="66" y2="64"/>
-    </svg>
-    <svg class="lines lines-m" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <line x1="12" y1="3.75" x2="24" y2="28.04"/><line x1="24" y1="28.04" x2="12" y2="52.32"/><line x1="12" y1="52.32" x2="24" y2="76.61"/>
-    </svg>
+<header id="top">
+  <a class="brand" href="/"><span class="home">Pablo</span><span class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All worlds</span></a>
+  <a id="get" href="/" aria-label="Download" hidden>Download</a>
+  <button type="button" id="motion" aria-pressed="true">Motion on</button>
+</header>
 
-    <nav aria-label="Apps">
-      <a class="star" id="s-vortex" data-k="vortex" href="/vortexmc/" draggable="false">
-        <span class="at">
-          <span class="core"><i class="halo"></i><i class="ring"></i><i class="dot"></i></span>
-          <span class="lab"><b>VortexMC</b><span>Minecraft launcher</span></span>
-          <span class="card" aria-hidden="true"><img src="/hub/vortexmc.svg" alt="" width="64" height="64" draggable="false"><span><b>VortexMC</b><span>Minecraft launcher</span><em>Enter <i>→</i></em></span></span>
-        </span>
-      </a>
-      <a class="star" id="s-ledger" data-k="ledger" href="/ledger/" draggable="false">
-        <span class="at">
-          <span class="core"><i class="halo"></i><i class="ring"></i><i class="dot"></i></span>
-          <span class="lab"><b>Ledger</b><span>Alarms, routines, budget, timers</span></span>
-          <span class="card" aria-hidden="true"><img src="/hub/ledger.svg" alt="" width="64" height="64" draggable="false"><span><b>Ledger</b><span>Alarms, routines, budget, timers</span><em>Enter <i>→</i></em></span></span>
-        </span>
-      </a>
-      <a class="star" id="s-vesper" data-k="vesper" href="/cueform/" draggable="false">
-        <span class="at">
-          <span class="core"><i class="halo"></i><i class="ring"></i><i class="dot"></i></span>
-          <span class="lab"><b>Cueform</b><span>Plugin-based music player</span></span>
-          <span class="card" aria-hidden="true"><img src="/hub/cueform.png" alt="" width="64" height="64" draggable="false"><span><b>Cueform</b><span>Plugin-based music player</span><em>Enter <i>→</i></em></span></span>
-        </span>
-      </a>
-      <a class="star" id="s-grabbit" data-k="grabbit" href="/grabbit/" draggable="false">
-        <span class="at">
-          <span class="core"><i class="halo"></i><i class="ring"></i><i class="dot"></i></span>
-          <span class="lab"><b>Grabbit</b><span>Video and playlist downloader</span></span>
-          <span class="card" aria-hidden="true"><img src="/hub/grabbit.png" alt="" width="64" height="64" draggable="false"><span><b>Grabbit</b><span>Video and playlist downloader</span><em>Enter <i>→</i></em></span></span>
-        </span>
-      </a>
-    </nav>
-  </main>
-
-  <div class="title">
-    <h1><span class="t1">Pick a star.</span> <em class="t2">Take it home.</em></h1>
-    <p class="sub">Launcher, ledger, player, downloader.</p>
+<main id="content" tabindex="-1">
+<div id="hub">
+  <div id="marks" aria-hidden="true">
+    <a href="/vortexmc/" data-app="vortexmc" tabindex="-1"><b>VortexMC</b>Minecraft launcher</a>
+    <a href="/ledger/" data-app="ledger" tabindex="-1"><b>Ledger</b>Alarms, routines, budget, timers</a>
+    <a href="/cueform/" data-app="cueform" tabindex="-1"><b>Cueform</b>Plugin-based music player</a>
+    <a href="/grabbit/" data-app="grabbit" tabindex="-1"><b>Grabbit</b>Video and playlist downloader</a>
+    <a href="/vidsize/" data-app="vidsize" tabindex="-1"><b>VidSize</b>Video compressor</a></div>
+  <div id="intro">
+    <h1 tabindex="-1">Pick a world. <br>Take it home.</h1>
+    <p>Five apps by Pablo. Choose one to fly down to it<span class="tour">, or <span class="m">scroll</span><span class="t">swipe up</span> to pass them all</span>.</p>
   </div>
+  <div id="stop" hidden aria-live="polite">
+    <article hidden><h2>VortexMC</h2><p>Every loader. One vortex.</p><p class="go"><a class="btn" href="/vortexmc/">Land on VortexMC</a><span>Windows and Linux</span></p></article>
+    <article hidden><h2>Ledger</h2><p>Group alarms, a daily routine, a budget and timers in one small app.</p><p class="go"><a class="btn" href="/ledger/">Land on Ledger</a><span>Android 8.0 or newer</span></p></article>
+    <article hidden><h2>Cueform</h2><p>A music player that plays through plugins you choose.</p><p class="go"><a class="btn" href="/cueform/">Land on Cueform</a><span>Windows, Linux and Android</span></p></article>
+    <article hidden><h2>Grabbit</h2><p>Grab it. All of it.</p><p class="go"><a class="btn" href="/grabbit/">Land on Grabbit</a><span>Windows, Linux and Android</span></p></article>
+    <article hidden><h2>VidSize</h2><p>Makes videos smaller and leaves the original alone.</p><p class="go"><a class="btn" href="/vidsize/">Land on VidSize</a><span>Windows, Linux and Android</span></p></article>
+  </div>
+  <div id="ctl"><button id="tomap" type="button" hidden>Back to map</button><button id="prev" type="button" aria-label="Previous world" disabled><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="where">Tour</span><button id="next" type="button" aria-label="Next world"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </div>
-<div class="bloom" id="bloom" aria-hidden="true"></div>
-<div class="veil" id="veil" aria-hidden="true"></div>
+</main>
+
+<nav id="dock" aria-label="Apps">
+  <a href="/vortexmc/" data-app="vortexmc"><img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480"><span><b>VortexMC</b><small>Minecraft launcher</small></span></a>
+  <a href="/ledger/" data-app="ledger"><img src="/universe/img/world-ledger.webp" alt="" width="480" height="480"><span><b>Ledger</b><small>Alarms, routines, budget, timers</small></span></a>
+  <a href="/cueform/" data-app="cueform"><img src="/universe/img/world-cueform.webp" alt="" width="480" height="480"><span><b>Cueform</b><small>Plugin-based music player</small></span></a>
+  <a href="/grabbit/" data-app="grabbit"><img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480"><span><b>Grabbit</b><small>Video and playlist downloader</small></span></a>
+  <a href="/vidsize/" data-app="vidsize"><img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480"><span><b>VidSize</b><small>Video compressor</small></span></a>
+  <i id="playhead" aria-hidden="true"></i>
+</nav>
 </body>
 </html>
