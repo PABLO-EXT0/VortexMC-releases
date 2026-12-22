@@ -1,6 +1,6 @@
 // The five film sets, one per app. Each returns { group, update }.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { GOLD, BLACK, BONE, mat, slabGeo, solid, screen, iconSlab, clamp, smooth, lerp, approach, rng } from './kit.js?v=d308b99cc2';
+import { GOLD, BLACK, BONE, mat, slabGeo, solid, screen, iconSlab, clamp, smooth, lerp, approach, rng } from './kit.js?v=5626720a1d';
 
 // What the page controls change. Values are the real choices in each app.
 export const controls = {
@@ -95,7 +95,7 @@ export function ledgerSet() {
   }
   ticks.position.set(0, 10.5, -9); group.add(ticks);
   const phones = [['01-alarms', 'alarms', -10.4, 5, .34], ['02-routine', 'routine', -4.6, .5, .15], ['03-budget', 'budget', 4.6, .5, -.15], ['05-timer', 'timers', 10.4, 5, -.34]].map(([f, id, x, z, ry]) => {
-    const o = place(screen(`/ledger/img/${f}.webp`, 4.74, 10, .55, .2, .5), x, 5.25, z, ry);
+    const o = place(screen(`/ledger/img/${f}.webp`, 4.5, 10, .55, .2, .5), x, 5.25, z, ry);
     group.add(o); return { o, id, x, z, ry, k: 0, gone: 0 };
   });
   // The switch
