@@ -1,6 +1,6 @@
 // The shot list: where the camera stands for every section of every page.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { lerp } from './kit.js?v=1d6fee906f';
+import { lerp } from './kit.js?v=5626720a1d';
 
 // Each set has its own daylight. Text colours for the same names live in style.css.
 const env = (top, horizon, ground, sun, floor = 0, far = 120) => ({

@@ -1,6 +1,6 @@
 // The five film sets, one per app. Each returns { group, update }.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { GOLD, BLACK, BONE, mat, slabGeo, solid, screen, iconSlab, clamp, smooth, lerp, approach, rng } from './kit.js?v=1d6fee906f';
+import { GOLD, BLACK, BONE, mat, slabGeo, solid, screen, iconSlab, clamp, smooth, lerp, approach, rng } from './kit.js?v=5626720a1d';
 
 // What the page controls change. Values are the real choices in each app.
 export const controls = {
@@ -162,7 +162,7 @@ export function cueformSet() {
   for (let i = 0; i < n; i++) mesh.setColorAt(i, C.set(tint[i % bands]));
   group.add(mesh);
   const win = screen('/cueform/img/home.webp', 23, 23 * 1125 / 1800, .4); place(win, 0, 13.4, -34); group.add(win);
-  const list = screen('/cueform/img/plugins.webp', 14, 14 * 920 / 1400, .35), words = screen('/cueform/img/lyrics.webp', 6.4, 6.4 * 1333 / 600, .4), eq = screen('/cueform/img/equalizer.webp', 12, 12 * 723 / 900, .4);
+  const list = screen('/cueform/img/plugins.webp', 14, 14 * 1125 / 1800, .35), words = screen('/cueform/img/lyrics.webp', 6.4, 6.4 * 1688 / 780, .4), eq = screen('/cueform/img/equalizer.webp', 12, 12 * 1125 / 1800, .4);
   group.add(list, words, eq);
   // Plugins: three cartridges and the rail they drop into
   const rail = solid(slabGeo(15.4, 1.5, 4.4, .5, .12), mat(BLACK, .32)); group.add(rail);
@@ -216,7 +216,7 @@ export function grabbitSet(low) {
   group.add(arrow, tray);
   // What stands in the tray changes with the section.
   const shows = [
-    { ids: ['hero', 'connections'], h: 6.5, o: screen('/grabbit/img/main-window.webp', 19, 19 * 400 / 1180, .3), x: 0 },
+    { ids: ['hero', 'connections'], h: 9.7, o: screen('/grabbit/img/main-window.webp', 19, 19 * 600 / 1180, .3), x: 0 },
     { ids: ['button'], h: 5.2, o: screen('/grabbit/img/video-download-button.webp', 14, 14 * 330 / 960, .3), x: -3.9 },
     { ids: ['button'], h: 8.9, o: screen('/grabbit/img/extension-popup.webp', 5.8, 5.8 * 1126 / 760, .3), x: 7 },
     { ids: ['playlist'], h: 8.9, o: screen('/grabbit/img/playlist-dialog.webp', 9.6, 9.6 * 620 / 700, .3), x: -2.4 }
