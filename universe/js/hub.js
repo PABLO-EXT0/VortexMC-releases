@@ -1,5 +1,5 @@
 // The hub's own state and controls: scroll, swipe, arrow keys, buttons and dragging. Knows nothing about WebGL.
-import { ORDER, WIDE, TALL, SPAN } from './map.js?v=46fd1d4de1';
+import { ORDER, WIDE, TALL, SPAN } from './map.js?v=3d80ba93ce';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
