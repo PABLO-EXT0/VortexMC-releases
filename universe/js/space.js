@@ -1,8 +1,8 @@
 // The universe hub: where each world sits, the tour camera, and the space half of every flight.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { createUniverse } from './universe.js?v=af4e32d8b7';
-import { ENV } from './path.js?v=af4e32d8b7';
-import { ORDER, WIDE, TALL } from './map.js?v=af4e32d8b7';
+import { createUniverse } from './universe.js?v=80b98c5d03';
+import { ENV } from './path.js?v=80b98c5d03';
+import { ORDER, WIDE, TALL } from './map.js?v=80b98c5d03';
 
 // a is the top of the sky, b the horizon, n the clouds. A world's sky is the sky of its page.
 const hex = c => '#' + c.getHexString();
@@ -50,7 +50,7 @@ export function createSpace(gl, hub) {
       ORDER.forEach(n => { const [x, y, d] = L[n], w = worlds[n].at; w.position.set(x * hh * d * W / H, y * hh * d, -d); w.quaternion.setFromRotationMatrix(m4.lookAt(O, w.position, up)); });
     },
     opening() { cur.p.set(0, 3, 16); cur.q.identity(); cur.fov = 70; cp(from, cur); mix(fromC, SK.hub, SK.hub, 0); leg = { kind: 'open' }; },
-    // kind: dive (hub to a world), pull (a world back to the hub), hop (world to world)
+    // kind: dive (hub to a world), pull (a world back to the hub), hop (world to world), home (the tour back to the map)
     begin(kind, a, b) {
       if (kind === 'pull' || kind === 'hop') { around(cur, a, TOUCH, 0, .1, 0, 0); mix(live, SK[a], SK[a], 0); prev.copy(cur.p); for (const n of ORDER) worlds[n].gone = n === a ? 0 : 1; }
       cp(from, cur); mix(fromC, live, live, 0); leg = { kind, a, b };
@@ -70,7 +70,7 @@ export function createSpace(gl, hub) {
         cur.q.slerpQuaternions(m4q(cur.p, worlds[a].at.position).clone(), m4q(cur.p, worlds[b].at.position), smooth(clamp((k - .18) / .5)));
         cur.fov = lens() + 16 * Math.abs(1 - 2 * k); cur.x = cur.y = 0;
         k < .5 ? mix(live, SK[a], SK.hub, smooth(k * 2)) : mix(live, SK.hub, SK[b], smooth(k * 2 - 1));
-      } else { // pull and open: out to wherever the hub camera is
+      } else { // pull, home and open: out to wherever the hub camera is
         focus = null; touring(); const e = kind === 'pull' ? 1 - Math.pow(1 - k, 3) : U.ease(k);
         blend(cur, from, goal, e, 0); mix(live, fromC, want, smooth(clamp(k * 1.15)));
       }

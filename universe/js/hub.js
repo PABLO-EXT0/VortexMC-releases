@@ -1,10 +1,10 @@
 // The hub's own state and controls: scroll, swipe, arrow keys, buttons and dragging. Knows nothing about WebGL.
-import { ORDER, WIDE, TALL, SPAN } from './map.js?v=af4e32d8b7';
+import { ORDER, WIDE, TALL, SPAN } from './map.js?v=80b98c5d03';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
-export function createHub({ wake, isCalm, has3D, hitTest, land, stacked }) {
+export function createHub({ wake, isCalm, has3D, zoomOut, hitTest, land, stacked }) {
   const dock = $$('#dock a');
   let el = null, stop = null, marks = []; // the hub's own markup, while it is the page on screen
   let yawG = 0, pitchG = 0, shown = -2, snap, down = null, moved = 0;
@@ -14,7 +14,18 @@ export function createHub({ wake, isCalm, has3D, hitTest, land, stacked }) {
   // tour: 0 is the whole map, 1 to 5 are the worlds in order.
   const jump = () => isCalm() || !has3D();
   const go = d => { hub.goal = clamp(Math.round(hub.goal) + d, 0, ORDER.length); if (jump()) hub.tour = hub.goal; show(); wake(); };
-  const home = () => { hub.goal = 0; yawG = pitchG = 0; if (jump()) hub.tour = 0; show(); wake(); };
+  // Home goes straight out to the whole map from wherever the tour is, never back through the worlds in between.
+  const home = () => {
+    clearTimeout(snap); // a swipe still settling must not send us off again
+    hub.goal = 0; yawG = pitchG = 0;
+    const away = hub.tour > 0, node = el;
+    if (jump() || away) hub.tour = 0;
+    if (away) hub.yaw = hub.pitch = 0;
+    show();
+    // With motion on, the words wait until the camera is out.
+    if (away && !jump()) { node.classList.add('moving'); zoomOut(() => node.classList.remove('moving')); }
+    wake();
+  };
   hub.home = home;
   function reset() { hub.tour = hub.goal = 0; hub.yaw = hub.pitch = yawG = pitchG = 0; shown = -2; setHot(null); show(); }
   function nudge(d) {

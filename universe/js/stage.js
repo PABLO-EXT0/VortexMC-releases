@@ -1,10 +1,10 @@
 // One canvas, two worlds. The hub (space.js) and the pages (film.js) take turns on it, and a bank of
 // clouds in the page's own colour hides the moment one hands over to the other, so a flight reads as one move.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { createSpace } from './space.js?v=af4e32d8b7';
-import { createFilm } from './film.js?v=af4e32d8b7';
-import { ENV } from './path.js?v=af4e32d8b7';
-import { clamp, smooth } from './kit.js?v=af4e32d8b7';
+import { createSpace } from './space.js?v=80b98c5d03';
+import { createFilm } from './film.js?v=80b98c5d03';
+import { ENV } from './path.js?v=80b98c5d03';
+import { clamp, smooth } from './kit.js?v=80b98c5d03';
 
 // Seconds, and how much cloud there is through each leg (0 clear, 1 nothing but cloud).
 const LEGS = {
@@ -13,6 +13,7 @@ const LEGS = {
   land: { len: 1.8, cover: k => 1 - smooth(0, .42, k), dir: 1 },
   rise: { len: 1.05, cover: k => smooth(.5, .98, k), dir: -1 },
   pull: { len: 1.7, cover: k => 1 - smooth(0, .4, k), dir: -1 },
+  home: { len: 1.4, cover: () => 0, dir: -1 }, // from anywhere on the hub's tour straight out to the whole map
   hop: { len: 1.8, cover: k => Math.max(1 - smooth(.02, .3, k), smooth(.74, .98, k)), dir: 1 }
 };
 
@@ -49,8 +50,9 @@ export function createStage(canvas, hub, opt) {
     space.resize(W, H, s); film.resize(W, H, s); poke();
   }
   function next() { // start the next leg of a flight, or finish it
+    const done = leg?.done;
     leg = legs.shift() || null; k = 0;
-    if (!leg) { opt.landed(); return; }
+    if (!leg) { if (done) done(); else opt.landed(); return; }
     leg.start?.();
   }
   const tint = app => { cu.col.value.copy(ENV[app].horizon); cu.lit.value.copy(ENV[app].sun).lerp(new THREE.Color('#fff'), .35); };
@@ -117,9 +119,15 @@ export function createStage(canvas, hub, opt) {
     next(); poke();
   }
 
+  // Only the hub can zoom out, and only between flights. Unlike go(), it leaves the page and its focus alone.
+  function zoomOut(done) {
+    if (mode !== 'space' || leg) return done();
+    legs = [{ ...L('home', () => space.begin('home')), done }]; next(); poke();
+  }
+
   resize();
   return {
-    go, resize, poke, space, film, gl,
+    go, zoomOut, resize, poke, space, film, gl,
     get flying() { return !!leg; }, get mode() { return mode; },
     warm: app => film.warm(app), ready: film.screensReady,
     aim(next, hidden) { film.next = next; covered = hidden; if (mode === 'film') film.aim(next, calm); poke(); },
