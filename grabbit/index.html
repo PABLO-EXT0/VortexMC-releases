@@ -56,7 +56,7 @@
   <section id="shot" data-section="grabbit-connections" class="shot right" data-key="gbConns">
     <div class="copy">
       <h2>Watch it arrive</h2>
-      <p class="sr">Screenshot: the Grabbit window. A video's picture fills it, part sharp and part still blocky, at 61 percent, with the speed, time left, eight connection bars and the next downloads below.</p>
+      <p class="sr">Screenshot: the Grabbit window. A video's picture fills it, part sharp and part still blocky, at 68 percent, with the speed, time left, eight connection bars and the next downloads below.</p>
       <div class="pick range"><label for="conns">Connections per file <output id="conns-out" for="conns">8</output></label><input type="range" id="conns" min="1" max="32" value="8"></div>
       <p>The video you are downloading fills the window and sharpens as its pieces arrive. Each download is split over several connections to the server: 8 by default, and anything from 1 to 32. Downloads queue, pause, resume and re-download, and a pause survives closing the app.</p>
     </div>
@@ -64,7 +64,7 @@
   <section id="button" data-section="grabbit-button" class="shot" data-key="gbButton">
     <div class="copy">
       <h2>A button on every video</h2>
-      <p class="sr">Screenshots: a video on a web page with a Download button in its corner, and the extension popup listing an MP4 file, a stream and a video on the page, with Download all and Whole playlist buttons.</p>
+      <p class="sr">Screenshots: a video on a web page with a Download button in its corner, and the extension popup listing an MP4 file, a stream, a WEBM file and a video on the page, with Download all and Whole playlist buttons.</p>
       <p>With the extension installed, Grabbit finds the video and audio playing on a page and puts a Download button over each one.</p>
       <p>The toolbar popup lists everything it detected, including streams, and each entry downloads on its own.</p>
       <p class="small">The extension hands links to the app, so you need both installed.</p>
@@ -75,7 +75,7 @@
       <h2>The whole playlist, one go</h2>
       <p class="sr">Screenshot: the Add playlist or channel dialog, with a list of videos, one unticked, a folder, a quality menu and a button reading Add 6 downloads.</p>
       <p>Open a playlist, channel or profile page and ask for its list. Tick the videos you want, pick a quality and a folder, and Grabbit saves them numbered in one folder.</p>
-      <p class="small">Playlists need yt-dlp installed. One run can list up to 5000 videos.</p>
+      <p class="small">On Linux, playlists need yt-dlp installed. One run can list up to 5000 videos.</p>
     </div>
   </section>
   <section id="streams" data-section="grabbit-streams" class="shot" data-key="gbStreams">
@@ -83,7 +83,7 @@
       <h2>Streams become one file</h2>
       <p>Many videos arrive as hundreds of small pieces. Grabbit reads HLS and DASH streams and saves them as a single mp4. When a page hides its video from the extension, the popup offers a yt-dlp download instead.</p>
       <p>Large downloads your browser starts can be handed to Grabbit too, if you turn that on.</p>
-      <p class="small">Streams need ffmpeg and ffprobe on your machine. Neither is bundled.</p>
+      <p class="small">Streams need ffmpeg and ffprobe on your machine. The Android app has them built in.</p>
     </div>
   </section>
 
@@ -101,7 +101,7 @@
     </section>
     <section class="narrow" id="faq"><h2>Good to know before you grab</h2>
       <details><summary>What it will not download</summary><p>Protected (DRM) content and live streams. Grabbit says so rather than saving a broken file. For HLS it only handles plain AES-128 encryption with a key it can fetch.</p></details>
-      <details><summary>What do I need installed?</summary><p>The app and the browser extension, together. Streams also need ffmpeg and ffprobe. yt-dlp is needed for playlists and for pages the extension cannot read. None of them are bundled. On Windows, <code>winget install Gyan.FFmpeg</code> and <code>winget install yt-dlp.yt-dlp</code> do it. On Linux use your package manager.</p></details>
+      <details><summary>What do I need installed?</summary><p>The app and the browser extension, together. Streams also need ffmpeg and ffprobe, and playlists and pages the extension cannot read need yt-dlp. On Windows, yt-dlp comes with the app and <code>winget install Gyan.FFmpeg</code> adds the rest. On Linux, use your package manager for both. The Android app has everything built in and needs no extension.</p></details>
       <details><summary>Windows says it is unsafe</summary><p>The Windows build is not code-signed, so Windows may show a warning. Unzip it, then run <code>install_windows.ps1</code> from that folder in PowerShell (no administrator needed). The release lists a SHA256 checksum for every file if you want to check.</p></details>
       <details><summary>Installing on Linux</summary><p>Unpack the tarball and run <code>grabbit-linux-x64/scripts/install.sh</code>. It installs into your home folder. Start Grabbit from the application menu.</p></details>
       <details><summary>Installing the extension</summary><p>Firefox: open <code>about:addons</code>, use the gear menu, choose Install Add-on From File and pick the .xpi. Chrome, Edge and Brave: unzip, open the extensions page, turn on Developer mode, choose Load unpacked and pick the folder. Keep that folder where it is.</p></details>

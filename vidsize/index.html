@@ -83,9 +83,9 @@
   <section id="queue" data-section="vidsize-queue" class="shot" data-key="vsQueue">
     <div class="copy">
       <h2>Drop in a pile of clips</h2>
-      <p>The queue shows progress and time left. Finished videos go to the Shelf, with the space you saved.</p>
+      <p>The queue shows progress and time left, and you can start or pause everything at once. Finished videos go to the Shelf, with the space you saved.</p>
       <figure class="app">
-        <img src="/vidsize/img/press.webp" width="1600" height="1001" loading="lazy" alt="Screenshot: VidSize with a clip in the press. It reads 40.1 MB from 116 MB and Safe to press, with codec, sound and trim choices and a row of five videos underneath.">
+        <img src="/vidsize/img/queue.webp" width="1600" height="1001" loading="lazy" alt="Screenshot: VidSize pressing a clip. It reads 64% with 9 seconds left, and the row of five videos underneath shows one done, two pressing and one waiting, next to Start all and Pause all buttons.">
         <figcaption>The videos are made-up samples.</figcaption>
       </figure>
     </div>
@@ -93,7 +93,7 @@
   <section id="original" data-section="vidsize-original" class="shot low" data-key="vsOriginal">
     <div class="copy">
       <h2>Your original stays put</h2>
-      <p>The result is a new file next to the source, such as <code>clip_vidsize_medium.mp4</code>. The original is deleted only if you turn that on, and only after the new file checks out.</p>
+      <p>The result is a new file next to the source, such as <code>clip_vidsize_medium.mp4</code>. The original is deleted only if you ask for it, and only after the new file is done.</p>
     </div>
   </section>
 
@@ -105,7 +105,7 @@
         <div><dt>Saves</dt><dd>MP4 in H.265 by default, or H.264 for older devices, or AV1</dd></div>
         <div><dt>Audio</dt><dd>Keep it, compress it to 128 kbps, or mute it</dd></div>
         <div><dt>Trim</dt><dd>Set a start and an end, and encode only that part</dd></div>
-        <div><dt>Colour</dt><dd>10-bit video stays 10-bit unless you say otherwise</dd></div>
+        <div><dt>Colour</dt><dd>10-bit video stays 10-bit in H.265 and AV1</dd></div>
         <div><dt>Hardware</dt><dd>Finds NVENC, VAAPI, QSV or AMF and falls back to the CPU. Android uses the phone's own encoder</dd></div>
         <div><dt>Updates</dt><dd>Signed with Ed25519 and checked before they install</dd></div>
         <div><dt>Licence</dt><dd>Open source under GPL-3.0</dd></div>
