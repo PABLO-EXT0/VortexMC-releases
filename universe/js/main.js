@@ -2,9 +2,9 @@
 //
 // Every app has its own HTML file at its own address. A link to another world fetches that file and swaps
 // the text while the camera is inside the clouds. If anything goes wrong the link simply loads the page.
-import { ORDER, urlOf, appOf } from './map.js?v=5626720a1d';
-import { createHub } from './hub.js?v=5626720a1d';
-import { wireDownloads } from './downloads.js?v=5626720a1d';
+import { ORDER, urlOf, appOf } from './map.js?v=af4e32d8b7';
+import { createHub } from './hub.js?v=af4e32d8b7';
+import { wireDownloads } from './downloads.js?v=af4e32d8b7';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const root = document.documentElement, body = document.body, content = $('#content');
@@ -16,10 +16,10 @@ let controls = { plugins: [true, true, true], alarms: true, connections: 8 }, EQ
 const tall = matchMedia('(max-aspect-ratio:8/10),(max-width:1000px) and (min-height:521px) and (max-aspect-ratio:12/10)');
 const stacked = () => tall.matches;
 
-/* Motion: the system setting, unless the visitor chose here. "calm" and "full" are the values the old site stored. */
+/* Motion: on for everyone, unless the visitor turned it off here. "calm" and "full" are the values the old site stored. */
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
-const wantsCalm = matchMedia('(prefers-reduced-motion: reduce)'), motion = $('#motion');
-const readCalm = () => { const s = store.get('vmc-motion'); return s ? s === 'calm' : wantsCalm.matches; };
+const motion = $('#motion');
+const readCalm = () => store.get('vmc-motion') === 'calm';
 let calm = false;
 function setCalm(on) {
   calm = on; root.classList.toggle('calm', on);
@@ -27,7 +27,6 @@ function setCalm(on) {
   measure(); stage?.setCalm(on); tick(true);
 }
 motion?.addEventListener('click', () => { store.set('vmc-motion', calm ? 'full' : 'calm'); setCalm(!calm); });
-wantsCalm.addEventListener('change', () => setCalm(readCalm()));
 
 const hub = createHub({ wake: () => stage?.poke(), isCalm: () => calm, has3D: () => !!stage, hitTest: (x, y) => stage && !stage.flying ? stage.space.hit(x, y) : null, land: app => visit(app), stacked });
 
@@ -231,7 +230,7 @@ try {
   const test = document.createElement('canvas').getContext('webgl2');
   if (!test) throw new Error('no WebGL');
   test.getExtension('WEBGL_lose_context')?.loseContext();
-  const [{ createStage }, sets] = await Promise.all([import('./stage.js?v=5626720a1d'), import('./sets.js?v=5626720a1d')]);
+  const [{ createStage }, sets] = await Promise.all([import('./stage.js?v=af4e32d8b7'), import('./sets.js?v=af4e32d8b7')]);
   await document.fonts?.load('20px "League Gothic"').catch(() => { }); // the plugin blocks carry lettering
   Object.assign(sets.controls, controls); controls = sets.controls; EQ = sets.EQ; controls.eq = EQ[PICK.eq.list[PICK.eq.on]];
   stage = createStage($('#view'), hub, { calm, force, stacked, arrive, landed, near: () => root.classList.remove('flight'), page: () => heading, moving: on => root.classList.toggle('moving', on), lost: no3D, slow: tooSlow });

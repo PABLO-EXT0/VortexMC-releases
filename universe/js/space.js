@@ -1,8 +1,8 @@
 // The universe hub: where each world sits, the tour camera, and the space half of every flight.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { createUniverse } from './universe.js?v=5626720a1d';
-import { ENV } from './path.js?v=5626720a1d';
-import { ORDER, WIDE, TALL } from './map.js?v=5626720a1d';
+import { createUniverse } from './universe.js?v=af4e32d8b7';
+import { ENV } from './path.js?v=af4e32d8b7';
+import { ORDER, WIDE, TALL } from './map.js?v=af4e32d8b7';
 
 // a is the top of the sky, b the horizon, n the clouds. A world's sky is the sky of its page.
 const hex = c => '#' + c.getHexString();
