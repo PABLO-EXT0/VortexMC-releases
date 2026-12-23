@@ -274,7 +274,7 @@ html:not(.ready) .copy{position:relative}
 .doc h1{font-size:clamp(3.8rem,10vw,9rem);margin-bottom:.25em}
 .doc .sheet p{max-width:44rem}.doc .sheet p+p{margin-top:18px}
 
-/* Reduced motion: hard cuts between fixed frames. */
+/* Motion off: hard cuts between fixed frames. */
 .calm,.calm *{scroll-behavior:auto!important}
 .calm *,.calm *::before,.calm *::after{transition:none!important}
 .calm .shot+.shot{margin-top:20svh}

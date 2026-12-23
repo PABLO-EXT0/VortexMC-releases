@@ -1,8 +1,8 @@
 // The five film sets: light, sky, ground and the scroll camera. One set is on stage at a time.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { vortexSet, ledgerSet, cueformSet, grabbitSet, vidsizeSet } from './sets.js?v=5626720a1d';
-import { KEYS, Shot, blankPose, poseAsKey } from './path.js?v=5626720a1d';
-import { pending, screens, fadeScreen, smooth, clamp, lerp } from './kit.js?v=5626720a1d';
+import { vortexSet, ledgerSet, cueformSet, grabbitSet, vidsizeSet } from './sets.js?v=af4e32d8b7';
+import { KEYS, Shot, blankPose, poseAsKey } from './path.js?v=af4e32d8b7';
+import { pending, screens, fadeScreen, smooth, clamp, lerp } from './kit.js?v=af4e32d8b7';
 
 const BUILD = { vortexmc: vortexSet, ledger: ledgerSet, cueform: cueformSet, grabbit: grabbitSet, vidsize: vidsizeSet };
 const HIGH = new THREE.Vector3(0, 84, 46); // how far above its first frame a page's camera comes in
