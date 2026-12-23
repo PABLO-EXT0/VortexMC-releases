@@ -2,16 +2,16 @@
 //
 // Every app has its own HTML file at its own address. A link to another world fetches that file and swaps
 // the text while the camera is inside the clouds. If anything goes wrong the link simply loads the page.
-import { ORDER, urlOf, appOf } from './map.js?v=80b98c5d03';
-import { createHub } from './hub.js?v=80b98c5d03';
-import { wireDownloads } from './downloads.js?v=80b98c5d03';
+import { ORDER, urlOf, appOf } from './map.js?v=46fd1d4de1';
+import { createHub } from './hub.js?v=46fd1d4de1';
+import { wireDownloads } from './downloads.js?v=46fd1d4de1';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const root = document.documentElement, body = document.body, content = $('#content');
 const query = new URLSearchParams(location.search);
 let stage = null, page = body.dataset.page || null, heading = page; // the page on screen, and the one we are flying to
 let stops = [], here = null, booted = false;
-let controls = { plugins: [true, true, true], alarms: true, connections: 8 }, EQ = {};
+let controls = { plugins: [true, true, true], alarms: true, connections: 8, doors: [true, true, true], left: 61, cargo: [true, true, true, true], wifi: true }, EQ = {};
 // Stacked: picture on top, text below. Same rule as the stylesheet.
 const tall = matchMedia('(max-aspect-ratio:8/10),(max-width:1000px) and (min-height:521px) and (max-aspect-ratio:12/10)');
 const stacked = () => tall.matches;
@@ -57,7 +57,7 @@ function tick(force) {
   } else if (force) for (const c of $$('.copy', content)) c.style.opacity = '';
   const top = $('.sheet', content)?.getBoundingClientRect().top ?? innerHeight, dock = $('#dock');
   $('#top').classList.toggle('over', top <= 40);
-  $('#playhead').style.transform = `translateX(${(ORDER.indexOf(page) + Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight))) / 5 * (dock.clientWidth - 12)}px)`;
+  $('#playhead').style.transform = `translateX(${(ORDER.indexOf(page) + Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight))) / ORDER.length * (dock.clientWidth - 12)}px)`;
   stage?.aim({ keys: stops.map(s => s.key), at: calm ? Math.round(at) : at, section: el.dataset.section }, top <= 0);
 }
 function still(el) { // a picture of the scene, for when there is no 3D
@@ -189,13 +189,19 @@ function wire() { // everything on the page that can be pressed; runs once for e
     paint(); p.set(p.on, p.list[p.on]);
   }
   for (const s of $$('[role=switch]', el)) {
-    const i = s.dataset.plugin; s.setAttribute('aria-checked', String(i ? controls.plugins[+i] : controls.alarms));
+    // Which setting this switch is: one of a list (plugin, door, cargo), or a single one (the Wi-Fi link, the alarms).
+    const d = s.dataset, list = ['plugin', 'door', 'cargo'].find(n => n in d);
+    const key = list ? +d[list] : 'link' in d ? 'wifi' : 'alarms';
+    // Looked up at each use: the film sets hand in their own controls object once the 3D has loaded.
+    const bag = () => list ? controls[list === 'cargo' ? list : list + 's'] : controls;
+    s.setAttribute('aria-checked', String(bag()[key]));
     s.addEventListener('click', () => {
       const on = s.getAttribute('aria-checked') !== 'true'; s.setAttribute('aria-checked', String(on));
-      if (i) controls.plugins[+i] = on; else controls.alarms = on;
-      stage?.poke();
+      bag()[key] = on; stage?.poke();
     });
   }
+  const left = $('#left', el), leftOut = $('#left-out', el);
+  if (left && leftOut) { leftOut.value = left.value = controls.left; left.addEventListener('input', () => { controls.left = +left.value; leftOut.value = left.value; stage?.poke(); }); }
   const conns = $('#conns', el), out = $('#conns-out', el);
   if (conns && out) { out.value = conns.value = controls.connections; conns.addEventListener('input', () => { controls.connections = +conns.value; out.value = conns.value; stage?.poke(); }); }
   for (const b of $$('.cmd button', el)) b.addEventListener('click', async () => {
@@ -230,7 +236,7 @@ try {
   const test = document.createElement('canvas').getContext('webgl2');
   if (!test) throw new Error('no WebGL');
   test.getExtension('WEBGL_lose_context')?.loseContext();
-  const [{ createStage }, sets] = await Promise.all([import('./stage.js?v=80b98c5d03'), import('./sets.js?v=80b98c5d03')]);
+  const [{ createStage }, sets] = await Promise.all([import('./stage.js?v=46fd1d4de1'), import('./sets.js?v=46fd1d4de1')]);
   await document.fonts?.load('20px "League Gothic"').catch(() => { }); // the plugin blocks carry lettering
   Object.assign(sets.controls, controls); controls = sets.controls; EQ = sets.EQ; controls.eq = EQ[PICK.eq.list[PICK.eq.on]];
   stage = createStage($('#view'), hub, { calm, force, stacked, arrive, landed, near: () => root.classList.remove('flight'), page: () => heading, moving: on => root.classList.toggle('moving', on), lost: no3D, slow: tooSlow });
