@@ -1,7 +1,7 @@
 // The film sets for Lastgig (a house) and Boxcar (a toy train). Each returns { group, update }.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { BLACK, mat, slabGeo, solid, screen, clamp, smooth, lerp, approach } from './kit.js?v=d3480f2a0e';
-import { controls } from './sets.js?v=d3480f2a0e';
+import { BLACK, mat, slabGeo, solid, screen, clamp, smooth, lerp, approach } from './kit.js?v=e01428d58b';
+import { controls } from './sets.js?v=e01428d58b';
 
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3();
 const box = (w, h, d, m, x, y, z, shadow = true) => { const o = solid(new THREE.BoxGeometry(w, h, d), m, shadow); o.position.set(x, y, z); return o; };

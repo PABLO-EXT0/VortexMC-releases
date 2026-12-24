@@ -1,10 +1,10 @@
 // One canvas, two worlds. The hub (space.js) and the pages (film.js) take turns on it, and a bank of
 // clouds in the page's own colour hides the moment one hands over to the other, so a flight reads as one move.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { createSpace } from './space.js?v=d3480f2a0e';
-import { createFilm } from './film.js?v=d3480f2a0e';
-import { ENV } from './path.js?v=d3480f2a0e';
-import { clamp, smooth } from './kit.js?v=d3480f2a0e';
+import { createSpace } from './space.js?v=e01428d58b';
+import { createFilm } from './film.js?v=e01428d58b';
+import { ENV } from './path.js?v=e01428d58b';
+import { clamp, smooth } from './kit.js?v=e01428d58b';
 
 // Seconds, and how much cloud there is through each leg (0 clear, 1 nothing but cloud).
 const LEGS = {

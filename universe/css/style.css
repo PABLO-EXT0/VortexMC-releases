@@ -186,10 +186,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:9px;bac
 .bx-shots{display:grid;grid-template-columns:minmax(0,3.46fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:14px}
 @media (max-width:700px){.bx-shots{grid-template-columns:1fr}.bx-shots .app+.app{max-width:260px;justify-self:center}}
 
-/* Orbit: wording for what comes in the next update, and the table of which app runs where. */
-.soon.tag{align-self:flex-start;padding:4px 14px;border-radius:99px;background:var(--mark);color:#1a1206;font-weight:650;font-size:14px}
-.copy>.soon.tag{margin-bottom:-8px}
-#screen>.soon{margin-bottom:18px}
+/* Orbit: its pictures, and the table of which app runs where. */
 @media (min-width:701px){.ob-shots{grid-template-columns:minmax(0,3.5fr) minmax(0,1fr)}}
 #screen>.app{margin-block:14px}
 #screen .ob-shots+.ob-shots{margin-top:14px}
@@ -198,7 +195,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:9px;bac
 .apps caption{text-align:left;font:400 2.1rem/1 var(--title);color:var(--mark);margin-bottom:10px}
 .apps th,.apps td{border-top:2px solid #ffffff30;padding:9px 10px 9px 0;text-align:left;vertical-align:top}
 .apps .no{opacity:.6}
-@media(max-width:480px){.apps{font-size:13px}.apps th,.apps td{padding-right:6px}.apps .soon{display:block}}
+@media(max-width:480px){.apps{font-size:13px}.apps th,.apps td{padding-right:6px}}
 [data-light=orbit] .copy .pick button:not(.switch){min-width:0}
 
 /* The reading sheet at the end of each page */

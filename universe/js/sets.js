@@ -1,6 +1,6 @@
 // The film sets, one per app (Lastgig and Boxcar are in homes.js). Each returns { group, update }.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { GOLD, BLACK, BONE, mat, slabGeo, solid, screen, iconSlab, clamp, smooth, lerp, approach, rng } from './kit.js?v=d3480f2a0e';
+import { GOLD, BLACK, BONE, mat, slabGeo, solid, screen, iconSlab, clamp, smooth, lerp, approach, rng } from './kit.js?v=e01428d58b';
 
 // What the page controls change. Values are the real choices in each app.
 export const controls = {

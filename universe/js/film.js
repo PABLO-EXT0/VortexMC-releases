@@ -1,10 +1,10 @@
 // The film sets: light, sky, ground and the scroll camera. One set is on stage at a time.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { vortexSet, ledgerSet, cueformSet, grabbitSet, vidsizeSet } from './sets.js?v=d3480f2a0e';
-import { orbitSet } from './orbitset.js?v=d3480f2a0e';
-import { lastgigSet, boxcarSet } from './homes.js?v=d3480f2a0e';
-import { KEYS, Shot, blankPose, poseAsKey } from './path.js?v=d3480f2a0e';
-import { pending, screens, fadeScreen, smooth, clamp, lerp } from './kit.js?v=d3480f2a0e';
+import { vortexSet, ledgerSet, cueformSet, grabbitSet, vidsizeSet } from './sets.js?v=e01428d58b';
+import { orbitSet } from './orbitset.js?v=e01428d58b';
+import { lastgigSet, boxcarSet } from './homes.js?v=e01428d58b';
+import { KEYS, Shot, blankPose, poseAsKey } from './path.js?v=e01428d58b';
+import { pending, screens, fadeScreen, smooth, clamp, lerp } from './kit.js?v=e01428d58b';
 
 const BUILD = { orbit: orbitSet, vortexmc: vortexSet, ledger: ledgerSet, cueform: cueformSet, grabbit: grabbitSet, vidsize: vidsizeSet, lastgig: lastgigSet, boxcar: boxcarSet };
 const HIGH = new THREE.Vector3(0, 84, 46); // how far above its first frame a page's camera comes in
