@@ -2,10 +2,10 @@
 //
 // Each page is ordinary HTML that works without any of this. When the swarm can run, <html> has the class "swarm": the
 // steps become empty stretches of page, their words stay in place on screen, and the pieces draw the pictures.
-import { APPS } from './apps.js?v=fda27218b5';
-import { clamp } from './gl.js?v=fda27218b5';
-import { Swarm } from './swarm.js?v=fda27218b5';
-import { wireDownloads } from './downloads.js?v=fda27218b5';
+import { APPS } from './apps.js?v=ac4e663c84';
+import { clamp } from './gl.js?v=ac4e663c84';
+import { Swarm } from './swarm.js?v=ac4e663c84';
+import { wireDownloads } from './downloads.js?v=ac4e663c84';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const root = document.documentElement, body = document.body, top = $('#top');

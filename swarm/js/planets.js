@@ -796,7 +796,7 @@ const make = {
         ['#ff9fb9', ink, '24'],
         ['#f5b52c', ink, '23'],
         ['#0f6f6c', light, '21'],
-        ['#f7e0b5', ink, '18'],
+        ['#f7e0b5', ink, '17'],
         ['#2a44d8', light, '12'],
       ],
       sky = ['#8fc6e8', '#f6b77f', '#b9a3e3', '#9fd8c8', '#f3d58c', '#7f9fd8'].map(hex),
@@ -980,8 +980,8 @@ vec3 obj(vec4 q,vec4 m,out vec3 n,out int g){int w=int(q.w+.5);g=w/32;int k=w-g*
  else if(k==15){p.y+=e*.3*abs(sin(t*2.6))+.02*sin(t*2.);}
  else if(k==16){float r=.35+1.55*(.5+.5*cos(t*.55+a*1.7)),A=a*2.4+t*.8;p=ry(p,t+a)+vec3(-.62+cos(A)*r,1.75+r*.38,-.1+sin(A)*r*.8);n=ry(n,t+a);}
  else if(k==17){float A=p.y+t*(a>.5?.5:.05);p=vec3(p.x,.06+cos(A)*.459,.52+sin(A)*.248);n=normalize(vec3(0.,cos(A),sin(A)*1.6));}
- else if(k==18){float c=t*.36,d=mod(a-floor(c)-smoothstep(.55,1.,fract(c)),5.),h=d,o=0.;if(d>4.){h=4.*(5.-d);o=sin((d-4.)*3.14159);}
- float z=(a<.5?-.055:a<1.5?.05:a<2.5?-.03:a<3.5?.065:-.045)-o*.35;mat2 R=mat2(cos(z),sin(z),-sin(z),cos(z));p.xy=R*p.xy;p+=vec3(o*2.5,-1.+h*.52+o*.3,.5-h*.24);
+ else if(k==18){float c=t*.3,d=mod(a-floor(c)-smoothstep(.3,1.,fract(c)),5.),h=d,o=0.;if(d>4.){h=4.*(5.-d);o=sin((d-4.)*3.14159);}
+ float z=(a<.5?-.055:a<1.5?.05:a<2.5?-.03:a<3.5?.065:-.045)-o*.35;mat2 R=mat2(cos(z),sin(z),-sin(z),cos(z));p.xy=R*p.xy;p+=vec3(o*2.1,-1.+h*.52+o*.3,.5-h*.24);
  float f=-(h-2.)*.17*e;mat2 F=mat2(cos(f),sin(f),-sin(f),cos(f));p.xy=F*(p.xy-vec2(0.,-2.6))+vec2(0.,-2.6);}
  else if(k==20){float A=t*.45;p+=vec3(cos(A)*a,.75+sin(A*2.)*.3,sin(A)*a);b=false;}
  else if(k>=24){p=TL[k-24]*ry(p,t*a);n=TL[k-24]*ry(n,t*a);b=false;}
