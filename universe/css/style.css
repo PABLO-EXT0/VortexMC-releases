@@ -7,9 +7,9 @@
 [data-light=hub]{color-scheme:dark;--ink:#f2f7f4;--paper:#04191f;--field:#062530}
 [data-light=orbit]{color-scheme:dark;--ink:#fff6dc;--paper:#04262b;--field:#0b3f43;--deep:#04262b;--deepink:#eef6ee;--mark:#ffb52e}
 [data-light=vortexmc]{--ink:#f2fff8;--paper:#073a3b;--field:#0a5553;--deep:#073a3b;--deepink:#f2fff8;--mark:#ffc93a}
-[data-light=ledger]{--ink:#1d1710;--paper:#fff6e2;--field:#ecd3a6;--deep:#1d1710;--deepink:#fff0d2;--mark:#f0b83c}
+[data-light=ledger]{--ink:#330c00;--paper:#fff0e4;--field:#ffcdb2;--deep:#330c00;--deepink:#ffe9da;--mark:#ff8a3d}
 [data-light=cueform]{--ink:#fff5e0;--paper:#14206f;--field:#1c2fa6;--deep:#101a5c;--deepink:#fff5e0;--mark:#ffb65c}
-[data-light=grabbit]{--ink:#2b0f1b;--paper:#ffe9ee;--field:#f09cb6;--deep:#2b0f1b;--deepink:#ffe9ee;--mark:#ff9fb9}
+[data-light=grabbit]{color-scheme:dark;--ink:#f4f3ff;--paper:#0b0b1c;--field:#121233;--deep:#0b0b1c;--deepink:#f4f3ff;--mark:#ffb60a}
 [data-light=vidsize]{color-scheme:dark;--ink:#f3faf8;--paper:#0a2023;--field:#0d2b2f;--deep:#0a2023;--deepink:#eaf6f3;--mark:#f5b52c}
 [data-light=lastgig]{--ink:#fff3dc;--paper:#0b2430;--field:#2a2430;--deep:#0b2430;--deepink:#eef3f4;--mark:#ff9d7e}
 [data-light=boxcar]{--ink:#0b242b;--paper:#f1fbef;--field:#93cf66;--deep:#12333d;--deepink:#eefaf2;--mark:#ffd060}
@@ -43,9 +43,9 @@ code{font:500 .92em/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anyw
 #flat{background:radial-gradient(90% 60% at 70% 20%,rgba(255,255,255,.1),transparent),linear-gradient(#02141d,#0b4450 85%)}
 [data-light=orbit] #flat{background:linear-gradient(#02171b,#12585a 85%)}
 [data-light=vortexmc] #flat{background:linear-gradient(#052f33,#0f6f6c 85%)}
-[data-light=ledger] #flat{background:linear-gradient(#6fb4dc,#f7e8cc 85%)}
+[data-light=ledger] #flat{background:linear-gradient(#ff9a6a,#ffd9c4 85%)}
 [data-light=cueform] #flat{background:linear-gradient(#0b1560,#2a44d8 85%)}
-[data-light=grabbit] #flat{background:linear-gradient(#e8709a,#ffc4d2 85%)}
+[data-light=grabbit] #flat{background:linear-gradient(#07071a,#24245a 85%)}
 [data-light=vidsize] #flat{background:linear-gradient(#061416,#1c5250 85%)}
 [data-light=lastgig] #flat{background:linear-gradient(#081a25,#8a4f55 85%)}
 [data-light=boxcar] #flat{background:linear-gradient(#2a9fc4,#c4edf3 85%)}
@@ -126,9 +126,9 @@ header.over{background:var(--deep);color:var(--deepink);--ink:var(--deepink);--p
 .on-page #dock small{display:none}.on-page #dock b{font-size:15px}
 #dock [data-app=orbit]{--clip:#ffb52e;--on:#1a1206}
 #dock [data-app=vortexmc]{--clip:#0f6f6c;--on:#fff}
-#dock [data-app=ledger]{--clip:#f3dfb9;--on:#1d1710}
+#dock [data-app=ledger]{--clip:#ffb184;--on:#330c00}
 #dock [data-app=cueform]{--clip:#2a44d8;--on:#fff}
-#dock [data-app=grabbit]{--clip:#ff9fb9;--on:#2b0f1b}
+#dock [data-app=grabbit]{--clip:#ff5a3c;--on:#1a0500}
 #dock [data-app=vidsize]{--clip:#f5b52c;--on:#1a1206}
 #dock [data-app=lastgig]{--clip:#17465c;--on:#fff}
 #dock [data-app=boxcar]{--clip:#35b8d4;--on:#08252d}
@@ -313,3 +313,4 @@ html:not(.ready) .copy{position:relative}
 .calm .sheet{margin-top:0}
 .calm .bars{display:none}
 @media(max-aspect-ratio:8/10),(max-width:1000px) and (min-height:521px) and (max-aspect-ratio:12/10){.calm .shot+.shot{margin-top:0}}
+.jelly-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;max-width:1100px}.jelly-shots img{width:100%;height:auto}

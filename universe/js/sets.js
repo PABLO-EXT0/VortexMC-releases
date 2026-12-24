@@ -1,6 +1,7 @@
 // The film sets, one per app (Lastgig and Boxcar are in homes.js). Each returns { group, update }.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { GOLD, BLACK, BONE, mat, slabGeo, solid, screen, iconSlab, clamp, smooth, lerp, approach, rng } from './kit.js?v=0b91721140';
+import { gelText, inkTexture, ribbon, HOURS, INKS } from './newworlds.js?v=41cd099125';
+import { GOLD, BLACK, BONE, mat, slabGeo, solid, screen, iconSlab, clamp, smooth, lerp, approach, rng } from './kit.js?v=41cd099125';
 
 // What the page controls change. Values are the real choices in each app.
 export const controls = {
@@ -89,60 +90,49 @@ export function vortexSet(low) {
 }
 const P2 = new THREE.Color();
 
-/* Ledger: a dial you walk through, four phones, one switch */
+/* Ledger: the numbers are soft gel, one colour for each of the four areas, with the app beside them */
 export function ledgerSet() {
-  const group = new THREE.Group(), n = 60;
-  const ticks = new THREE.InstancedMesh(slabGeo(.56, 3.1, .9, .26, .06, 4), mat(0xffffff, .4), n);
-  ticks.castShadow = true; ticks.frustumCulled = false;
-  for (let i = 0; i < n; i++) {
-    const a = i / n * Math.PI * 2;
-    E.set(0, 0, -a); Q.setFromEuler(E);
-    ticks.setMatrixAt(i, M.compose(P.set(Math.sin(a) * 13.4, Math.cos(a) * 13.4, 0), Q, S.setScalar(1)));
-    ticks.setColorAt(i, C.set(BLACK));
-  }
-  ticks.position.set(0, 10.5, -9); group.add(ticks);
-  const phones = [['01-alarms', 'alarms', -10.4, 5, .34], ['02-routine', 'routine', -4.6, .5, .15], ['03-budget', 'budget', 4.6, .5, -.15], ['05-timer', 'timers', 10.4, 5, -.34]].map(([f, id, x, z, ry]) => {
-    const o = place(screen(`/ledger/img/${f}.webp`, 4.5, 10, .55, .2, .5), x, 5.25, z, ry);
-    group.add(o); return { o, id, x, z, ry, k: 0, gone: 0 };
+  const group = new THREE.Group(), ink = HOURS.morning;
+  const gel = c => new THREE.MeshStandardMaterial({ color: c, roughness: .1, metalness: .08, emissive: c, emissiveIntensity: .2 });
+  const orange = gel(ink.alarms[0]), off = new THREE.Color(0xb9a89c), on = new THREE.Color(ink.alarms[0]);
+  const made = {}, figures = new THREE.Group(); group.add(figures); figures.position.set(0, 15.6, -1);
+  const figure = (id, text, material) => {
+    const g = gelText(THREE, text, material, 5.2, .12);
+    g.scale.setScalar(Math.min(1, 14 / g.userData.width)); g.userData.full = g.scale.x; g.visible = false;
+    figures.add(g); made[id] = g; return g;
+  };
+  figure('hero', '7:20', orange); figure('alarms', '7:20', orange);
+  figure('routine', '2/8', gel(ink.routine[0])); figure('budget', '6,220', gel(ink.money[0]));
+  const blue = gel(ink.timer[0]);
+  let minutes = controls.minutes; figure('timers', `${minutes}:00`, blue);
+  const phones = [['hero', 'jelly-home'], ['alarms', 'jelly-alarms'], ['routine', 'jelly-routine'], ['budget', 'jelly-money'], ['timers', 'jelly-timer']].map(([id, f]) => {
+    const o = screen(`/ledger/img/${f}.webp`, 5.5, 5.5 * 844 / 390, .55, .2, .5); group.add(o); return { o, id, k: id === 'hero' ? 1 : 0 };
   });
-  // The switch
-  const sw = new THREE.Group();
-  const track = solid(slabGeo(6.4, 3.2, 1.2, 1.6, .12, 14), mat(GOLD, .4));
-  const knobGeo = new THREE.CylinderGeometry(1.18, 1.18, .9, 40); knobGeo.rotateX(Math.PI / 2);
-  const knob = solid(knobGeo, mat(BLACK, .3)); knob.position.z = .75;
-  sw.add(track, knob); place(sw, 0, 1.75, 11, 0); sw.rotation.x = -.32; group.add(sw);
-  // Routine: a week of discs, one per day. Budget: three stacks of coins, one per account.
-  const discGeo = new THREE.CylinderGeometry(1, 1, .5, 32); discGeo.rotateX(Math.PI / 2);
-  const week = Array.from({ length: 7 }, (_, i) => { const d = solid(discGeo, mat(i < 5 ? GOLD : BONE, .4)); d.position.x = (i - 3) * 2.3; group.add(d); return d; });
-  const STACKS = [13, 9, 5], coins = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.5, 1.5, .42, 32), mat(GOLD, .35, .2), 27);
-  coins.castShadow = coins.receiveShadow = true; coins.frustumCulled = false; group.add(coins);
-  const on = new THREE.Color(GOLD), off = new THREE.Color(0xb9ad97), lit = new THREE.Color(0xd79a22), dark = new THREE.Color(BLACK);
-  let k = 1, fill = n, last = -1, raise = 0, wk = 0, cn = 0, swk = 1;
+  // Four gel sweets, one per area, resting on the floor.
+  const ball = new THREE.SphereGeometry(1, 40, 28);
+  const sweets = ['alarms', 'routine', 'money', 'timer'].map((area, i) => {
+    const m = solid(ball, gel(ink[area][0])); m.position.set([-9.5, -6, 6, 9.5][i], 1.4, [3, 6, 6, 3][i]); group.add(m); return m;
+  });
+  let k = 1;
   return {
     group,
     update(dt, time, st) {
-      const here = st.section.replace('ledger-', ''), go = (a, b, r) => approach(a, b, r, st.still ? 99 : dt), solo = phones.some(p => p.id === here && here !== 'alarms');
-      k = go(k, controls.alarms ? 1 : 0, 7);
-      knob.position.x = lerp(-1.6, 1.6, k); track.material.color.copy(off).lerp(on, k);
-      // All sixty minutes light with the switch. On the timer page the dial counts out the minutes you pick.
-      fill = go(fill, here === 'timers' ? controls.minutes : controls.alarms ? n : 0, 6);
-      if (Math.abs(fill - last) > .04) {
-        for (let i = 0; i < n; i++) ticks.setColorAt(i, C.copy(dark).lerp(lit, clamp(fill - i)));
-        ticks.instanceColor.needsUpdate = true; last = fill;
+      const here = st.section.replace('ledger-', ''), now = made[here] ? here : 'hero', rate = st.still ? 99 : dt, t = st.still ? 0 : time;
+      if (controls.minutes !== minutes) {
+        minutes = controls.minutes; figures.remove(made.timers); made.timers.traverse(o => o.geometry?.dispose()); figure('timers', `${minutes}:00`, blue);
       }
-      raise = go(raise, here === 'timers' ? 1 : 0, 4); ticks.position.y = lerp(10.5, 16.4, raise);
+      // The alarms' switch: the gel loses its colour when the group is off.
+      k = approach(k, controls.alarms ? 1 : 0, 7, rate); orange.color.copy(off).lerp(on, k); orange.emissive.copy(orange.color);
+      for (const id in made) {
+        const g = made[id], v = approach(g.userData.k ?? (id === 'hero' ? 1 : 0), id === now ? 1 : 0, 6, rate);
+        g.userData.k = v; g.visible = v > .03; g.scale.setScalar(g.userData.full * Math.max(.001, v));
+        g.children.forEach((c, i) => { const w = Math.sin(t * 2.4 + i * .9) * .05; c.scale.set(1 - w, 1 + w, 1); c.position.y = Math.sin(t * 1.3 + i) * .14; });
+      }
       for (const p of phones) {
-        p.k = go(p.k, solo && p.id === here ? 1 : 0, 4); p.gone = go(p.gone, solo && p.id !== here ? 1 : 0, 4);
-        const timer = p.id === 'timers' ? 11.2 : 0;
-        p.o.position.set(lerp(p.x, 0, p.k), 5.25 - p.gone * 11.5 + p.k * timer, lerp(p.z, timer ? -8 : 3, p.k)); p.o.rotation.y = lerp(p.ry, 0, p.k);
-        p.o.visible = p.gone < .97;
+        p.k = approach(p.k, p.id === now ? 1 : 0, 5, rate); p.o.visible = p.k > .02;
+        p.o.position.set(0, lerp(-9, 6.4, p.k), 2); p.o.rotation.y = (1 - p.k) * 1.4;
       }
-      swk = go(swk, solo ? 0 : 1, 5); sw.position.y = 1.75 - (1 - swk) * 6; sw.visible = swk > .03;
-      wk = go(wk, here === 'routine' ? 1 : 0, 3); cn = go(cn, here === 'budget' ? 1 : 0, 3);
-      week.forEach((d, i) => { const e = smooth(i * .08, i * .08 + .5, wk); d.visible = e > .01; d.position.y = -1.5 + e * 2.52; d.position.z = 7.5 - Math.abs(i - 3) * .45; d.rotation.y = (1 - e) * 4 + (st.still ? 0 : Math.sin(time * .8 - i * .5) * .16); });
-      let c = 0; coins.visible = cn > .01;
-      STACKS.forEach((h, s) => { for (let i = 0; i < h; i++) { const e = smooth(i * .045, i * .045 + .35, cn); P.set([-5.4, 5.2, 8.8][s] + Math.sin(i * 2.1 + s) * .1, .22 + i * .44 + (1 - e) * 14, [5, 6.4, 3.4][s]); Q.identity(); coins.setMatrixAt(c++, M.compose(P, Q, S.setScalar(Math.max(.001, smooth(0, .3, e))))); } });
-      coins.instanceMatrix.needsUpdate = true;
+      sweets.forEach((m, i) => { const w = Math.sin(t * 1.7 + i * 1.6) * .09; m.scale.set(1.25 * (1 + w), 1.25 * (1 - w), 1.25 * (1 + w)); m.position.y = 1.25 * (1 - w) + Math.max(0, Math.sin(t * .9 + i * 2)) * 1.4; });
     }
   };
 }
@@ -212,72 +202,54 @@ export function cueformSet() {
   };
 }
 
-/* Grabbit: many connections feeding one file */
+/* Grabbit: rivers of ink, one for each connection, all running into the window */
 export function grabbitSet(low) {
-  const group = new THREE.Group(), MAX = 32, per = low ? 5 : 8;
-  const sh = new THREE.Shape();
-  [[-1.5, 5], [1.5, 5], [1.5, .6], [4.4, .6], [0, -4.6], [-4.4, .6], [-1.5, .6]].forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y));
-  const ag = new THREE.ExtrudeGeometry(sh, { depth: 2, bevelSize: .12, bevelThickness: .12, bevelSegments: 2 }); ag.translate(0, 0, -1);
-  const arrow = solid(ag, mat(BLACK, .32)); arrow.scale.setScalar(.85);
-  const tray = solid(slabGeo(22, 1.6, 5, .75, .12, 10), mat(BLACK, .32)); tray.position.y = .8;
-  group.add(arrow, tray);
-  // What stands in the tray changes with the section.
+  const group = new THREE.Group(), MAX = 32;
+  const maps = INKS.map(ink => inkTexture(THREE, ink));
+  const mats = maps.map(map => new THREE.MeshStandardMaterial({ map, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: .55, roughness: .4, side: THREE.DoubleSide }));
+  const sourceGeo = new THREE.SphereGeometry(1, 28, 20), dropGeo = new THREE.SphereGeometry(.45, 10, 8);
+  const dropMats = INKS.map(i => new THREE.MeshStandardMaterial({ color: i[0], emissive: i[1], emissiveIntensity: .7 }));
+  const tray = solid(slabGeo(22, 1.6, 5, .75, .12, 10), mat(0x14142b, .3)); tray.position.y = .8; group.add(tray);
+  // What stands on the bank changes with the section.
   const shows = [
-    { ids: ['hero', 'connections'], h: 9.7, o: screen('/grabbit/img/main-window.webp', 19, 19 * 600 / 1180, .3), x: 0 },
+    { ids: ['hero', 'connections', 'streams'], h: 11.6, o: screen('/grabbit/img/river.webp', 19, 19 * 720 / 1180, .3), x: 0 },
     { ids: ['button'], h: 5.2, o: screen('/grabbit/img/video-download-button.webp', 14, 14 * 330 / 960, .3), x: -3.9 },
     { ids: ['button'], h: 8.9, o: screen('/grabbit/img/extension-popup.webp', 5.8, 5.8 * 1126 / 760, .3), x: 7 },
-    { ids: ['playlist'], h: 8.9, o: screen('/grabbit/img/playlist-dialog.webp', 9.6, 9.6 * 620 / 700, .3), x: -2.4 }
+    { ids: ['playlist'], h: 8.9, o: screen('/grabbit/img/river-playlist.webp', 9.6, 9.6 * 620 / 700, .3), x: -2.4 }
   ];
   for (const s of shows) { s.k = s.ids[0] === 'hero' ? 1 : 0; group.add(s.o); }
-  // Playlist: a pile of clips. Streams: pieces that close up into one file.
-  const clips = Array.from({ length: 5 }, (_, i) => { const o = solid(slabGeo(5.6, 1.15, 3.4, .3, .1), mat(i === 2 ? 0xb98a96 : GOLD, .38)); group.add(o); return o; });
-  const N = 14, bits = new THREE.InstancedMesh(slabGeo(1.2, 4.4, 2.4, .06, .03, 2), mat(0xffffff, .38), N); bits.castShadow = bits.receiveShadow = true; bits.frustumCulled = false; group.add(bits);
-  for (let i = 0; i < N; i++) bits.setColorAt(i, C.set(GOLD).lerp(P3.set(0xe85a4f), i / N * .8));
-  const r = rng(11), curves = [], pipes = [];
+  const r = rng(11), rivers = [];
   for (let i = 0; i < MAX; i++) {
     // Spread the first eight evenly, then fill the gaps between them.
-    const slot = ((i % 8) * 4 + [0, 2, 1, 3][i >> 3]) / 31;
-    const a = lerp(-1.25, 1.25, slot), end = new THREE.Vector3(Math.sin(a) * .9, 19, Math.cos(a) * .3);
-    const c = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(Math.sin(a) * 52, 27 + r() * 14, -20 - r() * 26),
-      new THREE.Vector3(Math.sin(a) * 31, 27 + r() * 7, -13 - r() * 6),
-      new THREE.Vector3(Math.sin(a) * 13, 27.5 + Math.cos(a) * 3, -5),
-      new THREE.Vector3(Math.sin(a) * 2.2, 24.5, -.6), end]);
-    const m = solid(new THREE.TubeGeometry(c, 40, .13, 5), pipeMat, !low);
-    curves.push(c.getSpacedPoints(120)); pipes.push(m); group.add(m);
+    const slot = ((i % 8) * 4 + [0, 2, 1, 3][i >> 3]) / 31, ink = i % INKS.length;
+    const a = lerp(-1.3, 1.3, slot), end = new THREE.Vector3(Math.sin(a) * 6, 12.6, -.8);
+    const from = new THREE.Vector3(Math.sin(a) * 40, 22 + r() * 14, -18 - r() * 20);
+    const curve = new THREE.CatmullRomCurve3([
+      from, new THREE.Vector3(Math.sin(a) * 24 + (r() - .5) * 8, 18 + r() * 12, -11 - r() * 5),
+      new THREE.Vector3(Math.sin(a) * 10 - Math.cos(a * 3) * 4, 19 + Math.cos(a * 2) * 4, -5), end]);
+    const one = new THREE.Group();
+    const flat = new THREE.Vector3(0, .5, 1);
+    one.add(new THREE.Mesh(ribbon(THREE, curve, k => (1.5 + Math.sin(k * 14 + i) * .5) * (1 - k * .55), low ? 40 : 70, 4, flat), mats[ink]));
+    const source = solid(sourceGeo, new THREE.MeshStandardMaterial({ color: INKS[ink][2], emissive: INKS[ink][2], emissiveIntensity: .4, roughness: .3 }), false);
+    source.position.copy(from); source.scale.setScalar(1.2 + r() * .8); one.add(source);
+    const drops = Array.from({ length: low ? 2 : 4 }, () => { const d = new THREE.Mesh(dropGeo, dropMats[ink]); one.add(d); return d; });
+    group.add(one); rivers.push({ one, curve, drops, k: i < 8 ? 1 : 0 });
   }
-  const n = MAX * per, packs = new THREE.InstancedMesh(slabGeo(1.05, 1.05, 1.05, .2, .06, 3), mat(GOLD, .38), n);
-  packs.castShadow = true; packs.frustumCulled = false; group.add(packs);
-  const show = pipes.map((_, i) => i < 8 ? 1 : 0);
-  let pl = 0, sm = 0;
   return {
     group,
     update(dt, time, st) {
-      const here = st.section.replace('grabbit-', ''), rate = st.still ? 99 : dt;
-      for (let i = 0; i < MAX; i++) {
-        show[i] = approach(show[i], i < controls.connections ? 1 : 0, 6, rate);
-        pipes[i].visible = show[i] > .05;
-        for (let j = 0; j < per; j++) {
-          const f = (j / per + time * .085 + i * .137) % 1, pts = curves[i], x = f * 120, a = Math.floor(x);
-          P.copy(pts[a]).lerp(pts[Math.min(120, a + 1)], x - a);
-          E.set(f * 9, f * 7, i); Q.setFromEuler(E);
-          packs.setMatrixAt(i * per + j, M.compose(P, Q, S.setScalar(show[i] * smooth(0, .06, f) * smooth(1, .93, f))));
-        }
-      }
-      packs.instanceMatrix.needsUpdate = true;
-      arrow.position.y = 14.6 + pl * 1.7 + Math.sin(time * 1.7) * .35;
-      const known = shows.some(s => s.ids.includes(here)) || here === 'streams';
+      const here = st.section.replace('grabbit-', ''), rate = st.still ? 99 : dt, t = st.still ? .6 : time;
+      maps.forEach((m, i) => m.offset.x = -t * (.3 + i * .03));
+      rivers.forEach((v, i) => {
+        v.k = approach(v.k, i < controls.connections ? 1 : 0, 6, rate); v.one.visible = v.k > .05;
+        v.one.position.y = (1 - v.k) * 14;
+        v.drops.forEach((d, j) => { const f = (j / v.drops.length + t * .09 + i * .137) % 1; v.curve.getPointAt(f, d.position); d.position.z += .3; d.scale.setScalar(.4 + Math.sin(f * Math.PI) * .9); });
+      });
+      const known = shows.some(s => s.ids.includes(here));
       for (const s of shows) { s.k = approach(s.k, s.ids.includes(here) || (!known && s === shows[0]) ? 1 : 0, 5, rate); s.o.visible = s.k > .02; s.o.position.set(s.x, lerp(-s.h * .6, 1.75 + s.h / 2, s.k), .6); }
-      pl = approach(pl, here === 'playlist' ? 1 : 0, 3, rate); sm = approach(sm, here === 'streams' ? 1 : 0, 3, rate);
-      clips.forEach((o, i) => { const e = smooth(i * .1, i * .1 + .5, pl); o.visible = e > .01; o.position.set(7 + (i === 2 ? 1.6 : 0), 2.2 + i * 1.2 + (1 - e) * 11, .4); o.rotation.y = [.06, -.05, .3, -.03, .05][i]; o.scale.setScalar(Math.max(.001, smooth(0, .4, e))); });
-      const pack = st.still ? 1 : smooth(.1, .5, (time * .16) % 1) * (1 - smooth(.93, 1, (time * .16) % 1)); bits.visible = sm > .01;
-      for (let i = 0; i < N; i++) { const gap = lerp(.42, .001, pack); Q.identity(); bits.setMatrixAt(i, M.compose(P.set((i - (N - 1) / 2) * (1.19 + gap), lerp(-4, 3.85, sm) + (1 - pack) * Math.sin(i * 1.7 + time * 2) * .25 * sm, .2), Q, S.setScalar(1))); }
-      bits.instanceMatrix.needsUpdate = true;
     }
   };
 }
-const P3 = new THREE.Color();
-const pipeMat = mat(0x3a1524, .5);
 
 /* VidSize: the video is water in a tank, and the waterline is the size */
 const TANK_W = 15, TANK_H = 14, TANK_D = 9, BASE = 1.6;

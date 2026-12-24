@@ -1,5 +1,6 @@
 // The hub's worlds, a sky that changes colour, and dust that streaks when you fly.
 // Each world is made of the same things as the film set you land on, in the same colours.
+import { tideWorld, riverWorld, jellyWorld } from './newworlds.js?v=41cd099125';
 export function createUniverse(T) {
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(50, 1, 0.1, 900);
@@ -142,47 +143,11 @@ export function createUniverse(T) {
     } };
   }
 
-  // ---------- VidSize: loose frames that pack down around a play button
-  function vidsize() {
-    const g = new T.Group(), body = new T.Group(); g.add(glow('#ffc24a', 9, .32), body);
-    const N = 1050, geo = new T.BoxGeometry(.2, .1125, .03), mesh = new T.InstancedMesh(geo, std('#ffffff', { roughness: .32, metalness: .25 }), N);
-    mesh.frustumCulled = false; const t0 = [], up = new T.Vector3(0, 0, 1);
-    const tones = { image(d, i) { const n = fbm(d.x * 2 + 4, d.y * 3, d.z * 2), y = d.y + (n - .5) * .9; return y > .62 ? '#1d4a80' : y > .36 ? '#54508a' : y > .16 ? '#c05a55' : y > -.04 ? '#e8663c' : y > -.24 ? '#ffc766' : y > -.46 ? '#b8433a' : y > -.7 ? '#6d2440' : '#2b1230'; } };
-    for (let i = 0, k = 0; k < N; i++) { const d = fib(i, 1140); if (d.z > .84) { if (i > 1139) break; continue; } if (i >= 1140) break; Q.setFromUnitVectors(up, d); const q = Q.clone().multiply(new T.Quaternion().setFromAxisAngle(up, Math.atan2(d.x, d.z) * 0)); t0.push({ d, q, r: 1.55 + Math.pow(rnd(), .7) * 1.35, h: rnd(), c: col(tones.image(d, i)) }); k++; }
-    mesh.count = t0.length; t0.forEach((o, i) => mesh.setColorAt(i, o.c)); body.add(mesh);
-    const tri = new T.Shape(); tri.moveTo(-.42, .62); tri.quadraticCurveTo(-.5, .66, -.5, .54); tri.lineTo(-.5, -.54); tri.quadraticCurveTo(-.5, -.66, -.42, -.62); tri.lineTo(.62, -.07); tri.quadraticCurveTo(.72, 0, .62, .07); tri.closePath();
-    const play = new T.Mesh(new T.ExtrudeGeometry(tri, { depth: .22, bevelEnabled: true, bevelSize: .04, bevelThickness: .05, bevelSegments: 3 }), std('#f2c752', { emissive: '#8a5d0c', emissiveIntensity: .55, roughness: .28, metalness: .35 })); play.position.z = .93; play.scale.setScalar(.8); body.add(play);
-    const core = new T.Mesh(new T.SphereGeometry(.98, 40, 28), std('#0a0c11', { roughness: .25, metalness: .4 })); body.add(core);
-    const wire = (c, o) => new T.Mesh(new T.TorusGeometry(1, .006, 6, 140), new T.MeshBasicMaterial({ color: c, transparent: true, opacity: o, fog: false }));
-    const was = wire('#f3d98b', .55), now = wire('#fff0c2', .95); was.scale.setScalar(3); g.add(was, now);
-    let c = .2, goal = null, tint = null, mood = 0, moodGoal = 0; const mc = new T.Color();
-    const put = t => { for (let i = 0; i < t0.length; i++) { const o = t0[i], k = Math.min(1, Math.max(0, c * 1.25 - o.h * .25)), e = 1 - (1 - k) * (1 - k), r = o.r + (1.06 + o.h * .05 - o.r) * e; M.compose(P.copy(o.d).multiplyScalar(r), o.q, S.setScalar(.78 - .14 * e + .2 * o.h * (1 - e))); mesh.setMatrixAt(i, M); } mesh.instanceMatrix.needsUpdate = true; };
-    const paint = () => { t0.forEach((o, i) => mesh.setColorAt(i, C.copy(o.c).lerp(mc, mood * (.35 + .5 * o.h)))); mesh.instanceColor.needsUpdate = true; };
-    put(0);
-    return { g, press(v) { goal = v; }, mood(h) { if (h) mc.set(h); moodGoal = h ? 1 : 0; paint(); }, spin(t, dt, still) {
-      const want = goal ?? .5 + Math.sin(t * .7) * .48, f = still ? 1 : Math.min(1, dt * 4.5); if (Math.abs(want - c) > .0005) { c += (want - c) * f; put(t); }
-      if (Math.abs(moodGoal - mood) > .003) { mood += (moodGoal - mood) * f; paint(); }
-      now.scale.setScalar(3 - 1.72 * c); body.rotation.y = Math.sin(t * .4) * .3; body.rotation.x = Math.sin(t * .31) * .12; was.rotation.z = t * .1;
-    } };
-  }
+  // ---------- VidSize: built in newworlds.js
+  function vidsize() { const w = tideWorld(T, { std, glow }); return { g: w.g, spin: (t, dt, still) => w.step(still ? 0 : t, still ? 1 : dt, 0) }; }
 
-  // ---------- Ledger: a daylight clock that shows your real local time
-  function ledger() {
-    const g = new T.Group(); g.add(glow('#fff3da', 8, .4));
-    const ball = new T.Mesh(new T.SphereGeometry(1.12, 56, 40), std('#fbf5e9', { roughness: .35 })); g.add(ball);
-    const mk = new T.Shape([[-.46, .02], [-.33, .15], [-.12, -.06], [.36, .42], [.49, .29], [-.12, -.32]].map(p => new T.Vector2(...p)));
-    const check = new T.Mesh(new T.ExtrudeGeometry(mk, { depth: .16, bevelEnabled: true, bevelSize: .025, bevelThickness: .03, bevelSegments: 2 }), std('#c08a2e', { roughness: .3, metalness: .3 })); check.position.set(0, -.04, 1.02); g.add(check);
-    const ticks = new T.InstancedMesh(new T.BoxGeometry(.055, 1, .08), std('#ffffff', { roughness: .4 }), 60);
-    for (let i = 0; i < 60; i++) { const a = -i / 60 * 2 * Math.PI, L = i % 5 ? .2 : .36; Q.setFromAxisAngle(P.set(0, 0, 1), a); ticks.setMatrixAt(i, M.compose(P.set(-Math.sin(a) * 1.72, Math.cos(a) * 1.72, 0), Q.clone(), S.set(1, L, 1))); } g.add(ticks);
-    const arcs = [[2.12, '#2f5fa8', .72], [2.32, '#c4552f', .46], [2.52, '#4f7d4a', .85]].map(([r, c, f], i) => { const m = new T.Mesh(new T.TorusGeometry(r, .045, 10, 120, f * 2 * Math.PI), std(c, { roughness: .4 })); g.add(m); return m; });
-    const moon = new T.Mesh(new T.SphereGeometry(.2, 24, 18), std('#c08a2e', { metalness: .3, roughness: .35 })); g.add(moon); let last = -1;
-    return { g, spin(t) {
-      const n = new Date(), m = n.getMinutes(); if (m !== last) { last = m; for (let i = 0; i < 60; i++) ticks.setColorAt(i, C.set(i <= m ? '#e0a02a' : '#3b3428')); ticks.instanceColor.needsUpdate = true; }
-      const h = -((n.getHours() % 12) + m / 60) / 12 * 2 * Math.PI; moon.position.set(-Math.sin(h) * 2.9, Math.cos(h) * 2.9, 0);
-      arcs.forEach((a, i) => a.rotation.z = t * (.1 + i * .05) * (i % 2 ? -1 : 1)); g.children[1].rotation.y = t * .1;
-      g.userData.sway = Math.sin(t * .35) * .4;
-    } };
-  }
+  // ---------- Ledger: built in newworlds.js
+  function ledger() { const w = jellyWorld(T, { std, glow }); return { g: w.g, spin: (t, dt, still) => w.step(still ? 0 : t, still ? 1 : dt, 0) }; }
 
   // ---------- Cueform: a world made of equaliser bars (it moves, it makes no sound)
   function cueform() {
@@ -200,23 +165,8 @@ export function createUniverse(T) {
     } };
   }
 
-  // ---------- Grabbit: eight connections pulling pieces down to one spot
-  function grabbit() {
-    const g = new T.Group(); g.add(glow('#ff9dba', 9, .4)); const body = new T.Group(); body.position.y = -.55; g.add(body);
-    const geo = new T.IcosahedronGeometry(1.45, 9), p = geo.attributes.position, cs = [];
-    for (let i = 0; i < p.count; i += 3) { let hh = 0; for (let j = 0; j < 3; j++) { P.fromBufferAttribute(p, i + j).normalize(); const pole = Math.max(0, P.y - .8) * 5, n = Math.max(.46, fbm(P.x * 2 + 5, P.y * 2, P.z * 2 + 2)); hh += n / 3; P.multiplyScalar(1.45 + (n - .46) * 1.5 * (1 - Math.min(1, pole))); p.setXYZ(i + j, P.x, P.y, P.z); } C.set(hh < .47 ? '#7d2348' : hh < .55 ? '#d2557f' : hh < .63 ? '#ff9fb9' : '#fff0ea'); for (let j = 0; j < 3; j++) cs.push(C.r, C.g, C.b); }
-    geo.setAttribute('color', new T.Float32BufferAttribute(cs, 3)); geo.computeVertexNormals(); const ball = new T.Mesh(geo, std('#ffffff', { vertexColors: true, flatShading: true, roughness: .7 })); body.add(ball);
-    const tray = new T.Mesh(new T.TorusGeometry(.62, .09, 12, 60), std('#1d1016', { roughness: .4 })); tray.rotation.x = Math.PI / 2; tray.position.y = 1.42; body.add(tray);
-    const s = new T.Shape([[-.17, .75], [.17, .75], [.17, .12], [.46, .12], [0, -.42], [-.46, .12], [-.17, .12]].map(q => new T.Vector2(...q)));
-    const ag = new T.ExtrudeGeometry(s, { depth: .22, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 2 }); ag.translate(0, 0, -.11); const arrow = new T.Mesh(ag, std('#efb63f', { emissive: '#7a4d08', emissiveIntensity: .4, roughness: .35 })); body.add(arrow);
-    const curves = [], line = std('#5a2038', { emissive: '#ff9fb9', emissiveIntensity: .35 });
-    for (let i = 0; i < 8; i++) { const a = i / 8 * 2 * Math.PI + .2, c = new T.CubicBezierCurve3(new T.Vector3(Math.cos(a) * 3.3, 1.9 + (i % 3) * .5, Math.sin(a) * 3.3), new T.Vector3(Math.cos(a) * 1.9, 3.1, Math.sin(a) * 1.9), new T.Vector3(Math.cos(a) * .55, 3, Math.sin(a) * .55), new T.Vector3(Math.cos(a) * .42, 1.42, Math.sin(a) * .42)); curves.push(c); body.add(new T.Mesh(new T.TubeGeometry(c, 40, .012, 5), line)); }
-    const pk = new T.InstancedMesh(new T.BoxGeometry(.13, .13, .13), std('#efb63f', { emissive: '#8a5a10', emissiveIntensity: .5 }), 64); pk.frustumCulled = false; body.add(pk);
-    return { g, spin(t) {
-      for (let i = 0; i < 64; i++) { const c = curves[i % 8], k = (t * (.1 + (i % 8) * .008) + i / 64 * 1.0 + (i % 5) * .13) % 1; c.getPoint(k, P); Q.setFromEuler(new T.Euler(t + i, t * .7 + i, 0)); pk.setMatrixAt(i, M.compose(P.clone(), Q, S.setScalar(.5 + .7 * Math.sin(k * Math.PI)))); } pk.instanceMatrix.needsUpdate = true;
-      arrow.position.y = 2.15 + Math.sin(t * 1.7) * .13; arrow.rotation.y = Math.sin(t * .5) * .6; ball.rotation.y = t * .1; g.userData.pitch = .16;
-    } };
-  }
+  // ---------- Grabbit: built in newworlds.js
+  function grabbit() { const w = riverWorld(T, { std, glow }); return { g: w.g, spin: (t, dt, still) => w.step(still ? 0 : t, still ? 1 : dt, 0) }; }
 
   // ---------- Lastgig: a house on its own small world, red dots leaving and teal ones staying
   function lastgig() {
