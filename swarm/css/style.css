@@ -51,7 +51,6 @@ h1:focus,h2:focus,h3:focus,main:focus{outline:none}
 .brand{white-space:nowrap;margin-right:auto;font-size:20px;font-weight:650;letter-spacing:-.03em;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 #top .btn{min-height:44px;padding:0 20px;transition:transform .5s var(--ease),opacity .4s,visibility .4s}
 body:not([data-app]) #get{display:none}
-body[data-app=sleeve] #get{display:none} /* no release yet */
 body[data-app] #top.first:not(.over) #get,body:not([data-app]) #top.first #all{opacity:0;visibility:hidden}
 
 /* ---- without the swarm ---- */
