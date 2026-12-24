@@ -5,6 +5,7 @@
    ink: text. paper: the opposite of ink. field: the ground colour. clip: its place in the dock. deep and mark: the reading sheet. */
 :root{color-scheme:light;--title:"League Gothic",Impact,"Arial Narrow",sans-serif;--text:"Instrument Sans",system-ui,sans-serif;--edge:max(5vw,20px);--dock:60px}
 [data-light=hub]{color-scheme:dark;--ink:#f2f7f4;--paper:#04191f;--field:#062530}
+[data-light=orbit]{color-scheme:dark;--ink:#fff6dc;--paper:#04262b;--field:#0b3f43;--deep:#04262b;--deepink:#eef6ee;--mark:#ffb52e}
 [data-light=vortexmc]{--ink:#f2fff8;--paper:#073a3b;--field:#0a5553;--deep:#073a3b;--deepink:#f2fff8;--mark:#ffc93a}
 [data-light=ledger]{--ink:#1d1710;--paper:#fff6e2;--field:#ecd3a6;--deep:#1d1710;--deepink:#fff0d2;--mark:#f0b83c}
 [data-light=cueform]{--ink:#fff5e0;--paper:#14206f;--field:#1c2fa6;--deep:#101a5c;--deepink:#fff5e0;--mark:#ffb65c}
@@ -40,6 +41,7 @@ code{font:500 .92em/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anyw
 .live #stage canvas{opacity:1}
 .live #still{display:none}
 #flat{background:radial-gradient(90% 60% at 70% 20%,rgba(255,255,255,.1),transparent),linear-gradient(#02141d,#0b4450 85%)}
+[data-light=orbit] #flat{background:linear-gradient(#02171b,#12585a 85%)}
 [data-light=vortexmc] #flat{background:linear-gradient(#052f33,#0f6f6c 85%)}
 [data-light=ledger] #flat{background:linear-gradient(#6fb4dc,#f7e8cc 85%)}
 [data-light=cueform] #flat{background:linear-gradient(#0b1560,#2a44d8 85%)}
@@ -48,9 +50,9 @@ code{font:500 .92em/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anyw
 [data-light=lastgig] #flat{background:linear-gradient(#081a25,#8a4f55 85%)}
 [data-light=boxcar] #flat{background:linear-gradient(#2a9fc4,#c4edf3 85%)}
 #flat img{position:absolute;translate:-50% -50%;aspect-ratio:1;object-fit:contain;transition:left .8s,top .8s,width .8s,opacity .5s}
-/* Where the pictures stand before the scripts move them: the same places as WIDE and TALL in js/map.js. */
-#flat img:nth-child(1){left:25%;top:30%;width:54.2vh}#flat img:nth-child(2){left:51%;top:25%;width:24.2vh}#flat img:nth-child(3){left:55%;top:58.5%;width:27.3vh}#flat img:nth-child(4){left:89%;top:22.5%;width:24.2vh}#flat img:nth-child(5){left:78%;top:58%;width:34.8vh}#flat img:nth-child(6){left:70%;top:21.5%;width:21.4vh}#flat img:nth-child(7){left:92%;top:44.5%;width:24.5vh}
-@media(max-aspect-ratio:8/10),(max-width:1000px) and (min-height:521px) and (max-aspect-ratio:12/10){#flat img:nth-child(1){left:29%;top:39%;width:26.5vh}#flat img:nth-child(2){left:73%;top:32%;width:15.4vh}#flat img:nth-child(3){left:75%;top:47.5%;width:15.1vh}#flat img:nth-child(4){left:25%;top:59%;width:16.4vh}#flat img:nth-child(5){left:65%;top:68%;width:16vh}#flat img:nth-child(6){left:49%;top:54.5%;width:14.6vh}#flat img:nth-child(7){left:81%;top:57%;width:15.7vh}}
+/* Where the pictures stand before the scripts move them: the ring of js/map.js at 1440x900 and 390x844. */
+#flat img:nth-child(1){left:67.7%;top:44.7%;width:31.8vh}#flat img:nth-child(2){left:72.4%;top:15.3%;width:20.9vh}#flat img:nth-child(3){left:87%;top:31.5%;width:15.7vh}#flat img:nth-child(4){left:87.1%;top:57.6%;width:15.7vh}#flat img:nth-child(5){left:72.6%;top:74%;width:18vh}#flat img:nth-child(6){left:54.3%;top:68.3%;width:12.2vh}#flat img:nth-child(7){left:46.1%;top:44.8%;width:15.1vh}#flat img:nth-child(8){left:54.2%;top:21.2%;width:15.9vh}
+@media(max-aspect-ratio:8/10),(max-width:1000px) and (min-height:521px) and (max-aspect-ratio:12/10){#flat img:nth-child(1){left:50%;top:52.7%;width:23.4vh}#flat img:nth-child(2){left:58.2%;top:32.1%;width:12.8vh}#flat img:nth-child(3){left:83.9%;top:43.5%;width:9.6vh}#flat img:nth-child(4){left:84%;top:61.7%;width:9.6vh}#flat img:nth-child(5){left:58.6%;top:73.2%;width:11vh}#flat img:nth-child(6){left:26.6%;top:69.2%;width:7.5vh}#flat img:nth-child(7){left:12.3%;top:52.8%;width:9.2vh}#flat img:nth-child(8){left:26.4%;top:36.3%;width:9.7vh}}
 .live #flat,.on-page #flat{visibility:hidden}
 .bars i{position:fixed;left:0;right:0;height:11vh;background:#0c0a08;z-index:4;transition:transform .55s cubic-bezier(.7,0,.2,1);transform:translateY(-101%);top:0}
 .bars i+i{top:auto;bottom:0;transform:translateY(101%)}
@@ -89,6 +91,9 @@ header.over{background:var(--deep);color:var(--deepink);--ink:var(--deepink);--p
 #marks{transition:opacity .3s}
 #marks a{position:absolute;left:0;top:0;text-align:center;text-decoration:none;font-size:15px;line-height:1.25;color:#b3cbcb;text-shadow:0 1px 12px #04191f;white-space:nowrap;padding:4px 8px}
 #marks b{display:block;color:var(--ink);font:400 30px/1.05 var(--title)}
+/* Orbit carries its name on the face of the sun. */
+#marks a[data-app=orbit],#marks a[data-app=orbit] b{color:#2a1a02;text-shadow:none}
+#marks a[data-app=orbit]{font-weight:650;font-size:13px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:50%}
 #marks a.hot b{text-decoration:underline;text-decoration-thickness:3px}
 .at-world #marks,.moving #marks{opacity:0;visibility:hidden}
 #intro,#stop{position:absolute;left:var(--edge);transition:opacity .3s,transform .4s;pointer-events:none}
@@ -110,7 +115,7 @@ header.over{background:var(--deep);color:var(--deepink);--ink:var(--deepink);--p
 #where{min-width:52px;text-align:center;font-size:15px;font-weight:600}
 
 /* The dock: every world, on every screen. On a page it shrinks to a strip of film with a playhead. */
-#dock{position:fixed;z-index:6;left:var(--edge);right:var(--edge);bottom:max(12px,env(safe-area-inset-bottom));height:84px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:#120d0a;border-radius:18px;padding:6px;transition:height .45s,transform .4s}
+#dock{position:fixed;z-index:6;left:var(--edge);right:var(--edge);bottom:max(12px,env(safe-area-inset-bottom));height:84px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;background:#120d0a;border-radius:18px;padding:6px;transition:height .45s,transform .4s}
 .on-page #dock{height:var(--dock);border-radius:16px}
 #dock a{position:relative;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:12px;background:var(--clip);color:var(--on);text-decoration:none;overflow:hidden;transition:box-shadow .25s,background .3s}
 #dock a:hover,#dock a[aria-current]{box-shadow:inset 0 0 0 3px #120d0a,0 0 0 3px #fff6e6}
@@ -119,6 +124,7 @@ header.over{background:var(--deep);color:var(--deepink);--ink:var(--deepink);--p
 #dock b{display:block;font-weight:650;font-size:17px;line-height:1.2}
 #dock small{display:block;font-size:13.5px;line-height:1.25}
 .on-page #dock small{display:none}.on-page #dock b{font-size:15px}
+#dock [data-app=orbit]{--clip:#ffb52e;--on:#1a1206}
 #dock [data-app=vortexmc]{--clip:#0f6f6c;--on:#fff}
 #dock [data-app=ledger]{--clip:#f3dfb9;--on:#1d1710}
 #dock [data-app=cueform]{--clip:#2a44d8;--on:#fff}
@@ -180,6 +186,21 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:9px;bac
 .bx-shots{display:grid;grid-template-columns:minmax(0,3.46fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:14px}
 @media (max-width:700px){.bx-shots{grid-template-columns:1fr}.bx-shots .app+.app{max-width:260px;justify-self:center}}
 
+/* Orbit: wording for what comes in the next update, and the table of which app runs where. */
+.soon.tag{align-self:flex-start;padding:4px 14px;border-radius:99px;background:var(--mark);color:#1a1206;font-weight:650;font-size:14px}
+.copy>.soon.tag{margin-bottom:-8px}
+#screen>.soon{margin-bottom:18px}
+@media (min-width:701px){.ob-shots{grid-template-columns:minmax(0,3.5fr) minmax(0,1fr)}}
+#screen>.app{margin-block:14px}
+#screen .ob-shots+.ob-shots{margin-top:14px}
+.scroll{overflow-x:auto;margin-bottom:22px}
+.apps{width:100%;border-collapse:collapse;text-align:left;font-size:15px;line-height:1.35}
+.apps caption{text-align:left;font:400 2.1rem/1 var(--title);color:var(--mark);margin-bottom:10px}
+.apps th,.apps td{border-top:2px solid #ffffff30;padding:9px 10px 9px 0;text-align:left;vertical-align:top}
+.apps .no{opacity:.6}
+@media(max-width:480px){.apps{font-size:13px}.apps th,.apps td{padding-right:6px}.apps .soon{display:block}}
+[data-light=orbit] .copy .pick button:not(.switch){min-width:0}
+
 /* The reading sheet at the end of each page */
 .sheet{position:relative;padding:clamp(56px,8vw,120px) var(--edge) calc(var(--dock) + 60px);display:grid;gap:clamp(64px,9vw,130px);margin-top:70svh;background:var(--deep);color:var(--deepink);--ink:var(--deepink);--paper:var(--deep)}
 .sheet>*{width:100%;max-width:1240px;margin-inline:auto}
@@ -211,7 +232,7 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
 details p{padding-top:8px}
 footer{display:grid;gap:26px}
 footer h2{margin:0}
-.next{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.next{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
 .next a{display:grid;justify-items:center;gap:6px;padding:22px 8px;border-radius:22px;font:400 2.2rem/1 var(--title);text-decoration:none;background:color-mix(in srgb,var(--deepink) 10%,transparent);transition:transform .25s}
 .next a:hover{transform:translateY(-6px)}
 .next img{width:min(170px,80%);aspect-ratio:1;object-fit:contain}
@@ -252,9 +273,10 @@ footer .small{max-width:46rem}
   #dock b,.on-page #dock b{font-size:13px;letter-spacing:-.01em}
   #dock,.on-page #dock{gap:2px;padding:5px}
   @media(max-width:620px){#dock b,.on-page #dock b{font-size:10.5px;letter-spacing:-.02em}}
+  @media(max-width:430px){#dock b,.on-page #dock b{font-size:9.5px;letter-spacing:-.03em}}
   #dock img{width:40px;height:40px}.on-page #dock img{width:30px;height:30px}
   #intro{top:62px;bottom:auto;width:auto;right:var(--edge)}#intro h1{font-size:clamp(3.3rem,15vw,6rem)}#intro p{margin-top:8px;font-size:16px}
-  #marks a{font-size:0;padding:0 6px}#marks b{font-size:26px}
+  #marks a,#marks a[data-app=orbit]{font-size:0;padding:0 6px}#marks b{font-size:26px}
   #ctl{bottom:102px;right:0;left:0;justify-content:center}
   #stop{top:auto;bottom:166px;transform:none;right:var(--edge);width:auto}#stop article{gap:12px}#stop h2{font-size:clamp(4.4rem,21vw,8rem)}#stop p{font-size:17px}
   #hub.moving #stop{transform:translateY(10px)}
@@ -266,13 +288,13 @@ footer .small{max-width:46rem}
   header{padding-block:4px}
   #dock,.on-page #dock{height:46px;padding:4px;bottom:6px}#dock a{flex-direction:row;gap:6px}#dock img,.on-page #dock img{width:30px;height:30px}#dock b{font-size:13px}
   #intro{left:calc(var(--edge) + 70px);top:8px;bottom:auto;width:auto}#intro h1{font-size:2rem;line-height:44px}#intro br,#intro p{display:none}
-  #marks a{font-size:0}#marks b{font-size:20px}
+  #marks a,#marks a[data-app=orbit]{font-size:0}#marks b{font-size:20px}
   #ctl{bottom:62px}#stop{top:46%}#stop article{gap:8px}#stop h2{font-size:4rem}#stop p{font-size:15px}
   .copy{position:relative;width:40vw;gap:10px;padding:60px 0 66px}.copy h2{font-size:2.7rem}.copy h1,#vortexmc h1,#grabbit h1{font-size:3.6rem}.big{font-size:1.1rem}
   .low .copy{width:auto}.btn{min-height:44px}.rows>div{grid-template-columns:6.5rem minmax(0,1fr);gap:8px}
 }
 
-@media(max-width:1100px) and (min-aspect-ratio:12/10){#marks a{font-size:0}}
+@media(max-width:1359px) and (min-aspect-ratio:12/10),(max-height:779px) and (min-aspect-ratio:12/10){#marks a,#marks a[data-app=orbit]{font-size:0}}
 @media(max-width:360px){#get,#motion{padding:0 10px}.back{gap:2px;padding:0 10px 0 4px}#get,#motion,.back{font-size:14px}#dock a b{font-size:9px!important}}
 
 /* Until main.js has started ("ready"), and for good if it never does: the text over one still picture, with nothing

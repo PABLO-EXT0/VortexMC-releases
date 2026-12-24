@@ -1,5 +1,5 @@
 // The hub's own state and controls: scroll, swipe, arrow keys, buttons and dragging. Knows nothing about WebGL.
-import { ORDER, WIDE, TALL, SPAN } from './map.js?v=4b3cc6cab4';
+import { ORDER, RING, R, SPAN, UNDER, ringOf, ringAt } from './map.js?v=d3480f2a0e';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -9,7 +9,16 @@ export function createHub({ wake, isCalm, has3D, zoomOut, hitTest, land, stacked
   let el = null, stop = null, marks = []; // the hub's own markup, while it is the page on screen
   let yawG = 0, pitchG = 0, shown = -2, snap, down = null, moved = 0;
 
-  const hub = { tour: 0, goal: 0, yaw: 0, pitch: 0, mx: 0, my: 0, hot: null, active: false, mount, step, place, reset, show, flat };
+  const hub = { tour: 0, goal: 0, yaw: 0, pitch: 0, turn: 0, mx: 0, my: 0, hot: null, active: false, mount, step, place, reset, show, flat, intro, half };
+  // The introduction's right and bottom edge, which the ring stays clear of. Remembered while it is hidden.
+  let box = { right: 0, bottom: 0 };
+  function intro() {
+    const t = $('#intro'), h = t?.querySelector('h1');
+    if (t && !t.hidden && t.offsetWidth) box = { right: t.offsetLeft + Math.max(...[h, t.querySelector('p')].map(e => textWidth(e))), bottom: t.offsetTop + t.offsetHeight };
+    return box;
+  }
+  function textWidth(e) { if (!e || !e.offsetParent) return 0; const r = document.createRange(); r.selectNodeContents(e); return Math.max(0, ...[...r.getClientRects()].map(c => c.width)); }
+  function half(i) { return marks[i] ? marks[i].offsetHeight / 2 : 0; }
 
   // tour: 0 is the whole map, 1 to ORDER.length are the worlds in order.
   const jump = () => isCalm() || !has3D();
@@ -39,6 +48,8 @@ export function createHub({ wake, isCalm, has3D, zoomOut, hitTest, land, stacked
     const m = hub.goal - hub.tour, s = calm ? 1 : Math.min(1, dt * 5);
     hub.tour += calm ? m : clamp(m * Math.min(1, dt * 4.2), -dt * 1.15, dt * 1.15);
     if (Math.abs(hub.goal - hub.tour) < .0015) hub.tour = hub.goal;
+    // The ring turns while the whole map is on screen, and waits when something on it is pointed at or held.
+    if (!calm && !hub.goal && !hub.tour && hub.hot === null && !down) hub.turn += dt * .035;
     hub.yaw += (yawG - hub.yaw) * s; hub.pitch += (pitchG - hub.pitch) * s;
     if (hub.active) show();
   }
@@ -58,12 +69,16 @@ export function createHub({ wake, isCalm, has3D, zoomOut, hitTest, land, stacked
   // Without WebGL the same map is drawn with pictures of the worlds.
   function flat() {
     if (!hub.active) return;
-    const tl = stacked(), L = tl ? TALL : WIDE, tn = tl ? 1.2 : .933, i = Math.round(hub.tour) - 1;
+    const tl = stacked(), W = innerWidth, H = innerHeight, g = ringOf(W, H, tl, intro()), i = Math.round(hub.tour) - 1;
+    const at = n => n === 'orbit' ? { x: g.cx, y: g.cy, r: g.sun } : ringAt(g, RING.indexOf(n), hub.turn);
     $$('#flat img').forEach((m, j) => {
-      const [x, y, d] = L[ORDER[j]], on = i === j;
-      Object.assign(m.style, { left: (on ? (tl ? 50 : 70) : x * 50 + 50) + '%', top: (on ? (tl ? 32 : 46) : 50 - y * 50) + '%', width: (on ? (tl ? 46 : 62) : SPAN[ORDER[j]] / d / tn * 100) + 'vh', opacity: i < 0 || on ? 1 : 0 });
+      const n = ORDER[j], p = at(n), on = i === j;
+      Object.assign(m.style, { left: on ? (tl ? '50%' : '70%') : p.x + 'px', top: on ? (tl ? '32%' : '46%') : p.y + 'px', width: on ? (tl ? '46vh' : '62vh') : SPAN[n] / R[n] * p.r + 'px', opacity: i < 0 || on ? 1 : 0 });
     });
-    place(ORDER.map(n => { const [x, y, d] = L[n]; return [(x * .5 + .5) * innerWidth, (.5 - y * .5 + (n === 'vidsize' ? 2.85 : 2.3) / d / tn) * innerHeight]; }));
+    // Pictures cannot be clicked, so without 3D the sun's label covers the whole sun.
+    const sun = marks[ORDER.indexOf('orbit')];
+    if (sun) sun.style.width = sun.style.height = has3D() ? '' : Math.round(g.sun * 1.7) + 'px';
+    place(ORDER.map((n, j) => { const p = at(n); return [p.x, n === 'orbit' ? p.y - half(j) : p.y + p.r * (UNDER[n] || 1)]; }));
   }
   const setHot = h => { if (h === hub.hot) return; hub.hot = h; el?.classList.toggle('pointing', h !== null); marks.forEach((m, i) => m.classList.toggle('hot', i === h)); wake(); };
   const point = a => { const i = ORDER.indexOf(a.dataset.app); a.onmouseenter = a.onfocus = () => hub.active && setHot(i); a.onmouseleave = a.onblur = () => setHot(null); };

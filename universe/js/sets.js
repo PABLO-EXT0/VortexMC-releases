@@ -1,6 +1,6 @@
 // The film sets, one per app (Lastgig and Boxcar are in homes.js). Each returns { group, update }.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { GOLD, BLACK, BONE, mat, slabGeo, solid, screen, iconSlab, clamp, smooth, lerp, approach, rng } from './kit.js?v=4b3cc6cab4';
+import { GOLD, BLACK, BONE, mat, slabGeo, solid, screen, iconSlab, clamp, smooth, lerp, approach, rng } from './kit.js?v=d3480f2a0e';
 
 // What the page controls change. Values are the real choices in each app.
 export const controls = {
@@ -14,6 +14,9 @@ export const controls = {
   left: 61,            // Lastgig: gigabytes left on the meter
   cargo: [true, true, true, true], // Boxcar: photos, videos, music, documents
   wifi: true,          // Boxcar: whether the link between the two is up
+  wind: 0,             // Orbit: how often Wind it up has been pressed
+  poke: { id: '', n: 0 }, // Orbit: the planet last asked for its trick
+  phone: false,        // Orbit: looked at from the phone, not the PC
   profile: 1           // VidSize: 0 Large, 1 Medium, 2 Small, 3 Target MB
 };
 
