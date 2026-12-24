@@ -783,6 +783,124 @@ const make = {
       ]);
     return { r: 2.62, p: P };
   },
+  // Sleeve's Deck: five day cards, leaning, one behind the other. MOVE's 18 takes the front one out and puts it at the back.
+  // A piece's place is measured from the middle of its own card; its fourth number is the card.
+  sleeve() {
+    const W = 3.2,
+      H = 2.3,
+      R = 0.24,
+      dark = hex('#161210'),
+      light = hex('#fff5e0'),
+      ink = hex('#1a1206'),
+      CARDS = [
+        ['#ff9fb9', ink, '24'],
+        ['#f5b52c', ink, '23'],
+        ['#0f6f6c', light, '21'],
+        ['#f7e0b5', ink, '18'],
+        ['#2a44d8', light, '12'],
+      ],
+      sky = ['#8fc6e8', '#f6b77f', '#b9a3e3', '#9fd8c8', '#f3d58c', '#7f9fd8'].map(hex),
+      land = ['#3f7a4a', '#a5553f', '#4a3a6e', '#2f6f7a', '#8a6a2f', '#26385e'].map(hex),
+      rest = (i, x, y, z) => [x, y - 1 + i * 0.52, z + 0.5 - i * 0.24];
+    // how far a point is from a stroke of a digit, both measured on the digit's 4 by 7 grid
+    const far = (c, x, y) =>
+      Math.min(
+        ...GL[c].flatMap(s =>
+          s.slice(1).map((b, j) => {
+            const a = s[j],
+              dx = b[0] - a[0],
+              dy = b[1] - a[1],
+              t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+            return Math.hypot((x - a[0] - dx * t) * 0.72, y - a[1] - dy * t);
+          }),
+        ),
+      );
+    const face = (i, x, y) => {
+      const [bg, on, day] = CARDS[i],
+        top = H / 2 - y;
+      if (top < 0.5) {
+        const u = 0.32 / 7;
+        for (let j = 0; j < 2; j++) {
+          const gx = (x - (-W / 2 + 0.2 + j * 0.19)) / (u * 0.72),
+            gy = (H / 2 - 0.09 - y) / -u + 7;
+          if (gx > -1.5 && gx < 5.5 && gy > -1.2 && gy < 8.2 && far(day[j], gx, gy) < 0.8) return on;
+        }
+        if (x > -W / 2 + 0.68 && x < -W / 2 + 1.3 && Math.abs(top - 0.25) < 0.045) return on;
+        return hex(bg);
+      }
+      // six sample photos: sky, sun and two hills
+      const a = (x + W / 2 - 0.13) / ((W - 0.26) / 3),
+        b = (H / 2 - 0.52 - y) / ((H - 0.65) / 2),
+        c = Math.floor(a),
+        r = Math.floor(b),
+        u = a - c,
+        v = b - r;
+      if (c < 0 || c > 2 || r < 0 || r > 1 || u < 0.035 || u > 0.965 || v < 0.04 || v > 0.96) return hex(bg);
+      const n = (i * 5 + c + r * 3) % 6,
+        h1 = 0.62 + S(u * 4 + n * 1.7) * 0.12,
+        h2 = 0.8 + S(u * 6 + n * 3.1) * 0.08;
+      if (v > h2) return ml(land[n], 0.66);
+      if (v > h1) return land[n];
+      if (Math.hypot((u - 0.3 - (n % 3) * 0.2) * 1.25, v - 0.34) < 0.14) return [255, 244, 205];
+      return mx(sky[n], [255, 250, 240], v * 0.5);
+    };
+    // a point of the rounded rectangle, pulled in at the corners
+    const round = (x, y) => {
+      const cx = Math.max(-W / 2 + R, Math.min(W / 2 - R, x)),
+        cy = Math.max(-H / 2 + R, Math.min(H / 2 - R, y)),
+        d = Math.hypot(x - cx, y - cy);
+      return d > R ? [cx + ((x - cx) / d) * R, cy + ((y - cy) / d) * R] : [x, y];
+    };
+    const straight = [W - 2 * R, H - 2 * R],
+      around = 2 * (straight[0] + straight[1]) + TAU * R;
+    const rim = q => {
+      // walks once round the edge
+      let l = q * around;
+      for (let side = 0; side < 4; side++) {
+        const len = straight[side % 2],
+          turn = (side * PI) / 2,
+          c = C(turn),
+          s = S(turn),
+          half = side % 2 ? [H / 2, W / 2] : [W / 2, H / 2];
+        if (l < len) {
+          const x = l - len / 2,
+            y = -half[1];
+          return [x * c - y * s, x * s + y * c];
+        }
+        l -= len;
+        if (l < (PI / 2) * R) {
+          const a = l / R - PI / 2,
+            x = half[0] - R + C(a) * R,
+            y = -half[1] + R + S(a) * R;
+          return [x * c - y * s, x * s + y * c];
+        }
+        l -= (PI / 2) * R;
+      }
+      return [0, -H / 2];
+    };
+    return {
+      r: 2.75,
+      p: CARDS.flatMap((_, i) => [
+        {
+          A: W * H,
+          k: 18,
+          f: (u, v) => {
+            const [x, y] = round((u - 0.5) * W, (v - 0.5) * H);
+            return [[x, y, 0], [0, 0, 1], face(i, x, y), i, rest(i, x, y, 0)];
+          },
+        },
+        {
+          A: around * 0.08,
+          d: 2.2,
+          k: 18,
+          f: u => {
+            const [x, y] = rim(u);
+            return [[x, y, 0.02], [0, 0, 1], dark, i, rest(i, x, y, 0)];
+          },
+        },
+      ]),
+    };
+  },
   plain() {
     const g = (w, h) => box(w, h, 0.62, p => ml([176, 184, 198], Math.abs(p[2]) > 0.3 ? 1.12 : 0.86), 0, 0, 0);
     return { r: 2.5, p: [g(2.7, 0.78), { ...g(0.78, 2.7) }, torus(2.2, 0.05, [190, 197, 210], { k: 24, a: 0.3, d: 1.5 })] };
@@ -791,7 +909,7 @@ const make = {
 const cache = {};
 // How far each planet reaches from its middle, so that all of them can be drawn at the same size.
 
-export const RADIUS = { orbit: 4.35, vortexmc: 3, ledger: 2.75, cueform: 2.7, grabbit: 2.65, vidsize: 2.75, lastgig: 2.85, boxcar: 2.62, plain: 2.5 };
+export const RADIUS = { orbit: 4.35, vortexmc: 3, ledger: 2.75, cueform: 2.7, grabbit: 2.65, vidsize: 2.75, lastgig: 2.85, boxcar: 2.62, sleeve: 2.75, plain: 2.5 };
 
 // cols by rows pieces for one planet, in reading order, so that shapes flow into each other.
 export function gen(kind, cols, rows, slot) {
@@ -862,6 +980,9 @@ vec3 obj(vec4 q,vec4 m,out vec3 n,out int g){int w=int(q.w+.5);g=w/32;int k=w-g*
  else if(k==15){p.y+=e*.3*abs(sin(t*2.6))+.02*sin(t*2.);}
  else if(k==16){float r=.35+1.55*(.5+.5*cos(t*.55+a*1.7)),A=a*2.4+t*.8;p=ry(p,t+a)+vec3(-.62+cos(A)*r,1.75+r*.38,-.1+sin(A)*r*.8);n=ry(n,t+a);}
  else if(k==17){float A=p.y+t*(a>.5?.5:.05);p=vec3(p.x,.06+cos(A)*.459,.52+sin(A)*.248);n=normalize(vec3(0.,cos(A),sin(A)*1.6));}
+ else if(k==18){float c=t*.36,d=mod(a-floor(c)-smoothstep(.55,1.,fract(c)),5.),h=d,o=0.;if(d>4.){h=4.*(5.-d);o=sin((d-4.)*3.14159);}
+ float z=(a<.5?-.055:a<1.5?.05:a<2.5?-.03:a<3.5?.065:-.045)-o*.35;mat2 R=mat2(cos(z),sin(z),-sin(z),cos(z));p.xy=R*p.xy;p+=vec3(o*2.5,-1.+h*.52+o*.3,.5-h*.24);
+ float f=-(h-2.)*.17*e;mat2 F=mat2(cos(f),sin(f),-sin(f),cos(f));p.xy=F*(p.xy-vec2(0.,-2.6))+vec2(0.,-2.6);}
  else if(k==20){float A=t*.45;p+=vec3(cos(A)*a,.75+sin(A*2.)*.3,sin(A)*a);b=false;}
  else if(k>=24){p=TL[k-24]*ry(p,t*a);n=TL[k-24]*ry(n,t*a);b=false;}
  if(b){p=B[g]*p;n=B[g]*n;}n=G[g]*n;return G[g]*p*s.z;}`;
@@ -875,6 +996,7 @@ export const TURN = {
   vidsize: t => [0.24 + Math.sin(t * 0.31) * 0.05, 0, Math.sin(t * 0.4) * 0.09],
   lastgig: t => [0.2, Math.sin(t * 0.4) * 0.5, 0],
   boxcar: t => [0.55, Math.sin(t * 0.23) * 0.5, -0.24],
+  sleeve: t => [-0.08, Math.sin(t * 0.3) * 0.22 - 0.06, 0],
   plain: t => [0, Math.sin(t * 0.6) * 0.6, 0],
 };
 // All planets at once, sharing the pieces: `counts` says how many planets each row holds.

@@ -11,5 +11,6 @@ export const APPS = [
   { id: 'vidsize', name: 'VidSize', line: 'Makes videos smaller.', tint: ['#d4f1eb', '#86cdbf'] },
   { id: 'lastgig', name: 'Lastgig', line: 'See what eats your internet quota.', tint: ['#f8ddd6', '#dd9f98'] },
   { id: 'boxcar', name: 'Boxcar', line: 'Files ride a toy train to your phone.', tint: ['#d6f2ff', '#8ccbe8'] },
+  { id: 'sleeve', name: 'Sleeve', line: 'Every day is a card.', tint: ['#ffe0e8', '#f5a3bb'] },
 ];
 export const HOME_TINT = ['#f3efe9', '#cfd3e6'];
