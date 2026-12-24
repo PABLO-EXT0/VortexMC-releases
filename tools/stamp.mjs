@@ -16,7 +16,7 @@ import { APPS } from '../swarm/js/apps.js';
 const root = fileURLToPath(new URL('..', import.meta.url)), check = process.argv.includes('--check');
 const list = (dir, ext) => readdirSync(root + dir).filter(f => f.endsWith(ext)).sort().map(f => dir + f);
 const assets = [...list('swarm/css/', '.css'), ...list('swarm/js/', '.js')];
-const pages = ['index.html', 'flatpak.html', ...APPS.map(a => a.id + '/index.html')];
+const pages = ['index.html', 'flatpak.html', 'code-signing/index.html', ...APPS.map(a => a.id + '/index.html')];
 for (const a of APPS) for (const f of [`${a.id}/index.html`, `swarm/img/${a.id}-planet.webp`]) if (!existsSync(root + f)) { console.error(`${a.name} needs the file ${f}`); process.exit(1); }
 
 const planet = a => `<img src="/swarm/img/${a.id}-planet.webp" alt="" width="480" height="480" loading="lazy">`;
@@ -40,7 +40,7 @@ ${APPS.map(a => `  <section class="step" data-step="planet" data-app="${a.id}" i
     return `${next ? `
       <p class="to">Next</p>
       <a class="next name" href="/${next.id}/" data-app="${next.id}">${next.name}</a>` : ''}
-      <nav aria-label="All apps">${APPS.map(a => `<a href="/${a.id}/"${a === APPS[i] ? ' aria-current="page"' : ''}>${a.name}</a>`).join('')}${page === 'flatpak.html' ? '' : '<button type="button" data-motion aria-pressed="true">Motion on</button>'}</nav>
+      <nav aria-label="All apps">${APPS.map(a => `<a href="/${a.id}/"${a === APPS[i] ? ' aria-current="page"' : ''}>${a.name}</a>`).join('')}${page === 'flatpak.html' || page === 'code-signing/index.html' ? '' : '<button type="button" data-motion aria-pressed="true">Motion on</button>'}</nav>${page === 'flatpak.html' || page === 'code-signing/index.html' ? '' : '\n      <p class="small"><a href="/code-signing/">Code signing policy</a></p>'}
       `;
   },
 };
