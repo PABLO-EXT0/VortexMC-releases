@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="en" data-build="41cd099125">
+<html lang="en" data-build="22a1546b91">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cueform: a music player you extend</title>
 <meta name="description" content="Cueform is a music player built on plugins for catalogs, streams and lyrics, with a 5-band equaliser, offline downloads and sync. For Windows, Linux and Android. By Pablo.">
 <link rel="canonical" href="https://vortexmc.space/cueform/">
-<meta name="theme-color" content="#14206f">
+<meta name="theme-color" content="#e0e6ff">
 <link rel="icon" type="image/webp" href="/cueform/img/icon.webp">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Apps by Pablo">
 <meta property="og:title" content="Cueform: a music player you extend">
 <meta property="og:description" content="Plugins for catalogs, streams and lyrics. Equaliser, offline downloads, sync. Windows, Linux and Android.">
 <meta property="og:url" content="https://vortexmc.space/cueform/">
-<meta property="og:image" content="https://vortexmc.space/cueform/og.jpg?v=bars">
+<meta property="og:image" content="https://vortexmc.space/swarm/og/cueform.jpg">
 <meta property="og:image:width" content="1000">
 <meta property="og:image:height" content="620">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,126 +22,120 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cueform","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, Linux, Android","description":"A music player built on plugins for catalogs, stream resolvers and lyrics, with an equaliser, offline downloads and sync.","url":"https://vortexmc.space/cueform/","image":"https://vortexmc.space/cueform/og.jpg","author":{"@type":"Person","name":"Pablo"},"downloadUrl":"https://github.com/PABLO-EXT0/cueform/releases?q=cueform-v","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
-<link rel="preload" href="/universe/fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/universe/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/universe/css/style.css?v=41cd099125">
-<script>try{if(localStorage.getItem('vmc-motion')==='calm')document.documentElement.classList.add('calm')}catch(e){}</script>
-<script type="module" src="/universe/js/main.js?v=41cd099125"></script>
+<link rel="preload" href="/swarm/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/swarm/css/style.css?v=22a1546b91">
+<script>
+// Pages wear the class "swarm" when the swarm can run. ?stills shows the site without it, ?3d keeps it on a slow computer.
+(function(d,q){try{if((localStorage.getItem('vmc-motion')||(matchMedia('(prefers-reduced-motion:reduce)').matches?'calm':''))==='calm')d.classList.add('calm')}catch(e){}
+if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','1svh')&&CSS.supports('color','color-mix(in srgb,red,red)'))d.classList.add('swarm')})(document.documentElement,location.search)
+</script>
+<script type="module" src="/swarm/js/main.js?v=22a1546b91" onerror="document.documentElement.classList.remove('swarm')"></script>
 </head>
-<body class="on-page" data-page="cueform" data-light="cueform">
+<body data-app="cueform">
 <a class="skip" href="#content">Skip to the text</a>
-
-<div id="flat" aria-hidden="true">
-  <img src="/universe/img/world-orbit.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-ledger.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-cueform.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480"></div>
-<div id="stage" aria-hidden="true"><picture><source id="still-tall" media="(max-aspect-ratio:8/10),(max-width:1000px) and (min-height:521px) and (max-aspect-ratio:12/10)" srcset="/universe/stills/cueform-hero-tall.jpg"><img id="still" src="/universe/stills/cueform-hero-wide.jpg" alt=""></picture><canvas id="view"></canvas></div>
-<div class="bars" aria-hidden="true"><i></i><i></i></div>
-
-<header id="top">
-  <a class="brand" href="/"><span class="home">Pablo</span><span class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All worlds</span></a>
-  <a id="get" href="/cueform/#download" aria-label="Download Cueform">Download</a>
-  <button type="button" id="motion" aria-pressed="true">Motion on</button>
+<canvas id="swarm" aria-hidden="true"></canvas><i id="probe" aria-hidden="true"></i>
+<header id="top" class="first">
+  <a class="brand" href="/">Pablo's apps</a>
+  <a class="btn" id="get" href="/cueform/#download">Download</a>
+  <a class="btn line" id="all" href="/">All apps</a>
 </header>
 
 <main id="content" tabindex="-1">
-<article class="page" id="cueform" data-repo="PABLO-EXT0/cueform">
-  <section id="hero" data-section="cueform-hero" class="shot" data-key="cfHero">
+<article data-repo="PABLO-EXT0/cueform">
+  <section class="step" data-step="picture">
+    <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/cueform-t1.webp" width="560" height="1212"><img src="/swarm/img/cueform-1.webp" width="1280" height="800" alt="Cueform screenshot: Everything you play in one window"></picture></div>
     <div class="copy">
-      <h1 tabindex="-1">Cueform</h1>
-      <p class="big">A music player that plays through plugins you choose.</p>
-      <p>Catalog, streams and lyrics each come from their own extension.</p>
-      <p class="go"><a class="btn" data-hero href="#download">Download</a><a class="btn line" href="https://github.com/PABLO-EXT0/cueform">Source code</a></p>
-      <p class="small">Windows, Linux and Android. Formerly Vesper. The screenshots show a new design that arrives in the next update. This page is silent.</p>
+      <h1 class="name">Cueform</h1>
+      <p class="lead fd" style="--i:2">A music player where the catalog, the streams and the lyrics each come from their own plugin.</p>
+      <p class="go fd" style="--i:4"><a class="btn" data-hero href="#download">Download</a><a class="btn line" href="https://github.com/PABLO-EXT0/cueform">Source code</a></p>
     </div>
   </section>
-  <section id="home" data-section="cueform-home" class="shot right" data-key="cfHome">
-    <div class="copy">
-      <h2>One quiet place for what you play</h2>
-      <p class="sr">Screenshot: the home screen on desktop, headed Music until 9:04 PM, with album covers, quick picks, and the queue drawn as a strip of tape above the player. Demo data.</p>
-      <p>Home, search, library, queue and playlists sit in a single window. The player stays at the bottom: seek, skip, repeat and a Song or Video switch.</p>
-    </div>
+  <section class="step" data-step="picture">
+    <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/cueform-1.webp" width="1280" height="800"><img src="/swarm/img/cueform-t1.webp" width="560" height="1212" alt="Cueform screenshot: Lyrics that keep time" loading="lazy"></picture></div>
+    <div class="copy"><h2 class="onwide">Lyrics that keep time</h2><h2 class="ontall">Everything you play in one window</h2></div>
   </section>
-  <section id="plugins" data-section="cueform-plugins" class="shot" data-key="cfPlugins">
-    <div class="copy">
-      <h2>Plug in what you listen with</h2>
-      <p class="sr">Screenshot: the Plugins page, showing the plugins that find songs, fetch the audio and show the words, with a switch for each.</p>
-      <div class="pick plugs"><button type="button" class="switch" role="switch" aria-checked="true" data-plugin="0" id="plug-0"><i></i>Catalog</button><button type="button" class="switch" role="switch" aria-checked="true" data-plugin="1" id="plug-1"><i></i>Streams</button><button type="button" class="switch" role="switch" aria-checked="true" data-plugin="2" id="plug-2"><i></i>Lyrics</button></div>
-      <p>Cueform itself is the player. Plugins decide where everything else comes from, and each one can be switched on or off.</p>
-      <dl class="rows">
-        <div><dt>Catalog</dt><dd>Browse and search, with plugins for YouTube Music and local files</dd></div>
-        <div><dt>Streams</dt><dd>Turn a track into audio, with a yt-dlp fallback on desktop</dd></div>
-        <div><dt>Lyrics</dt><dd>Look up the words for the current track</dd></div>
-      </dl>
-    </div>
+  <section class="step" data-step="picture">
+    <div class="frame"><img src="/swarm/img/cueform-2.webp" width="1280" height="800" alt="Cueform screenshot: A five-band equaliser" loading="lazy"></div>
+    <div class="copy"><h2>A five-band equaliser</h2></div>
   </section>
-  <section id="lyrics" data-section="cueform-lyrics" class="shot right" data-key="cfLyrics">
-    <div class="copy">
-      <h2>Lyrics that keep time</h2>
-      <p class="sr">Screenshot: the lyrics screen on a phone, with synced lines and the current one in white.</p>
-      <p>Open the lyrics and the current line is highlighted as the song moves. Time-synced lyrics come from the LRCLIB plugin. When a track has none, plain text is shown instead.</p>
-    </div>
+  <section class="step" data-step="picture">
+    <div class="frame"><img src="/swarm/img/cueform-3.webp" width="1280" height="800" alt="Cueform screenshot: Choose where the music comes from" loading="lazy"></div>
+    <div class="copy"><h2>Choose where the music comes from</h2></div>
   </section>
-  <section id="eq" data-section="cueform-eq" class="shot" data-key="cfEq">
-    <div class="copy">
-      <h2>Shape the sound, five bands wide</h2>
-      <p class="sr">Screenshot: the desktop Sound page, with six presets and a five-point equaliser curve, the Rock preset selected.</p>
-      <fieldset class="pick" data-control="eq"><legend>Presets</legend></fieldset>
-      <p>A live equaliser on desktop, from 60 Hz to 14 kHz, saved automatically. Start from a preset and nudge from there.</p>
+  <section class="step" data-step="why">
+    <div class="frame"><img src="/swarm/img/cueform-planet.webp" width="480" height="480" alt="" loading="lazy"></div>
+    <div class="copy why">
+      <ul>
+        <li><h2>Plugins</h2><p class="fd" style="--i:1">Switch each source on or off.</p></li>
+        <li><h2>Smooth</h2><p class="fd" style="--i:2">Crossfade, skip silence and a sleep timer.</p></li>
+        <li><h2>Offline</h2><p class="fd" style="--i:3">Download tracks or whole playlists.</p></li>
+      </ul>
     </div>
   </section>
 
-  <div class="sheet cueform-sheet">
-    <section>
-      <h2>Also in the player</h2>
-      <dl class="facts">
-        <div><dt>Smooth playback</dt><dd>Crossfade up to 12 seconds, skip silence, loudness normalisation, speed from 0.75x to 2x and a sleep timer</dd></div>
-        <div><dt>Offline</dt><dd>Download tracks or whole playlists, with retries, pause and resume. Import folders of mp3, m4a, flac, ogg, opus, wav or aac</dd></div>
-        <div><dt>Your own source</dt><dd>Opt in to a 320 kbps or lossless extension server by adding its address. A listen log is there too, off until you enable it</dd></div>
-        <div><dt>Library</dt><dd>Liked songs, history, saved albums and artists, playlists you can reorder, and listening stats</dd></div>
-        <div><dt>Sync and backup</dt><dd>Sync playlists, likes and settings through a private GitHub Gist, or export and restore a JSON file. CSV imports too</dd></div>
-      </dl>
-    </section>
+  <div class="sheet">
     <section id="download">
-      <h2>Get Cueform</h2>
-      <div class="get">
-        <a data-asset="^Cueform.*x64-setup\.exe$" data-os="win" href="https://github.com/PABLO-EXT0/cueform/releases?q=cueform-v"><b>Windows</b><span>Installer, 64-bit<small></small></span></a>
-        <a data-asset="^Cueform.*\.AppImage$" data-os="linux" href="https://github.com/PABLO-EXT0/cueform/releases?q=cueform-v"><b>AppImage</b><span>Linux, x86_64<small></small></span></a>
-        <a data-asset="^Cueform.*\.deb$" data-os="linux-deb" href="https://github.com/PABLO-EXT0/cueform/releases?q=cueform-v"><b>Linux .deb</b><span>Debian and Ubuntu, x86_64<small></small></span></a>
-        <a data-asset="^Cueform.*android-arm64\.apk$" data-os="android" href="https://github.com/PABLO-EXT0/cueform/releases?q=cueform-v"><b>Android</b><span>APK, arm64<small></small></span></a>
-      </div>
-      <p>Updates arrive from inside the app, under Settings. <a href="https://github.com/PABLO-EXT0/cueform/releases?q=cueform-v">Changelog</a></p>
+<h2>Get Cueform</h2>
+<div class="get">
+<a data-asset="^Cueform.*x64-setup\.exe$" data-os="win" href="https://github.com/PABLO-EXT0/cueform/releases?q=cueform-v"><b>Windows</b><span>Installer, 64-bit<small></small></span></a>
+<a data-asset="^Cueform.*\.AppImage$" data-os="linux" href="https://github.com/PABLO-EXT0/cueform/releases?q=cueform-v"><b>AppImage</b><span>Linux, x86_64<small></small></span></a>
+<a data-asset="^Cueform.*\.deb$" data-os="linux-deb" href="https://github.com/PABLO-EXT0/cueform/releases?q=cueform-v"><b>Linux .deb</b><span>Debian and Ubuntu, x86_64<small></small></span></a>
+<a data-asset="^Cueform.*android-arm64\.apk$" data-os="android" href="https://github.com/PABLO-EXT0/cueform/releases?q=cueform-v"><b>Android</b><span>APK, arm64<small></small></span></a>
+</div>
+<p>Updates arrive from inside the app, under Settings. <a href="https://github.com/PABLO-EXT0/cueform/releases?q=cueform-v">Changelog</a></p>
+</section>
+    <section>
+      <p class="big">A music player that plays through plugins you choose. For Windows, Linux and Android. Formerly Vesper.</p>
     </section>
+    <section class="topics">
+      <div id="home">
+<h2>One quiet place for what you play</h2>
+<p>Home, search, library, queue and playlists sit in a single window. The player stays at the bottom: seek, skip, repeat and a Song or Video switch.</p>
+      </div>
+      <div id="plugins">
+<h2>Plug in what you listen with</h2>
+<p>Cueform itself is the player. Plugins decide where everything else comes from, and each one can be switched on or off.</p>
+<dl class="rows">
+<div><dt>Catalog</dt><dd>Browse and search, with plugins for YouTube Music and local files</dd></div>
+<div><dt>Streams</dt><dd>Turn a track into audio, with a yt-dlp fallback on desktop</dd></div>
+<div><dt>Lyrics</dt><dd>Look up the words for the current track</dd></div>
+</dl>
+      </div>
+      <div id="lyrics">
+<h2>Lyrics that keep time</h2>
+<p>Open the lyrics and the current line is highlighted as the song moves. Time-synced lyrics come from the LRCLIB plugin. When a track has none, plain text is shown instead.</p>
+      </div>
+      <div id="eq">
+<h2>Shape the sound, five bands wide</h2>
+<p>A live equaliser on desktop, from 60 Hz to 14 kHz, saved automatically. Start from a preset and nudge from there.</p>
+      </div>
+    </section>
+    <section>
+<h2>Also in the player</h2>
+<dl class="facts">
+<div><dt>Smooth playback</dt><dd>Crossfade up to 12 seconds, skip silence, loudness normalisation, speed from 0.75x to 2x and a sleep timer</dd></div>
+<div><dt>Offline</dt><dd>Download tracks or whole playlists, with retries, pause and resume. Import folders of mp3, m4a, flac, ogg, opus, wav or aac</dd></div>
+<div><dt>Your own source</dt><dd>Opt in to a 320 kbps or lossless extension server by adding its address. A listen log is there too, off until you enable it</dd></div>
+<div><dt>Library</dt><dd>Liked songs, history, saved albums and artists, playlists you can reorder, and listening stats</dd></div>
+<div><dt>Sync and backup</dt><dd>Sync playlists, likes and settings through a private GitHub Gist, or export and restore a JSON file. CSV imports too</dd></div>
+</dl>
+</section>
     <section class="narrow" id="faq"><h2>Before you install</h2>
-      <details><summary>Windows shows a warning when I run the installer</summary><p>The installer is not code-signed, so Windows SmartScreen may say it protects your PC. If you downloaded it from the release page above, choose More info, then Run anyway.</p></details>
-      <details><summary>Can I bring over my Vesper library?</summary><p>Update your installed Vesper app through its existing updater, or use the <a href="https://github.com/PABLO-EXT0/agmusic/releases/latest">Vesper release page</a>. Export a migration archive in Vesper's Settings, then import it in Cueform's Settings. Keep Vesper installed and keep your archive until you have checked your playlists and music in Cueform.</p></details>
-      <details><summary>How do I install the Android APK?</summary><p>Open it on the phone and allow installs from that browser or file manager when Android asks. It installs alongside Vesper. It is an arm64 build and does not come from a store, so later updates are checked from Settings inside Cueform.</p></details>
-      <details><summary>How do I run it on Linux?</summary><p>For the AppImage, make it executable (<code>chmod +x</code>) and open it. On Debian or Ubuntu you can instead install the .deb with <code>sudo apt install ./file.deb</code>.</p></details>
-      <details><summary>Where does the music come from?</summary><p>From the plugins you enable and files already on your device. Cueform is an independent project and is not affiliated with the services its plugins talk to.</p></details></section>
-    <footer>
-      <h2>Fly on</h2>
-      <nav class="next" aria-label="Other apps"><a href="/orbit/"><img src="/universe/img/world-orbit.webp" alt="" width="480" height="480" loading="lazy">Orbit</a><a href="/vortexmc/"><img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480" loading="lazy">VortexMC</a><a href="/ledger/"><img src="/universe/img/world-ledger.webp" alt="" width="480" height="480" loading="lazy">Ledger</a><a href="/grabbit/"><img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480" loading="lazy">Grabbit</a><a href="/vidsize/"><img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480" loading="lazy">VidSize</a><a href="/lastgig/"><img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480" loading="lazy">Lastgig</a><a href="/boxcar/"><img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480" loading="lazy">Boxcar</a></nav>
-      <p><a class="btn" href="/">Back to the universe</a></p>
+<details><summary>Windows shows a warning when I run the installer</summary><p>The installer is not code-signed, so Windows SmartScreen may say it protects your PC. If you downloaded it from the release page above, choose More info, then Run anyway.</p></details>
+<details><summary>Can I bring over my Vesper library?</summary><p>Update your installed Vesper app through its existing updater, or use the <a href="https://github.com/PABLO-EXT0/agmusic/releases/latest">Vesper release page</a>. Export a migration archive in Vesper's Settings, then import it in Cueform's Settings. Keep Vesper installed and keep your archive until you have checked your playlists and music in Cueform.</p></details>
+<details><summary>How do I install the Android APK?</summary><p>Open it on the phone and allow installs from that browser or file manager when Android asks. It installs alongside Vesper. It is an arm64 build and does not come from a store, so later updates are checked from Settings inside Cueform.</p></details>
+<details><summary>How do I run it on Linux?</summary><p>For the AppImage, make it executable (<code>chmod +x</code>) and open it. On Debian or Ubuntu you can instead install the .deb with <code>sudo apt install ./file.deb</code>.</p></details>
+<details><summary>Where does the music come from?</summary><p>From the plugins you enable and files already on your device. Cueform is an independent project and is not affiliated with the services its plugins talk to.</p></details></section>
+    <footer class="end">
+      <!-- list:end -->
+      <p class="to">Next</p>
+      <a class="next name" href="/grabbit/" data-app="grabbit">Grabbit</a>
+      <nav aria-label="All apps"><a href="/orbit/">Orbit</a><a href="/vortexmc/">VortexMC</a><a href="/ledger/">Ledger</a><a href="/cueform/" aria-current="page">Cueform</a><a href="/grabbit/">Grabbit</a><a href="/vidsize/">VidSize</a><a href="/lastgig/">Lastgig</a><a href="/boxcar/">Boxcar</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
+      <!-- /list -->
+      <p class="small">The pictures use demo data and show a new design that arrives in the next update.</p>
     </footer>
   </div>
 </article>
 </main>
-
-<nav id="dock" aria-label="Apps">
-  <a href="/orbit/" data-app="orbit"><img src="/universe/img/world-orbit.webp" alt="" width="480" height="480"><span><b>Orbit</b><small>Installs and updates the apps</small></span></a>
-  <a href="/vortexmc/" data-app="vortexmc"><img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480"><span><b>VortexMC</b><small>Minecraft launcher</small></span></a>
-  <a href="/ledger/" data-app="ledger"><img src="/universe/img/world-ledger.webp" alt="" width="480" height="480"><span><b>Ledger</b><small>Alarms, routines, budget, timers</small></span></a>
-  <a href="/cueform/" data-app="cueform" aria-current="page"><img src="/universe/img/world-cueform.webp" alt="" width="480" height="480"><span><b>Cueform</b><small>Plugin-based music player</small></span></a>
-  <a href="/grabbit/" data-app="grabbit"><img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480"><span><b>Grabbit</b><small>Video and playlist downloader</small></span></a>
-  <a href="/vidsize/" data-app="vidsize"><img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480"><span><b>VidSize</b><small>Video compressor</small></span></a>
-  <a href="/lastgig/" data-app="lastgig"><img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480"><span><b>Lastgig</b><small>Internet quota watcher</small></span></a>
-  <a href="/boxcar/" data-app="boxcar"><img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480"><span><b>Boxcar</b><small>Files between PC and phone</small></span></a>
-  <i id="playhead" aria-hidden="true"></i>
-</nav>
 </body>
 </html>

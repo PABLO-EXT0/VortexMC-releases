@@ -1,179 +1,173 @@
 <!doctype html>
-<html lang="en" data-build="41cd099125">
+<html lang="en" data-build="22a1546b91">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VortexMC – Minecraft launcher for Windows and Linux</title>
 <meta name="description" content="VortexMC is a free Minecraft launcher for Windows and Linux with Fabric, Quilt, Forge, NeoForge and Horizon support.">
 <link rel="canonical" href="https://vortexmc.space/vortexmc/">
-<meta name="theme-color" content="#073a3b">
+<meta name="theme-color" content="#ffe0c4">
 <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VortexMC">
 <meta property="og:url" content="https://vortexmc.space/vortexmc/">
 <meta property="og:title" content="VortexMC – Every loader. One vortex.">
 <meta property="og:description" content="VortexMC is a free Minecraft launcher for Windows and Linux with Fabric, Quilt, Forge, NeoForge and Horizon support.">
-<meta property="og:image" content="https://vortexmc.space/img/og.jpg">
+<meta property="og:image" content="https://vortexmc.space/swarm/og/vortexmc.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The VortexMC logo built from blocks, with the words Every loader. One vortex.">
+<meta property="og:image:alt" content="VortexMC's planet, built from blocks, with the words Every loader. One vortex.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"VortexMC","url":"https://vortexmc.space/vortexmc/"},{"@type":"SoftwareApplication","name":"VortexMC","url":"https://vortexmc.space/vortexmc/","description":"VortexMC is a free Minecraft launcher for Windows and Linux with Fabric, Quilt, Forge, NeoForge and Horizon support.","applicationCategory":"GameApplication","operatingSystem":"Windows, Linux","screenshot":"https://vortexmc.space/img/home-dark.webp","downloadUrl":"https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
-<link rel="preload" href="/universe/fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/universe/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/universe/css/style.css?v=41cd099125">
-<script>try{if(localStorage.getItem('vmc-motion')==='calm')document.documentElement.classList.add('calm')}catch(e){}</script>
-<script type="module" src="/universe/js/main.js?v=41cd099125"></script>
+<link rel="preload" href="/swarm/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/swarm/css/style.css?v=22a1546b91">
+<script>
+// Pages wear the class "swarm" when the swarm can run. ?stills shows the site without it, ?3d keeps it on a slow computer.
+(function(d,q){try{if((localStorage.getItem('vmc-motion')||(matchMedia('(prefers-reduced-motion:reduce)').matches?'calm':''))==='calm')d.classList.add('calm')}catch(e){}
+if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','1svh')&&CSS.supports('color','color-mix(in srgb,red,red)'))d.classList.add('swarm')})(document.documentElement,location.search)
+</script>
+<script type="module" src="/swarm/js/main.js?v=22a1546b91" onerror="document.documentElement.classList.remove('swarm')"></script>
 </head>
-<body class="on-page" data-page="vortexmc" data-light="vortexmc">
+<body data-app="vortexmc">
 <a class="skip" href="#content">Skip to the text</a>
-
-<div id="flat" aria-hidden="true">
-  <img src="/universe/img/world-orbit.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-ledger.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-cueform.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480"></div>
-<div id="stage" aria-hidden="true"><picture><source id="still-tall" media="(max-aspect-ratio:8/10),(max-width:1000px) and (min-height:521px) and (max-aspect-ratio:12/10)" srcset="/universe/stills/vortexmc-hero-tall.jpg"><img id="still" src="/universe/stills/vortexmc-hero-wide.jpg" alt=""></picture><canvas id="view"></canvas></div>
-<div class="bars" aria-hidden="true"><i></i><i></i></div>
-
-<header id="top">
-  <a class="brand" href="/"><span class="home">Pablo</span><span class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All worlds</span></a>
-  <a id="get" href="/vortexmc/#install" aria-label="Download VortexMC">Download</a>
-  <button type="button" id="motion" aria-pressed="true">Motion on</button>
+<canvas id="swarm" aria-hidden="true"></canvas><i id="probe" aria-hidden="true"></i>
+<header id="top" class="first">
+  <a class="brand" href="/">Pablo's apps</a>
+  <a class="btn" id="get" href="/vortexmc/#install">Download</a>
+  <a class="btn line" id="all" href="/">All apps</a>
 </header>
 
 <main id="content" tabindex="-1">
-<article class="page" id="vortexmc" data-repo="PABLO-EXT0/VortexMC-releases">
-  <section id="hero" data-section="vortexmc-hero" class="shot" data-key="vmHero">
+<article data-repo="PABLO-EXT0/VortexMC-releases">
+  <section class="step" data-step="picture">
+    <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/vortexmc-t1.webp" width="780" height="1688"><img src="/swarm/img/vortexmc-1.webp" width="1280" height="706" alt="VortexMC screenshot: Your last instance, one press from launch"></picture></div>
     <div class="copy">
-      <h1 tabindex="-1">Every loader.<br>One vortex.</h1>
-      <p>VortexMC is a free Minecraft launcher for Windows and Linux. Vanilla, Fabric, Quilt, Forge, NeoForge and Horizon, side by side.</p>
-      <p class="go"><a class="btn" data-hero href="#install">Download</a><a class="btn line" href="https://discord.gg/PFhXETJvDB">Join Discord</a></p>
-      <p class="small">Free. No telemetry.</p>
+      <h1 class="name">VortexMC</h1>
+      <p class="lead fd" style="--i:2">A free Minecraft launcher for Windows and Linux that keeps all your instances side by side.</p>
+      <p class="go fd" style="--i:4"><a class="btn" data-hero href="#install">Download</a><a class="btn line" href="https://discord.gg/PFhXETJvDB">Join Discord</a></p>
     </div>
   </section>
-  <section id="home" data-section="vortexmc-home" class="shot low" data-key="vmHome">
-    <div class="copy">
-      <h2>Pick up where you left off</h2>
-      <p class="sr">Screenshot: the VortexMC home screen. The last played Horizon instance is a floating block island with the player standing on it and a Play button, with five other instances as smaller islands around it.</p>
-      <p>The home screen keeps your last instance one press from launch, with your other instances floating beside it.</p>
-    </div>
+  <section class="step" data-step="picture">
+    <div class="frame"><img src="/swarm/img/vortexmc-2.webp" width="1280" height="1180" alt="VortexMC screenshot: Pick a loader and a version, then create" loading="lazy"></div>
+    <div class="copy"><h2>Pick a loader and a version, then create</h2></div>
   </section>
-  <section id="features" data-section="vortexmc-health" class="shot" data-key="vmHealth">
-    <div class="copy">
-      <h2>It tells you what will break before you launch</h2>
-      <p class="sr">Screenshot: the Diagnostics tab of an instance. It warns that two versions of the same mod are installed, with buttons to open the content list or ignore the warning.</p>
-      <p>Each instance is checked before the game starts. A problem is named, with a button that takes you to it.</p>
-      <dl class="rows">
-        <div><dt>Repair</dt><dd>Downloads only the game files that are damaged</dd></div>
-        <div><dt>Crash analyzer</dt><dd>Names the mod most likely to be the cause</dd></div>
-        <div><dt>Safe mode</dt><dd>Starts without mods, to see if a mod is to blame</dd></div>
-      </dl>
-    </div>
+  <section class="step" data-step="picture">
+    <div class="frame"><img src="/swarm/img/vortexmc-3.webp" width="752" height="654" alt="VortexMC screenshot: It fits a small window too" loading="lazy"></div>
+    <div class="copy"><h2>It fits a small window too</h2></div>
   </section>
-  <section id="loaders" data-section="vortexmc-loaders" class="shot right" data-key="vmLoaders">
-    <div class="copy">
-      <h2>Every instance side by side</h2>
-      <p class="sr">Screenshot: the New instance dialog, with a name, the loaders Vanilla, Fabric, Quilt, Forge and NeoForge, and a Minecraft version list.</p>
-      <fieldset class="pick" data-control="loader"><legend>Find a loader in the vortex</legend></fieldset>
-      <p>Each instance has its own version, mods and memory. VortexMC finds or downloads the right Java for each one.</p>
-      <p class="small">Import from the official launcher, Prism, MultiMC and others, or from a modpack file.</p>
+  <section class="step" data-step="why">
+    <div class="frame"><img src="/swarm/img/vortexmc-planet.webp" width="480" height="480" alt="" loading="lazy"></div>
+    <div class="copy why">
+      <ul>
+        <li><h2>Finds problems early</h2><p class="fd" style="--i:1">Each instance is checked before the game starts.</p></li>
+        <li><h2>Mods in one search</h2><p class="fd" style="--i:2">Modrinth and CurseForge together, with dependencies.</p></li>
+        <li><h2>Light</h2><p class="fd" style="--i:3">Written in Rust, with no browser engine inside.</p></li>
+      </ul>
     </div>
   </section>
 
-  <div class="sheet vortexmc-sheet">
-    <section>
-      <h2>What is inside</h2>
-      <dl class="facts">
-        <div><dt>Mods and packs</dt><dd>Search Modrinth and CurseForge together. Install with dependencies, update all with rollback, and export modpacks</dd></div>
-        <div><dt>Horizon</dt><dd>The Rust rewrite of Minecraft Java, with native mods built on your machine after you confirm. Unofficial and experimental</dd></div>
-        <div><dt>Accounts and skins</dt><dd>Microsoft, Ely.by or offline profiles, with a skins and capes library. Sign-in tokens stay in your system keyring</dd></div>
-        <div><dt>Worlds and servers</dt><dd>World backup and restore, a screenshots gallery, and a server list with ping and MOTD</dd></div>
-        <div><dt>The launcher</dt><dd>Live console, command palette, resumable hash-checked downloads, a trash folder and undo</dd></div>
-        <div><dt>Look and feel</dt><dd>Dark, light, AMOLED and glass themes, a theme editor, keyboard navigation, high contrast and Lite mode</dd></div>
-      </dl>
-    </section>
+  <div class="sheet">
     <section id="install">
-      <h2>Get VortexMC</h2>
-      <div class="get">
-        <a data-asset="setup\.exe$" data-os="win" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest"><b>Windows</b><span>Installer, Windows 10 and 11<small></small></span></a>
-        <a data-asset="windows.*portable\.zip$" data-os="win-zip" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest"><b>Windows zip</b><span>Portable, nothing to install<small></small></span></a>
-        <a data-asset="\.AppImage$" data-os="linux" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest"><b>Linux</b><span>AppImage, x86_64. Needs FUSE 2<small></small></span></a>
-        <a data-asset="linux.*portable\.tar\.gz$" data-os="linux-zip" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest"><b>Linux tar.gz</b><span>Portable, x86_64<small></small></span></a>
-        <a href="/flatpak.html"><b>Flatpak</b><span>From VortexMC's own repository</span></a>
+<h2>Get VortexMC</h2>
+<div class="get">
+<a data-asset="setup\.exe$" data-os="win" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest"><b>Windows</b><span>Installer, Windows 10 and 11<small></small></span></a>
+<a data-asset="windows.*portable\.zip$" data-os="win-zip" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest"><b>Windows zip</b><span>Portable, nothing to install<small></small></span></a>
+<a data-asset="\.AppImage$" data-os="linux" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest"><b>Linux</b><span>AppImage, x86_64. Needs FUSE 2<small></small></span></a>
+<a data-asset="linux.*portable\.tar\.gz$" data-os="linux-zip" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest"><b>Linux tar.gz</b><span>Portable, x86_64<small></small></span></a>
+<a href="/flatpak.html"><b>Flatpak</b><span>From VortexMC's own repository</span></a>
+</div>
+<h3>Or install in one command</h3>
+<div class="cmd"><span>Windows</span><code>irm https://raw.githubusercontent.com/PABLO-EXT0/VortexMC-releases/main/install.ps1 | iex</code><button aria-label="Copy the Windows command" type="button">Copy</button></div>
+<p class="small">Run it in PowerShell. It downloads the latest installer and runs it. <a href="/install.ps1">Read the script</a></p>
+<div class="cmd"><span>Linux</span><code>curl -fsSL https://raw.githubusercontent.com/PABLO-EXT0/VortexMC-releases/main/install.sh | bash</code><button aria-label="Copy the Linux command" type="button">Copy</button></div>
+<p class="small">Run it in a terminal. It installs the system libraries (asks for sudo), puts the latest AppImage in your home folder and adds it to the app menu. <a href="/install.sh">Read the script</a></p>
+</section>
+    <section>
+      <p class="big">Every loader. One vortex. Vanilla, Fabric, Quilt, Forge, NeoForge and Horizon, side by side. Free, with no telemetry.</p>
+    </section>
+    <section class="topics">
+      <div id="home">
+<h2>Pick up where you left off</h2>
+<p>The home screen keeps your last instance one press from launch, with your other instances floating beside it.</p>
       </div>
-      <h3>Or install in one command</h3>
-      <div class="cmd"><span>Windows</span><code>irm https://raw.githubusercontent.com/PABLO-EXT0/VortexMC-releases/main/install.ps1 | iex</code><button type="button" aria-label="Copy the Windows command">Copy</button></div>
-      <p class="small">Run it in PowerShell. It downloads the latest installer and runs it. <a href="/install.ps1">Read the script</a></p>
-      <div class="cmd"><span>Linux</span><code>curl -fsSL https://raw.githubusercontent.com/PABLO-EXT0/VortexMC-releases/main/install.sh | bash</code><button type="button" aria-label="Copy the Linux command">Copy</button></div>
-      <p class="small">Run it in a terminal. It installs the system libraries (asks for sudo), puts the latest AppImage in your home folder and adds it to the app menu. <a href="/install.sh">Read the script</a></p>
+      <div id="features">
+<h2>It tells you what will break before you launch</h2>
+<p>Each instance is checked before the game starts. A problem is named, with a button that takes you to it.</p>
+<dl class="rows">
+<div><dt>Repair</dt><dd>Downloads only the game files that are damaged</dd></div>
+<div><dt>Crash analyzer</dt><dd>Names the mod most likely to be the cause</dd></div>
+<div><dt>Safe mode</dt><dd>Starts without mods, to see if a mod is to blame</dd></div>
+</dl>
+      </div>
+      <div id="loaders">
+<h2>Every instance side by side</h2>
+<p>Each instance has its own version, mods and memory. VortexMC finds or downloads the right Java for each one.</p>
+<p class="small">Import from the official launcher, Prism, MultiMC and others, or from a modpack file.</p>
+      </div>
     </section>
     <section>
-      <h2>Playing in four steps</h2>
-      <ol class="facts steps">
-        <li>Open VortexMC and finish the first-run setup</li>
-        <li>Sign in with Microsoft, or use an offline profile</li>
-        <li>Create an instance: pick a version and a loader, or Horizon</li>
-        <li>Open Discover to add mods, shaders and packs, then press Play</li>
-      </ol>
-    </section>
+<h2>What is inside</h2>
+<dl class="facts">
+<div><dt>Mods and packs</dt><dd>Search Modrinth and CurseForge together. Install with dependencies, update all with rollback, and export modpacks</dd></div>
+<div><dt>Horizon</dt><dd>The Rust rewrite of Minecraft Java, with native mods built on your machine after you confirm. Unofficial and experimental</dd></div>
+<div><dt>Accounts and skins</dt><dd>Microsoft, Ely.by or offline profiles, with a skins and capes library. Sign-in tokens stay in your system keyring</dd></div>
+<div><dt>Worlds and servers</dt><dd>World backup and restore, a screenshots gallery, and a server list with ping and MOTD</dd></div>
+<div><dt>The launcher</dt><dd>Live console, command palette, resumable hash-checked downloads, a trash folder and undo</dd></div>
+<div><dt>Look and feel</dt><dd>Dark, light, AMOLED and glass themes, a theme editor, keyboard navigation, high contrast and Lite mode</dd></div>
+</dl>
+</section>
+    <section>
+<h2>Playing in four steps</h2>
+<ol class="facts steps4">
+<li>Open VortexMC and finish the first-run setup</li>
+<li>Sign in with Microsoft, or use an offline profile</li>
+<li>Create an instance: pick a version and a loader, or Horizon</li>
+<li>Open Discover to add mods, shaders and packs, then press Play</li>
+</ol>
+</section>
     <section class="split">
-      <div><h2>Secure by default</h2>
-      <dl class="rows">
-        <div><dt>Downloads</dt><dd>HTTPS only, from a short list of sites, hash-checked before use</dd></div>
-        <div><dt>Archives</dt><dd>Archives and file paths are checked before unpacking</dd></div>
-        <div><dt>Updates</dt><dd>Signed with Ed25519 and checked before they are installed</dd></div>
-        <div><dt>Privacy</dt><dd>No telemetry. Logs and exports are redacted</dd></div>
-      </dl></div>
-      <div id="faq"><h2>Quick answers</h2>
-      <details><summary>Is VortexMC free?</summary><p>Yes. It is free to download and it has no telemetry.</p></details>
-      <details><summary>Which systems does it run on?</summary><p>Windows 10 or 11, and Linux with Wayland or X11 and the usual system fonts. macOS is not officially supported yet. Android is coming soon.</p></details>
-      <details><summary>Do I need Java?</summary><p>No. VortexMC downloads the right Java for each Minecraft version.</p></details>
-      <details><summary>Do I need a Microsoft account?</summary><p>You can sign in with Microsoft or use an offline profile. You must own Minecraft and accept the Minecraft EULA to play online.</p></details>
-      <details><summary>Do Java mods work on Horizon?</summary><p>Not for now. Horizon support is an unofficial, experimental integration with the independent <a href="https://playhorizon.dev">Horizon</a> project. Multiplayer is offline-only, and native Horizon mods are compiled on your machine, so VortexMC asks you to confirm before it builds any.</p></details>
-      <details><summary>Are updates safe?</summary><p>Updates are signed with Ed25519 and checked against their hash before they are installed.</p></details>
-      </div>
-    </section>
+<div><h2>Secure by default</h2>
+<dl class="rows">
+<div><dt>Downloads</dt><dd>HTTPS only, from a short list of sites, hash-checked before use</dd></div>
+<div><dt>Archives</dt><dd>Archives and file paths are checked before unpacking</dd></div>
+<div><dt>Updates</dt><dd>Signed with Ed25519 and checked before they are installed</dd></div>
+<div><dt>Privacy</dt><dd>No telemetry. Logs and exports are redacted</dd></div>
+</dl></div>
+<div id="faq"><h2>Quick answers</h2>
+<details><summary>Is VortexMC free?</summary><p>Yes. It is free to download and it has no telemetry.</p></details>
+<details><summary>Which systems does it run on?</summary><p>Windows 10 or 11, and Linux with Wayland or X11 and the usual system fonts. macOS is not officially supported yet. Android is coming soon.</p></details>
+<details><summary>Do I need Java?</summary><p>No. VortexMC downloads the right Java for each Minecraft version.</p></details>
+<details><summary>Do I need a Microsoft account?</summary><p>You can sign in with Microsoft or use an offline profile. You must own Minecraft and accept the Minecraft EULA to play online.</p></details>
+<details><summary>Do Java mods work on Horizon?</summary><p>Not for now. Horizon support is an unofficial, experimental integration with the independent <a href="https://playhorizon.dev">Horizon</a> project. Multiplayer is offline-only, and native Horizon mods are compiled on your machine, so VortexMC asks you to confirm before it builds any.</p></details>
+<details><summary>Are updates safe?</summary><p>Updates are signed with Ed25519 and checked against their hash before they are installed.</p></details>
+</div>
+</section>
     <section class="narrow" id="flatpak"><h2>The Flatpak on Linux</h2>
-      <details><summary>Is there a Flatpak?</summary><p>Yes, for 64-bit Intel and AMD Linux, from VortexMC's own repository rather than Flathub. It is new and has been tried less than the AppImage. <a href="/flatpak.html">How to install it</a></p></details>
-      <details><summary>How does the Flatpak update?</summary><p>Through Flatpak. The launcher does not update itself in this version.</p><div class="cmd bare"><code>flatpak update space.vortexmc.VortexMC</code><button type="button" aria-label="Copy the command to update">Copy</button></div></details>
-      <details><summary>Why are my instances missing in the Flatpak?</summary><p>The Flatpak keeps its own data in <code>~/.var/app/space.vortexmc.VortexMC</code>. It does not see the instances, worlds or settings of an AppImage or portable copy, and it leaves them as they are.</p></details>
-      <details><summary>Can the Flatpak import from other launchers?</summary><p>Pick the other launcher's folder or an exported zip in the import window. To let VortexMC find Prism Launcher by itself, allow its folder, read-only:</p><div class="cmd bare"><code>flatpak override --user --filesystem=xdg-data/PrismLauncher:ro space.vortexmc.VortexMC</code><button type="button" aria-label="Copy the command to allow the Prism folder">Copy</button></div><p>We have not tried importing from a real launcher in the Flatpak yet.</p></details>
-      <details><summary>Can I keep my files on another drive?</summary><p>The Flatpak needs your permission first. Allow the folder, restart VortexMC, then choose it as the data folder.</p><div class="cmd bare"><code>flatpak override --user --filesystem=/path/to/folder space.vortexmc.VortexMC</code><button type="button" aria-label="Copy the command to allow a folder">Copy</button></div><p>We have not tried this on a second drive yet.</p></details>
-      <details><summary>Do controllers work in the Flatpak?</summary><p>It has no access to controllers unless you give it:</p><div class="cmd bare"><code>flatpak override --user --device=all space.vortexmc.VortexMC</code><button type="button" aria-label="Copy the command to allow controllers">Copy</button></div><p>We have not tried a controller yet.</p></details>
-      <details><summary>Can I build Horizon native mods in the Flatpak?</summary><p>Not in a normal start. Install the compiler tools, then start VortexMC in developer mode, which loosens the sandbox for that run.</p><div class="cmd bare"><code>flatpak install flathub org.freedesktop.Sdk//26.08</code><button type="button" aria-label="Copy the command to install the compiler tools">Copy</button></div><div class="cmd bare"><code>flatpak run --devel space.vortexmc.VortexMC</code><button type="button" aria-label="Copy the command to start in developer mode">Copy</button></div><p>We have not built a real mod this way yet.</p></details>
-      <details><summary>What else is different in the Flatpak?</summary><p>Tools installed on your system, such as GameMode or MangoHud, are not available inside it. Dragging files onto the window may not work, so use the import buttons. For Discord status, start Discord before VortexMC.</p></details>
-    </section>
+<details><summary>Is there a Flatpak?</summary><p>Yes, for 64-bit Intel and AMD Linux, from VortexMC's own repository rather than Flathub. It is new and has been tried less than the AppImage. <a href="/flatpak.html">How to install it</a></p></details>
+<details><summary>How does the Flatpak update?</summary><p>Through Flatpak. The launcher does not update itself in this version.</p><div class="cmd bare"><code>flatpak update space.vortexmc.VortexMC</code><button aria-label="Copy the command to update" type="button">Copy</button></div></details>
+<details><summary>Why are my instances missing in the Flatpak?</summary><p>The Flatpak keeps its own data in <code>~/.var/app/space.vortexmc.VortexMC</code>. It does not see the instances, worlds or settings of an AppImage or portable copy, and it leaves them as they are.</p></details>
+<details><summary>Can the Flatpak import from other launchers?</summary><p>Pick the other launcher's folder or an exported zip in the import window. To let VortexMC find Prism Launcher by itself, allow its folder, read-only:</p><div class="cmd bare"><code>flatpak override --user --filesystem=xdg-data/PrismLauncher:ro space.vortexmc.VortexMC</code><button aria-label="Copy the command to allow the Prism folder" type="button">Copy</button></div><p>We have not tried importing from a real launcher in the Flatpak yet.</p></details>
+<details><summary>Can I keep my files on another drive?</summary><p>The Flatpak needs your permission first. Allow the folder, restart VortexMC, then choose it as the data folder.</p><div class="cmd bare"><code>flatpak override --user --filesystem=/path/to/folder space.vortexmc.VortexMC</code><button aria-label="Copy the command to allow a folder" type="button">Copy</button></div><p>We have not tried this on a second drive yet.</p></details>
+<details><summary>Do controllers work in the Flatpak?</summary><p>It has no access to controllers unless you give it:</p><div class="cmd bare"><code>flatpak override --user --device=all space.vortexmc.VortexMC</code><button aria-label="Copy the command to allow controllers" type="button">Copy</button></div><p>We have not tried a controller yet.</p></details>
+<details><summary>Can I build Horizon native mods in the Flatpak?</summary><p>Not in a normal start. Install the compiler tools, then start VortexMC in developer mode, which loosens the sandbox for that run.</p><div class="cmd bare"><code>flatpak install flathub org.freedesktop.Sdk//26.08</code><button aria-label="Copy the command to install the compiler tools" type="button">Copy</button></div><div class="cmd bare"><code>flatpak run --devel space.vortexmc.VortexMC</code><button aria-label="Copy the command to start in developer mode" type="button">Copy</button></div><p>We have not built a real mod this way yet.</p></details>
+<details><summary>What else is different in the Flatpak?</summary><p>Tools installed on your system, such as GameMode or MangoHud, are not available inside it. Dragging files onto the window may not work, so use the import buttons. For Discord status, start Discord before VortexMC.</p></details>
+</section>
     <section>
-      <h2>Questions or a bug?</h2>
-      <p>Ask for help, report a bug or suggest a feature on Discord.</p>
-      <p class="go"><a class="btn" href="https://discord.gg/PFhXETJvDB">Join the Discord</a><a class="btn line" href="https://github.com/PABLO-EXT0/VortexMC-releases">GitHub releases</a></p>
-    </section>
-    <footer>
-      <h2>Fly on</h2>
-      <nav class="next" aria-label="Other apps"><a href="/orbit/"><img src="/universe/img/world-orbit.webp" alt="" width="480" height="480" loading="lazy">Orbit</a><a href="/ledger/"><img src="/universe/img/world-ledger.webp" alt="" width="480" height="480" loading="lazy">Ledger</a><a href="/cueform/"><img src="/universe/img/world-cueform.webp" alt="" width="480" height="480" loading="lazy">Cueform</a><a href="/grabbit/"><img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480" loading="lazy">Grabbit</a><a href="/vidsize/"><img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480" loading="lazy">VidSize</a><a href="/lastgig/"><img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480" loading="lazy">Lastgig</a><a href="/boxcar/"><img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480" loading="lazy">Boxcar</a></nav>
-      <p><a class="btn" href="/">Back to the universe</a></p>
+<h2>Questions or a bug?</h2>
+<p>Ask for help, report a bug or suggest a feature on Discord.</p>
+<p class="go"><a class="btn" href="https://discord.gg/PFhXETJvDB">Join the Discord</a><a class="btn line" href="https://github.com/PABLO-EXT0/VortexMC-releases">GitHub releases</a></p>
+</section>
+    <footer class="end">
+      <!-- list:end -->
+      <p class="to">Next</p>
+      <a class="next name" href="/ledger/" data-app="ledger">Ledger</a>
+      <nav aria-label="All apps"><a href="/orbit/">Orbit</a><a href="/vortexmc/" aria-current="page">VortexMC</a><a href="/ledger/">Ledger</a><a href="/cueform/">Cueform</a><a href="/grabbit/">Grabbit</a><a href="/vidsize/">VidSize</a><a href="/lastgig/">Lastgig</a><a href="/boxcar/">Boxcar</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
+      <!-- /list -->
       <p class="small">VortexMC is an independent project. It is not affiliated with, endorsed by or connected to Mojang AB, Microsoft or Minecraft. "Minecraft" is a trademark of Mojang. VortexMC never bundles Minecraft files: game files are downloaded from Mojang's official servers, and you must own Minecraft and accept the <a href="https://www.minecraft.net/eula">Minecraft EULA</a> to play online.</p>
-      <p class="small">Thanks to Modrinth and CurseForge for their APIs, to the Horizon project, and to the authors of the open-source libraries, fonts and icons VortexMC uses. VortexMC is not affiliated with the Horizon project.</p>
+<p class="small">Thanks to Modrinth and CurseForge for their APIs, to the Horizon project, and to the authors of the open-source libraries, fonts and icons VortexMC uses. VortexMC is not affiliated with the Horizon project.</p>
     </footer>
   </div>
 </article>
 </main>
-
-<nav id="dock" aria-label="Apps">
-  <a href="/orbit/" data-app="orbit"><img src="/universe/img/world-orbit.webp" alt="" width="480" height="480"><span><b>Orbit</b><small>Installs and updates the apps</small></span></a>
-  <a href="/vortexmc/" data-app="vortexmc" aria-current="page"><img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480"><span><b>VortexMC</b><small>Minecraft launcher</small></span></a>
-  <a href="/ledger/" data-app="ledger"><img src="/universe/img/world-ledger.webp" alt="" width="480" height="480"><span><b>Ledger</b><small>Alarms, routines, budget, timers</small></span></a>
-  <a href="/cueform/" data-app="cueform"><img src="/universe/img/world-cueform.webp" alt="" width="480" height="480"><span><b>Cueform</b><small>Plugin-based music player</small></span></a>
-  <a href="/grabbit/" data-app="grabbit"><img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480"><span><b>Grabbit</b><small>Video and playlist downloader</small></span></a>
-  <a href="/vidsize/" data-app="vidsize"><img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480"><span><b>VidSize</b><small>Video compressor</small></span></a>
-  <a href="/lastgig/" data-app="lastgig"><img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480"><span><b>Lastgig</b><small>Internet quota watcher</small></span></a>
-  <a href="/boxcar/" data-app="boxcar"><img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480"><span><b>Boxcar</b><small>Files between PC and phone</small></span></a>
-  <i id="playhead" aria-hidden="true"></i>
-</nav>
 </body>
 </html>
