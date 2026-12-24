@@ -54,7 +54,7 @@ Every page is ordinary HTML that works by itself. Where the browser can, 64,000 
 ### Adding an app
 
 1. Add it to `swarm/js/apps.js`. The home page makes room for it by itself, up to 16 apps.
-2. Copy an app's folder and change the words, the links and `data-repo`. Put its screenshots in `swarm/img` and name them in the page, with their sizes. A `<source>` holds the picture for phones.
+2. Copy an app's folder and change the words, the links and `data-repo`. Put its screenshots in `swarm/img` and name them in the page, with their sizes. The site is dark only, so every picture must show the app's dark look. A `<source>` holds the picture for phones.
 3. Add its colors and lettering to the list at the top of `swarm/css/style.css`. `--wide` is the width of the name at a letter size of 1.
 4. Give it a planet in `planets.js`. Until then it gets a plain one. Save a 480 by 480 picture of it as `swarm/img/<app>-planet.webp`, for browsers without the pieces.
 5. Run `node tools/stamp.mjs` and add the page to `sitemap.xml`.

@@ -3,14 +3,14 @@
 //   tint    the two background colors, middle and edge
 //   planet  which planet in planets.js, if it is not the id
 export const APPS = [
-  { id: 'orbit', name: 'Orbit', line: 'One app that installs the rest.', tint: ['#d3ebe4', '#8cc4b8'] },
-  { id: 'vortexmc', name: 'VortexMC', line: 'Every loader. One vortex.', tint: ['#ffe0c4', '#f0a878'] },
-  { id: 'ledger', name: 'Ledger', line: 'Alarms, routine, money and timers.', tint: ['#ffe6d8', '#ffb592'] },
-  { id: 'cueform', name: 'Cueform', line: 'Music that plays through plugins you choose.', tint: ['#e0e6ff', '#9fb0f5'] },
-  { id: 'grabbit', name: 'Grabbit', line: 'Grab it. All of it.', tint: ['#ece0ff', '#bd9bee'] },
-  { id: 'vidsize', name: 'VidSize', line: 'Makes videos smaller.', tint: ['#d4f1eb', '#86cdbf'] },
-  { id: 'lastgig', name: 'Lastgig', line: 'See what eats your internet quota.', tint: ['#f8ddd6', '#dd9f98'] },
-  { id: 'boxcar', name: 'Boxcar', line: 'Files ride a toy train to your phone.', tint: ['#d6f2ff', '#8ccbe8'] },
-  { id: 'sleeve', name: 'Sleeve', line: 'Every day is a card.', tint: ['#ffe0e8', '#f5a3bb'] },
+  { id: 'orbit', name: 'Orbit', line: 'One app that installs the rest.', tint: ['#123a33', '#061412'] },
+  { id: 'vortexmc', name: 'VortexMC', line: 'Every loader. One vortex.', tint: ['#3a2112', '#140a05'] },
+  { id: 'ledger', name: 'Ledger', line: 'Alarms, routine, money and timers.', tint: ['#3b1d14', '#150a07'] },
+  { id: 'cueform', name: 'Cueform', line: 'Music that plays through plugins you choose.', tint: ['#1a2147', '#090b19'] },
+  { id: 'grabbit', name: 'Grabbit', line: 'Grab it. All of it.', tint: ['#2a1a48', '#0f0919'] },
+  { id: 'vidsize', name: 'VidSize', line: 'Makes videos smaller.', tint: ['#0f3832', '#051412'] },
+  { id: 'lastgig', name: 'Lastgig', line: 'See what eats your internet quota.', tint: ['#3a1c1a', '#150908'] },
+  { id: 'boxcar', name: 'Boxcar', line: 'Files ride a toy train to your phone.', tint: ['#0f3045', '#051119'] },
+  { id: 'sleeve', name: 'Sleeve', line: 'Every day is a card.', tint: ['#3a1826', '#15090e'] },
 ];
-export const HOME_TINT = ['#f3efe9', '#cfd3e6'];
+export const HOME_TINT = ['#1c1e2a', '#08090d'];

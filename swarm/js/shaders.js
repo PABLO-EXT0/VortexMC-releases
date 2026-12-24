@@ -1,7 +1,7 @@
 // The programs that move and draw the pieces on the graphics card. cols by rows is how many pieces there are.
 // Names ending in P are the shape the pieces come from, names ending in C the one they are going to.
 //   fP, fC   1 0 0 for a picture, 0 1 0 for the home page, 0 0 0 for one planet     rP, rC   middle and size of the shape
-import { MOVE } from './planets.js?v=39546e5001';
+import { MOVE } from './planets.js?v=21cf250489';
 
 export const TW = 256; // pieces per row in the textures that hold them
 export const EYE = 4.2; // how far away the viewer is
