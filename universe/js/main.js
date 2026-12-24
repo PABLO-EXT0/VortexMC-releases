@@ -2,9 +2,9 @@
 //
 // Every app has its own HTML file at its own address. A link to another world fetches that file and swaps
 // the text while the camera is inside the clouds. If anything goes wrong the link simply loads the page.
-import { ORDER, urlOf, appOf } from './map.js?v=e01428d58b';
-import { createHub } from './hub.js?v=e01428d58b';
-import { wireDownloads } from './downloads.js?v=e01428d58b';
+import { ORDER, urlOf, appOf } from './map.js?v=0b91721140';
+import { createHub } from './hub.js?v=0b91721140';
+import { wireDownloads } from './downloads.js?v=0b91721140';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const root = document.documentElement, body = document.body, content = $('#content');
@@ -161,8 +161,8 @@ addEventListener('pagehide', keep);
 
 /* Controls: each one is a real setting of the app it belongs to */
 const PROFILES = {
-  Large: 'Close to the original, for masters and clips you want to keep. H.265 at CRF 20.', Medium: 'The default, for everyday storage. H.265 at CRF 24.',
-  Small: 'For messages, cloud sync and phones. H.265 at CRF 28.', 'Target MB': 'Name a size in MB and VidSize encodes in two passes to hit it.'
+  Large: 'Closest to the original. For masters and clips you will edit again.', Medium: 'Much smaller, and the default. Good for most videos.',
+  Small: 'As small as most clips can go. For messages, uploads and phones.', 'Exact size': 'Starts each video at a size you can change to the MB.'
 };
 const TINT = ['#7cc55a', '#ecdcb4', '#c06be0', '#7f93b8', '#f2703a', '#ffc93a'];
 const PICK = {
@@ -239,7 +239,7 @@ try {
   const test = document.createElement('canvas').getContext('webgl2');
   if (!test) throw new Error('no WebGL');
   test.getExtension('WEBGL_lose_context')?.loseContext();
-  const [{ createStage }, sets] = await Promise.all([import('./stage.js?v=e01428d58b'), import('./sets.js?v=e01428d58b')]);
+  const [{ createStage }, sets] = await Promise.all([import('./stage.js?v=0b91721140'), import('./sets.js?v=0b91721140')]);
   await document.fonts?.load('20px "League Gothic"').catch(() => { }); // the plugin blocks carry lettering
   Object.assign(sets.controls, controls); controls = sets.controls; EQ = sets.EQ; controls.eq = EQ[PICK.eq.list[PICK.eq.on]];
   stage = createStage($('#view'), hub, { calm, force, stacked, arrive, landed, near: () => root.classList.remove('flight'), page: () => heading, moving: on => root.classList.toggle('moving', on), lost: no3D, slow: tooSlow });

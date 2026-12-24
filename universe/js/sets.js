@@ -1,6 +1,6 @@
 // The film sets, one per app (Lastgig and Boxcar are in homes.js). Each returns { group, update }.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { GOLD, BLACK, BONE, mat, slabGeo, solid, screen, iconSlab, clamp, smooth, lerp, approach, rng } from './kit.js?v=e01428d58b';
+import { GOLD, BLACK, BONE, mat, slabGeo, solid, screen, iconSlab, clamp, smooth, lerp, approach, rng } from './kit.js?v=0b91721140';
 
 // What the page controls change. Values are the real choices in each app.
 export const controls = {
@@ -17,7 +17,7 @@ export const controls = {
   wind: 0,             // Orbit: how often Wind it up has been pressed
   poke: { id: '', n: 0 }, // Orbit: the planet last asked for its trick
   phone: false,        // Orbit: looked at from the phone, not the PC
-  profile: 1           // VidSize: 0 Large, 1 Medium, 2 Small, 3 Target MB
+  profile: 1           // VidSize: 0 Large, 1 Medium, 2 Small, 3 Exact size
 };
 
 const place = (o, x, y, z, ry = 0) => { o.position.set(x, y, z); o.rotation.y = ry; return o; };
@@ -279,8 +279,8 @@ export function grabbitSet(low) {
 const P3 = new THREE.Color();
 const pipeMat = mat(0x3a1524, .5);
 
-/* VidSize: a film cut into slices, and the press that closes the gaps */
-const SLICES = 16, FILM_W = 15, FILM_H = 9.4, PLATE = FILM_H / SLICES;
+/* VidSize: the video is water in a tank, and the waterline is the size */
+const TANK_W = 15, TANK_H = 14, TANK_D = 9, BASE = 1.6;
 function filmPicture() { // original artwork used as the sample film
   const c = document.createElement('canvas'); c.width = 1024; c.height = 640;
   const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 640);
@@ -299,61 +299,79 @@ function filmPicture() { // original artwork used as the sample film
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return t;
 }
-function filmStack(picture) {
-  const g = new THREE.Group(), body = mat(0x201a16, .5), face = new THREE.MeshBasicMaterial({ map: picture, toneMapped: false });
-  const geo = slabGeo(FILM_W, PLATE, 9, .06, .025, 2), plates = [];
-  for (let i = 0; i < SLICES; i++) {
-    const p = solid(geo, body), f = new THREE.PlaneGeometry(FILM_W - .08, PLATE - .02), uv = f.attributes.uv;
-    for (let k = 0; k < 4; k++) uv.setY(k, (i + uv.getY(k)) / SLICES);
-    const m = new THREE.Mesh(f, face); m.position.z = 4.51; p.add(m);
-    const back = new THREE.Mesh(f, face); back.position.z = -4.51; back.rotation.y = Math.PI; p.add(back);
-    plates.push(p); g.add(p);
+function tankOf(picture) {
+  const g = new THREE.Group(), steel = mat(BLACK, .3), edge = mat(0xbfe6e0, .2, .3);
+  const base = solid(slabGeo(TANK_W + 2, BASE, TANK_D + 2, .5, .14), steel); base.position.y = BASE / 2; g.add(base);
+  const glass = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .07, roughness: .05, depthWrite: false });
+  const walls = new THREE.Mesh(new THREE.BoxGeometry(TANK_W, TANK_H, TANK_D), glass); walls.position.y = BASE + TANK_H / 2; g.add(walls);
+  const post = new THREE.CylinderGeometry(.16, .16, TANK_H, 12), rimX = new THREE.BoxGeometry(TANK_W + .32, .3, .3), rimZ = new THREE.BoxGeometry(.3, .3, TANK_D);
+  for (const x of [-1, 1]) for (const z of [-1, 1]) { const m = solid(post, edge, false); m.position.set(x * TANK_W / 2, BASE + TANK_H / 2, z * TANK_D / 2); g.add(m); }
+  for (const k of [-1, 1]) {
+    const a = solid(rimX, edge, false); a.position.set(0, BASE + TANK_H, k * TANK_D / 2); g.add(a);
+    const b = solid(rimZ, edge, false); b.position.set(k * TANK_W / 2, BASE + TANK_H, 0); g.add(b);
   }
+  // The film shows on the front and back of the water, cut off at the waterline like the real tank.
+  const map = picture.clone(), face = new THREE.MeshBasicMaterial({ map, toneMapped: false });
+  const sheet = new THREE.PlaneGeometry(TANK_W - .4, 1), faces = [1, -1].map(k => {
+    const m = new THREE.Mesh(sheet, face); m.position.z = k * (TANK_D / 2 - .25); if (k < 0) m.rotation.y = Math.PI; g.add(m); return m;
+  });
+  const water = new THREE.Mesh(new THREE.BoxGeometry(TANK_W - .2, 1, TANK_D - .2),
+    new THREE.MeshStandardMaterial({ color: 0x2f9c8e, transparent: true, opacity: .38, roughness: .15, depthWrite: false }));
+  g.add(water);
+  const top = new THREE.PlaneGeometry(TANK_W - .2, TANK_D - .2, 30, 12); top.rotateX(-Math.PI / 2);
+  const surface = new THREE.Mesh(top, new THREE.MeshStandardMaterial({ color: 0xc9f4ec, transparent: true, opacity: .7, roughness: .1, side: THREE.DoubleSide }));
+  g.add(surface);
   return {
-    g, height: gap => SLICES * PLATE + (SLICES - 1) * gap,
-    set(gap) { plates.forEach((p, i) => { p.position.y = PLATE / 2 + i * (PLATE + gap); }); }
+    g,
+    set(level, time) {
+      const h = level * TANK_H;
+      water.scale.y = h; water.position.y = BASE + h / 2;
+      faces.forEach(m => { m.scale.y = h; m.position.y = BASE + h / 2; });
+      map.repeat.y = level;
+      surface.position.y = BASE + h;
+      const p = top.attributes.position;
+      for (let i = 0; i < p.count; i++) p.setY(i, Math.sin(p.getX(i) * .9 + time * 1.7) * .13 + Math.sin(p.getZ(i) * 1.3 + time * 1.2) * .09);
+      p.needsUpdate = true;
+    }
   };
 }
-export function vidsizeSet() {
-  const group = new THREE.Group(), picture = filmPicture(), BASE = 2.6;
-  const film = filmStack(picture), original = filmStack(picture);
-  film.g.position.y = BASE; original.set(.62); place(original.g, -29, 0, -3, .3);
-  const steel = mat(BLACK, .3), gold = mat(GOLD, .32, .25);
-  const base = solid(slabGeo(23, 2.6, 14, .5, .14), steel); base.position.y = 1.3;
-  const head = solid(slabGeo(23, 3.4, 14, .5, .14), steel);
-  const plate = iconSlab('/vidsize/img/icon.png', 2.7, 0x0c0c0e); plate.position.z = 7.05; plate.scale.z = .3; head.add(plate);
-  const ram = solid(new THREE.CylinderGeometry(2.3, 2.3, 40, 40), gold); ram.position.y = 21.7; head.add(ram);
-  group.add(film.g, original.g, base, head);
-  for (const x of [-10.2, 10.2]) for (const z of [-5.6, 5.6]) {
-    const c = solid(new THREE.CylinderGeometry(.55, .55, 44, 24), gold); c.position.set(x, 22, z); group.add(c);
-  }
-  // Quality Guard: four collars the press cannot pass.
-  const collars = [], red = mat(0xd8321f, .4);
-  for (const x of [-10.2, 10.2]) for (const z of [-5.6, 5.6]) {
-    const c = solid(new THREE.CylinderGeometry(1.05, 1.05, 1.5, 28), red); c.position.set(x, 0, z); collars.push(c); group.add(c);
-  }
+export function vidsizeSet(low) {
+  const group = new THREE.Group(), picture = filmPicture();
+  const tank = tankOf(picture), original = tankOf(picture);
+  original.g.scale.setScalar(.62); place(original.g, -29, 0, -3, .3);
+  group.add(tank.g, original.g);
+  // The safe limit: a line of red floats the water stops at.
+  const LIMIT = .16, floats = new THREE.Group(), red = mat(0xff4a2b, .4);
+  for (let i = 0; i < 14; i++) { const f = solid(slabGeo(.72, .34, .34, .16, .04), red); f.position.set((i - 6.5) * 1.06, 0, TANK_D / 2 + .2); floats.add(f); }
+  group.add(floats);
+  // Bubbles rising through the video.
+  const r = rng(11), N = low ? 24 : 48, seeds = Array.from({ length: N }, () => [(r() - .5) * (TANK_W - 1), r(), (r() - .5) * (TANK_D - 1), .5 + r()]);
+  const bubbles = new THREE.InstancedMesh(new THREE.SphereGeometry(.14, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .55 }), N);
+  bubbles.frustumCulled = false; group.add(bubbles);
   // Probe: a sheet of light that reads the clip.
-  const beam = new THREE.Mesh(new THREE.BoxGeometry(19, .12, 12.5), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }));
-  const veil = new THREE.Mesh(new THREE.PlaneGeometry(19, 4), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .28, side: THREE.DoubleSide, depthWrite: false }));
-  veil.position.set(0, 2, 6.25); beam.add(veil); group.add(beam);
-  const GAPS = [.3, .12, .012, .2];
-  let gap = .62, guard = 0, rise = 0;
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(TANK_W + 1, .12, TANK_D + 1), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .8, toneMapped: false }));
+  group.add(beam);
+  const LEVELS = [.52, .34, .2, .44]; // Large, Medium, Small, Exact size: shares of the original, for illustration
+  let level = 1, rise = 0;
   return {
     group,
-    get press() { return clamp(1 - gap / .62); },
     update(dt, time, st) {
-      const want = lerp(.62, st.usesProfile ? GAPS[controls.profile] : .012, st.env.press);
-      gap = approach(gap, want, 7, st.still ? 99 : dt);
-      film.set(gap);
-      const top = BASE + film.height(gap);
-      head.position.y = top + 1.72;
-      guard = approach(guard, st.section === 'vidsize-guard' ? 1 : 0, 6, st.still ? 99 : dt);
-      collars.forEach(c => { c.position.y = top - .75; c.scale.setScalar(Math.max(.001, guard)); });
+      const chosen = st.section === 'vidsize-guard' ? LIMIT : st.usesProfile ? LEVELS[controls.profile] : LEVELS[1];
+      level = approach(level, lerp(.96, chosen, st.env.press), 4, st.still ? 99 : dt);
+      const t = st.still ? .6 : time;
+      tank.set(level, t);
+      floats.position.y = BASE + LIMIT * TANK_H - .2;
+      floats.children.forEach((f, i) => { f.position.y = Math.sin(t * 2 + i * .8) * .07; });
+      floats.visible = st.env.press > .05;
+      seeds.forEach(([x, y, z, s], i) => bubbles.setMatrixAt(i, M.compose(P.set(x, BASE + ((y + t * s * .06) % 1) * level * TANK_H, z), Q.identity(), S.setScalar(s * .8))));
+      bubbles.instanceMatrix.needsUpdate = true;
       beam.visible = st.section === 'vidsize-probe';
-      beam.position.y = BASE + (.5 + .5 * Math.sin((st.still ? .6 : time) * 1.1)) * (top - BASE);
-      // The untouched original comes up through the floor when the page talks about it.
+      beam.position.y = BASE + (.5 + .5 * Math.sin(t * 1.1)) * level * TANK_H;
+      // The untouched original comes up through the floor, still full, when the page talks about it.
       rise = approach(rise, st.section === 'vidsize-original' ? 1 : 0, 4, st.still ? 99 : dt);
-      original.g.position.y = lerp(-20, 0, rise); original.g.visible = rise > .01;
+      original.g.visible = rise > .01;
+      if (original.g.visible) original.set(.96, t + 2);
+      original.g.position.y = lerp(-20, 0, rise);
     }
   };
 }
