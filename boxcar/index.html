@@ -1,27 +1,30 @@
 <!doctype html>
-<html lang="en" data-build="3d80ba93ce">
+<html lang="en" data-build="4b3cc6cab4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boxcar: send files between computer and phone without using your quota</title>
-<meta name="description" content="Boxcar will send files between a Linux or Windows computer and an Android phone over the computer's own Wi-Fi, without using internet quota. Coming soon.">
+<meta name="description" content="Boxcar sends files between a Linux or Windows computer and an Android phone over the computer's own Wi-Fi, without using internet quota.">
 <link rel="canonical" href="https://vortexmc.space/boxcar/">
 <meta name="theme-color" content="#2a9fc4">
 <link rel="icon" href="/boxcar/img/icon.png" type="image/png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Apps by Pablo">
 <meta property="og:title" content="Boxcar: your files ride a toy train">
-<meta property="og:description" content="Send files between computer and phone over the computer's own Wi-Fi. Coming soon.">
+<meta property="og:description" content="Send files between computer and phone over the computer's own Wi-Fi. Windows, Linux and Android.">
 <meta property="og:url" content="https://vortexmc.space/boxcar/">
 <meta property="og:image" content="https://vortexmc.space/boxcar/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Boxcar","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, Linux, Android","description":"Sends files between a computer and an Android phone over the computer's own Wi-Fi.","url":"https://vortexmc.space/boxcar/","image":"https://vortexmc.space/boxcar/og.jpg","downloadUrl":"https://github.com/PABLO-EXT0/Boxcar/releases/latest","author":{"@type":"Person","name":"Pablo"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
 <link rel="preload" href="/universe/fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/universe/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/universe/css/style.css?v=3d80ba93ce">
+<link rel="stylesheet" href="/universe/css/style.css?v=4b3cc6cab4">
 <script>try{if(localStorage.getItem('vmc-motion')==='calm')document.documentElement.classList.add('calm')}catch(e){}</script>
-<script type="module" src="/universe/js/main.js?v=3d80ba93ce"></script>
+<script type="module" src="/universe/js/main.js?v=4b3cc6cab4"></script>
 </head>
 <body class="on-page" data-page="boxcar" data-light="boxcar">
 <a class="skip" href="#content">Skip to the text</a>
@@ -39,23 +42,18 @@
 
 <header id="top">
   <a class="brand" href="/"><span class="home">Pablo</span><span class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All worlds</span></a>
-  <a id="get" href="/boxcar/" aria-label="Download" hidden>Download</a>
+  <a id="get" href="/boxcar/#download" aria-label="Download Boxcar">Download</a>
   <button type="button" id="motion" aria-pressed="true">Motion on</button>
 </header>
 
 <main id="content" tabindex="-1">
-<!-- Boxcar has no release yet. When it does:
-     1. add data-repo="PABLO-EXT0/Boxcar" to the article, show the header's Download button, and put the links in #download
-        (copy the .get block from /lastgig/ and match the data-asset patterns to the real file names);
-     2. put real captures of the app in boxcar/img and show them in a <figure class="app"> or as a screen() in universe/js/homes.js;
-     3. change "Coming soon" here, on the hub and in the hub's description, and render the stills again. -->
-<article class="page" id="boxcar">
+<article class="page" id="boxcar" data-repo="PABLO-EXT0/Boxcar">
   <section id="hero" data-section="boxcar-hero" class="shot" data-key="bxHero">
     <div class="copy">
       <h1 tabindex="-1">Boxcar</h1>
       <p class="big">Sends files between your computer and your phone without using your internet quota.</p>
       <p>Your files are loaded on a toy train and ride across. For Linux and Windows computers, and phones with Android 10 or newer.</p>
-      <p class="go"><a class="btn" href="#download">Coming soon</a><a class="btn line" href="https://github.com/PABLO-EXT0/Boxcar">Source code</a></p>
+      <p class="go"><a class="btn" data-hero href="#download">Download</a><a class="btn line" href="https://github.com/PABLO-EXT0/Boxcar">Source code</a></p>
     </div>
   </section>
   <section id="load" data-section="boxcar-load" class="shot right" data-key="bxLoad">
@@ -91,10 +89,29 @@
   </section>
 
   <div class="sheet boxcar-sheet">
+    <section id="screen">
+      <h2>On screen</h2>
+      <div class="bx-shots">
+        <figure class="app"><img src="/boxcar/img/train.webp" alt="Boxcar on a laptop: a toy train loaded with photos, videos, music and documents waits between a toy laptop and a toy phone, with 51 files to send and a lever marked Pull to go" width="1600" height="1000" loading="lazy"><figcaption>On the laptop. Sample data: the files, pictures and sizes are made up.</figcaption></figure>
+        <figure class="app"><img src="/boxcar/img/train-phone.webp" alt="Boxcar on a phone: the same train screen, with 44 files to send to the laptop" width="780" height="1688" loading="lazy"><figcaption>On the phone. Sample data too.</figcaption></figure>
+      </div>
+      <p class="small">Boxcar 0.1.0's own screen, drawn in a desktop browser with the app's inner workings stood in for. No files were being sent.</p>
+    </section>
     <section id="download">
-      <h2>Not out yet</h2>
-      <p>Boxcar is still being built, so there is nothing to download. It passes automated tests, but the train screen has not been confirmed on real hardware. Pictures of the app will come with it.</p>
-      <p class="go"><a class="btn" href="https://github.com/PABLO-EXT0/Boxcar">Follow it on GitHub</a></p>
+      <h2>Get Boxcar</h2>
+      <div class="get">
+        <a data-asset="^Boxcar_.*x64-setup\.exe$" data-os="win" href="https://github.com/PABLO-EXT0/Boxcar/releases/latest"><b>Windows</b><span>Installer, 64-bit<small></small></span></a>
+        <a data-asset="^Boxcar_.*\.AppImage$" data-os="linux" href="https://github.com/PABLO-EXT0/Boxcar/releases/latest"><b>AppImage</b><span>Linux, x86_64<small></small></span></a>
+        <a data-asset="^Boxcar_.*\.deb$" data-os="linux-deb" href="https://github.com/PABLO-EXT0/Boxcar/releases/latest"><b>Linux .deb</b><span>Ubuntu, Debian and Mint, x86_64<small></small></span></a>
+        <a data-asset="^Boxcar-.*android-arm64\.apk$" data-os="android" href="https://github.com/PABLO-EXT0/Boxcar/releases/latest"><b>Android</b><span>APK, 64-bit ARM, Android 10+<small></small></span></a>
+      </div>
+      <p>There is no macOS or iPhone version. <a href="https://github.com/PABLO-EXT0/Boxcar/releases">All releases</a></p>
+    </section>
+    <section class="narrow" id="faq"><h2>Early days</h2>
+      <details><summary>How well is it tested?</summary><p>This is the first release. It passes automated tests, but the train screen has not been confirmed on real hardware. <a href="https://github.com/PABLO-EXT0/Boxcar/blob/main/docs/TEST-1.md">How to try it, step by step</a></p></details>
+      <details><summary>Windows or my phone warns me. What now?</summary><p>On Windows, press More info, then Run anyway, and say yes when it asks for administrator rights: that lets the phone through the firewall. On the phone, allow installing unknown apps; if Play Protect warns you, choose to install anyway. If you had an earlier debug build on the phone, uninstall it once first.</p></details>
+      <details><summary>How does it update?</summary><p>Windows, the AppImage and the phone update from inside Boxcar, in Settings. For the .deb, download the new one.</p></details>
+      <details><summary>The phone will not connect</summary><p>Turn off any VPN or proxy app on the phone, including Android's always-on VPN, for as long as you are sending.</p></details>
     </section>
     <section>
       <h2>What version one is for</h2>

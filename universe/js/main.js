@@ -2,9 +2,9 @@
 //
 // Every app has its own HTML file at its own address. A link to another world fetches that file and swaps
 // the text while the camera is inside the clouds. If anything goes wrong the link simply loads the page.
-import { ORDER, urlOf, appOf } from './map.js?v=3d80ba93ce';
-import { createHub } from './hub.js?v=3d80ba93ce';
-import { wireDownloads } from './downloads.js?v=3d80ba93ce';
+import { ORDER, urlOf, appOf } from './map.js?v=4b3cc6cab4';
+import { createHub } from './hub.js?v=4b3cc6cab4';
+import { wireDownloads } from './downloads.js?v=4b3cc6cab4';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const root = document.documentElement, body = document.body, content = $('#content');
@@ -236,7 +236,7 @@ try {
   const test = document.createElement('canvas').getContext('webgl2');
   if (!test) throw new Error('no WebGL');
   test.getExtension('WEBGL_lose_context')?.loseContext();
-  const [{ createStage }, sets] = await Promise.all([import('./stage.js?v=3d80ba93ce'), import('./sets.js?v=3d80ba93ce')]);
+  const [{ createStage }, sets] = await Promise.all([import('./stage.js?v=4b3cc6cab4'), import('./sets.js?v=4b3cc6cab4')]);
   await document.fonts?.load('20px "League Gothic"').catch(() => { }); // the plugin blocks carry lettering
   Object.assign(sets.controls, controls); controls = sets.controls; EQ = sets.EQ; controls.eq = EQ[PICK.eq.list[PICK.eq.on]];
   stage = createStage($('#view'), hub, { calm, force, stacked, arrive, landed, near: () => root.classList.remove('flight'), page: () => heading, moving: on => root.classList.toggle('moving', on), lost: no3D, slow: tooSlow });

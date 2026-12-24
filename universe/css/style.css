@@ -177,6 +177,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:9px;bac
 .rows dt{font-weight:700}
 .app img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 0 0 1px #d4af3766}
 .app figcaption{font-size:14px;margin-top:10px}
+.bx-shots{display:grid;grid-template-columns:minmax(0,3.46fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:14px}
+@media (max-width:700px){.bx-shots{grid-template-columns:1fr}.bx-shots .app+.app{max-width:260px;justify-self:center}}
 
 /* The reading sheet at the end of each page */
 .sheet{position:relative;padding:clamp(56px,8vw,120px) var(--edge) calc(var(--dock) + 60px);display:grid;gap:clamp(64px,9vw,130px);margin-top:70svh;background:var(--deep);color:var(--deepink);--ink:var(--deepink);--paper:var(--deep)}
