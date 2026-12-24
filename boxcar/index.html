@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-build="3d80ba93ce">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boxcar: send files between computer and phone without using your quota</title>
+<meta name="description" content="Boxcar will send files between a Linux or Windows computer and an Android phone over the computer's own Wi-Fi, without using internet quota. Coming soon.">
+<link rel="canonical" href="https://vortexmc.space/boxcar/">
+<meta name="theme-color" content="#2a9fc4">
+<link rel="icon" href="/boxcar/img/icon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apps by Pablo">
+<meta property="og:title" content="Boxcar: your files ride a toy train">
+<meta property="og:description" content="Send files between computer and phone over the computer's own Wi-Fi. Coming soon.">
+<meta property="og:url" content="https://vortexmc.space/boxcar/">
+<meta property="og:image" content="https://vortexmc.space/boxcar/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/universe/fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/universe/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/universe/css/style.css?v=3d80ba93ce">
+<script>try{if(localStorage.getItem('vmc-motion')==='calm')document.documentElement.classList.add('calm')}catch(e){}</script>
+<script type="module" src="/universe/js/main.js?v=3d80ba93ce"></script>
+</head>
+<body class="on-page" data-page="boxcar" data-light="boxcar">
+<a class="skip" href="#content">Skip to the text</a>
+
+<div id="flat" aria-hidden="true">
+  <img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480">
+  <img src="/universe/img/world-ledger.webp" alt="" width="480" height="480">
+  <img src="/universe/img/world-cueform.webp" alt="" width="480" height="480">
+  <img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480">
+  <img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480">
+  <img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480">
+  <img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480"></div>
+<div id="stage" aria-hidden="true"><picture><source id="still-tall" media="(max-aspect-ratio:8/10),(max-width:1000px) and (min-height:521px) and (max-aspect-ratio:12/10)" srcset="/universe/stills/boxcar-hero-tall.jpg"><img id="still" src="/universe/stills/boxcar-hero-wide.jpg" alt=""></picture><canvas id="view"></canvas></div>
+<div class="bars" aria-hidden="true"><i></i><i></i></div>
+
+<header id="top">
+  <a class="brand" href="/"><span class="home">Pablo</span><span class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All worlds</span></a>
+  <a id="get" href="/boxcar/" aria-label="Download" hidden>Download</a>
+  <button type="button" id="motion" aria-pressed="true">Motion on</button>
+</header>
+
+<main id="content" tabindex="-1">
+<!-- Boxcar has no release yet. When it does:
+     1. add data-repo="PABLO-EXT0/Boxcar" to the article, show the header's Download button, and put the links in #download
+        (copy the .get block from /lastgig/ and match the data-asset patterns to the real file names);
+     2. put real captures of the app in boxcar/img and show them in a <figure class="app"> or as a screen() in universe/js/homes.js;
+     3. change "Coming soon" here, on the hub and in the hub's description, and render the stills again. -->
+<article class="page" id="boxcar">
+  <section id="hero" data-section="boxcar-hero" class="shot" data-key="bxHero">
+    <div class="copy">
+      <h1 tabindex="-1">Boxcar</h1>
+      <p class="big">Sends files between your computer and your phone without using your internet quota.</p>
+      <p>Your files are loaded on a toy train and ride across. For Linux and Windows computers, and phones with Android 10 or newer.</p>
+      <p class="go"><a class="btn" href="#download">Coming soon</a><a class="btn line" href="https://github.com/PABLO-EXT0/Boxcar">Source code</a></p>
+    </div>
+  </section>
+  <section id="load" data-section="boxcar-load" class="shot right" data-key="bxLoad">
+    <div class="copy">
+      <h2>Load the wagons</h2>
+      <div class="pick plugs"><button type="button" class="switch" role="switch" aria-checked="true" data-cargo="0"><i></i>Photos</button><button type="button" class="switch" role="switch" aria-checked="true" data-cargo="1"><i></i>Videos</button><button type="button" class="switch" role="switch" aria-checked="true" data-cargo="2"><i></i>Music</button><button type="button" class="switch" role="switch" aria-checked="true" data-cargo="3"><i></i>Documents</button></div>
+      <p>Pick files or whole folders, as many as you like. They ride as wagons, in either direction.</p>
+      <p>Before it leaves you can take a wagon off or send one first. Pull the lever to go.</p>
+    </div>
+  </section>
+  <section id="link" data-section="boxcar-link" class="shot" data-key="bxLink">
+    <div class="copy">
+      <h2>Its own track</h2>
+      <p>The computer makes a small Wi-Fi network of its own and the phone joins that. Your router is not part of it, and moving a file never goes through a server or an account.</p>
+      <p>You pair by typing what the laptop shows, and files are encrypted on the way.</p>
+      <p class="small">On Linux, the computer's Wi-Fi is busy with the phone meanwhile, so it needs a cable to stay online.</p>
+    </div>
+  </section>
+  <section id="drop" data-section="boxcar-drop" class="shot right" data-key="bxDrop">
+    <div class="copy">
+      <h2>The bridge lifts, the train waits</h2>
+      <div class="pick"><button type="button" class="switch" role="switch" aria-checked="true" data-link="0"><i></i>Wi-Fi link</button></div>
+      <p>If the link drops, the files that arrived stay put, and the rest carry on from the same place when it comes back. Switch the link off and watch.</p>
+      <p>You can also pause or stop a trip yourself.</p>
+    </div>
+  </section>
+  <section id="pair" data-section="boxcar-pair" class="shot" data-key="bxPair">
+    <div class="copy">
+      <h2>Six digits, once</h2>
+      <p>The laptop shows a network name, a password and a six digit code. Type them into the phone to connect. Each file is checked after it arrives.</p>
+      <p class="small">The code on the tiles is made up.</p>
+    </div>
+  </section>
+
+  <div class="sheet boxcar-sheet">
+    <section id="download">
+      <h2>Not out yet</h2>
+      <p>Boxcar is still being built, so there is nothing to download. It passes automated tests, but the train screen has not been confirmed on real hardware. Pictures of the app will come with it.</p>
+      <p class="go"><a class="btn" href="https://github.com/PABLO-EXT0/Boxcar">Follow it on GitHub</a></p>
+    </section>
+    <section>
+      <h2>What version one is for</h2>
+      <dl class="facts">
+        <div><dt>Devices</dt><dd>One computer on Linux or Windows and one Android phone</dd></div>
+        <div><dt>Wi-Fi</dt><dd>The computer's Wi-Fi card has to be able to make its own network. Not every card can</dd></div>
+        <div><dt>Not in it</dt><dd>iPhone, several phones at once, sending text or links, sending to other people</dd></div>
+        <div><dt>Licence</dt><dd>Open source under GPL-3.0</dd></div>
+      </dl>
+    </section>
+    <footer>
+      <h2>Fly on</h2>
+      <nav class="next" aria-label="Other apps"><a href="/vortexmc/"><img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480" loading="lazy">VortexMC</a><a href="/ledger/"><img src="/universe/img/world-ledger.webp" alt="" width="480" height="480" loading="lazy">Ledger</a><a href="/cueform/"><img src="/universe/img/world-cueform.webp" alt="" width="480" height="480" loading="lazy">Cueform</a><a href="/grabbit/"><img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480" loading="lazy">Grabbit</a><a href="/vidsize/"><img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480" loading="lazy">VidSize</a><a href="/lastgig/"><img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480" loading="lazy">Lastgig</a></nav>
+      <p><a class="btn" href="/">Back to the universe</a></p>
+    </footer>
+  </div>
+</article>
+</main>
+
+<nav id="dock" aria-label="Apps">
+  <a href="/vortexmc/" data-app="vortexmc"><img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480"><span><b>VortexMC</b><small>Minecraft launcher</small></span></a>
+  <a href="/ledger/" data-app="ledger"><img src="/universe/img/world-ledger.webp" alt="" width="480" height="480"><span><b>Ledger</b><small>Alarms, routines, budget, timers</small></span></a>
+  <a href="/cueform/" data-app="cueform"><img src="/universe/img/world-cueform.webp" alt="" width="480" height="480"><span><b>Cueform</b><small>Plugin-based music player</small></span></a>
+  <a href="/grabbit/" data-app="grabbit"><img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480"><span><b>Grabbit</b><small>Video and playlist downloader</small></span></a>
+  <a href="/vidsize/" data-app="vidsize"><img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480"><span><b>VidSize</b><small>Video compressor</small></span></a>
+  <a href="/lastgig/" data-app="lastgig"><img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480"><span><b>Lastgig</b><small>Internet quota watcher</small></span></a>
+  <a href="/boxcar/" data-app="boxcar" aria-current="page"><img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480"><span><b>Boxcar</b><small>Files between PC and phone</small></span></a>
+  <i id="playhead" aria-hidden="true"></i>
+</nav>
+</body>
+</html>

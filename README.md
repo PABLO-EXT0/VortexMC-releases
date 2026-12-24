@@ -35,10 +35,10 @@ Horizon (the Rust rewrite of Minecraft Java) support is unofficial and experimen
 
 ## The website
 
-[vortexmc.space](https://vortexmc.space) is served from this repository's `main` branch by GitHub Pages: a merge to `main` is live within minutes. Each app has its own page (`vortexmc/`, `ledger/`, `cueform/`, `grabbit/`, `vidsize/`), and `index.html` is the hub. They share the styles, scripts, fonts and 3D library in `universe/`.
+[vortexmc.space](https://vortexmc.space) is served from this repository's `main` branch by GitHub Pages: a merge to `main` is live within minutes. Each app has its own page (`vortexmc/`, `ledger/`, `cueform/`, `grabbit/`, `vidsize/`, `lastgig/`, `boxcar/`), and `index.html` is the hub. They share the styles, scripts, fonts and 3D library in `universe/`.
 
 - **After any change in `universe/css` or `universe/js`, run `node tools/stamp.mjs`.** It gives every CSS and JS address a new version, so browsers never mix old and new files. `node tools/stamp.mjs --check` tells you if it was forgotten.
-- The header and the row of five apps at the bottom are repeated in each page, so change them in all of them.
+- The header and the row of seven apps at the bottom are repeated in each page, so change them in all of them.
 - To look at it locally: `python3 -m http.server`, then open `http://localhost:8000`. Add `?stills` to an address to see the version without 3D, or `?3d` to keep the 3D on a slow computer.
 - `universe/stills` holds one picture of each scene, for browsers without WebGL. Render them again when a scene changes.
 

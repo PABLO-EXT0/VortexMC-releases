@@ -1,6 +1,6 @@
-// The five film sets, one per app. Each returns { group, update }.
+// The film sets, one per app (Lastgig and Boxcar are in homes.js). Each returns { group, update }.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { GOLD, BLACK, BONE, mat, slabGeo, solid, screen, iconSlab, clamp, smooth, lerp, approach, rng } from './kit.js?v=80b98c5d03';
+import { GOLD, BLACK, BONE, mat, slabGeo, solid, screen, iconSlab, clamp, smooth, lerp, approach, rng } from './kit.js?v=3d80ba93ce';
 
 // What the page controls change. Values are the real choices in each app.
 export const controls = {
@@ -10,6 +10,10 @@ export const controls = {
   plugins: [true, true, true], // Cueform: catalog, streams, lyrics
   eq: [0, 0, 0, 0, 0], // Cueform: five bands in dB
   connections: 8,      // Grabbit: 1 to 32, 8 by default
+  doors: [true, true, true], // Lastgig: three example apps
+  left: 61,            // Lastgig: gigabytes left on the meter
+  cargo: [true, true, true, true], // Boxcar: photos, videos, music, documents
+  wifi: true,          // Boxcar: whether the link between the two is up
   profile: 1           // VidSize: 0 Large, 1 Medium, 2 Small, 3 Target MB
 };
 

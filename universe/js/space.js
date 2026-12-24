@@ -1,8 +1,8 @@
 // The universe hub: where each world sits, the tour camera, and the space half of every flight.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { createUniverse } from './universe.js?v=80b98c5d03';
-import { ENV } from './path.js?v=80b98c5d03';
-import { ORDER, WIDE, TALL } from './map.js?v=80b98c5d03';
+import { createUniverse } from './universe.js?v=3d80ba93ce';
+import { ENV } from './path.js?v=3d80ba93ce';
+import { ORDER, WIDE, TALL } from './map.js?v=3d80ba93ce';
 
 // a is the top of the sky, b the horizon, n the clouds. A world's sky is the sky of its page.
 const hex = c => '#' + c.getHexString();
@@ -10,7 +10,8 @@ const near = (id, n, amt, stars) => ({ a: hex(ENV[id].top), b: hex(ENV[id].horiz
 const SKY = {
   hub: { a: '#02141d', b: '#0b4450', n: '#c2506b', amt: .85, stars: 1 },
   vortexmc: near('vortexmc', '#46c9b6', .6, .6), ledger: near('ledger', '#ffffff', .9, 0), cueform: near('cueform', '#7d97ff', .6, .6),
-  grabbit: near('grabbit', '#fff1f0', .8, 0), vidsize: near('vidsize', '#fff3c4', .8, 0)
+  grabbit: near('grabbit', '#fff1f0', .8, 0), vidsize: near('vidsize', '#fff3c4', .8, 0),
+  lastgig: near('lastgig', '#e08a72', .8, .5), boxcar: near('boxcar', '#ffffff', .9, 0)
 };
 const smooth = t => t * t * (3 - 2 * t), clamp = t => Math.min(1, Math.max(0, t));
 
@@ -38,7 +39,7 @@ export function createSpace(gl, hub) {
     o.q.slerpQuaternions(A.q, B.q, e); o.fov = A.fov + (B.fov - A.fov) * e + s * Math.min(24, far * 1.6); o.x = A.x + (B.x - A.x) * e; o.y = A.y + (B.y - A.y) * e; return o;
   }
   function touring() { // the pose and light the hub wants right now
-    const i = Math.min(4, Math.floor(hub.tour)), f = smooth(hub.tour - i), nm = j => j ? ORDER[j - 1] : 'hub';
+    const i = Math.min(ORDER.length - 1, Math.floor(hub.tour)), f = smooth(hub.tour - i), nm = j => j ? ORDER[j - 1] : 'hub';
     stop(g1, i); stop(g2, i + 1); blend(goal, g1, g2, f, i ? .3 : 0); mix(want, SK[nm(i)], SK[nm(i + 1)], f);
   }
   const TOUCH = 3.1; // how close to a world's centre a flight gets before the clouds close
@@ -87,7 +88,7 @@ export function createSpace(gl, hub) {
       U.sky.position.copy(cur.p); U.stars.position.copy(cur.p); U.hemi.groundColor.copy(live.f); U.rim.color.copy(live.f).lerp(white, .35);
       v.set(-6, 7, 6).applyQuaternion(cur.q); U.key.position.copy(cur.p).add(v); U.key.target.position.copy(cur.p); v.set(7, -3, -5).applyQuaternion(cur.q); U.rim.position.copy(cur.p).add(v); U.rim.target.position.copy(cur.p); U.key.target.updateMatrixWorld(); U.rim.target.updateMatrixWorld();
       const s = calm ? 1 : Math.min(1, dt * 5), at = Math.round(hub.tour);
-      for (let i = 0; i < 5; i++) {
+      for (let i = 0; i < ORDER.length; i++) {
         const n = ORDER[i], w = worlds[n]; w.hover += ((!leg && hub.hot === i ? 1 : 0) - w.hover) * s;
         // The world you are visiting stays; the others shrink away so nothing sits behind the words.
         const gone = focus ? (n === focus ? 0 : 1) : leg?.kind === 'hop' ? 0 : at > 0 && i !== at - 1 ? smooth(Math.max(0, 1 - Math.abs(hub.tour - at) / .42)) : 0;

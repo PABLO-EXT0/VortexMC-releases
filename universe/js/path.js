@@ -1,6 +1,6 @@
 // The shot list: where the camera stands for every section of every page.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { lerp } from './kit.js?v=80b98c5d03';
+import { lerp } from './kit.js?v=3d80ba93ce';
 
 // Each set has its own daylight. Text colours for the same names live in style.css.
 const env = (top, horizon, ground, sun, floor = 0, far = 120) => ({
@@ -11,7 +11,9 @@ export const ENV = {
   ledger:   env('#6fb4dc', '#f7e8cc', '#ecd3a6', '#fffaf0'),
   cueform:  env('#0b1560', '#2a44d8', '#1c2fa6', '#4a66f5', 0, 135),
   grabbit:  env('#e8709a', '#ffc4d2', '#f09cb6', '#fff1f0'),
-  vidsize:  env('#e08f0c', '#ffd462', '#e9a526', '#fff3c4', 0, 130)
+  vidsize:  env('#e08f0c', '#ffd462', '#e9a526', '#fff3c4', 0, 130),
+  lastgig:  env('#081a25', '#8a4f55', '#2a2430', '#ffd9a0', 0, 150),
+  boxcar:   env('#2a9fc4', '#c4edf3', '#7cc34a', '#fff6c8', 0, 130)
 };
 
 // shift: slides the picture sideways on wide screens so text never covers the subject. On phones the page
@@ -46,6 +48,19 @@ export const KEYS = {
   vsGuard: key('vidsize', [19, 6, 35], [0, 8.6, 0], { shift: -1, press: 1, wide: 1.2 }),
   vsQueue: key('vidsize', [9, 8, 46], [0, 7.6, 0], { shift: 1, press: 1 }),
   vsOriginal: key('vidsize', [-20, 9, 52], [-13, 8.6, 0], { press: 1, wide: 1.9 }),
+
+  lgHero: key('lastgig', [-9, 11, 52], [0, 9.5, 0], { shift: 1, wide: 1.15 }),
+  lgDoors: key('lastgig', [7, 9, 50], [0, 8.5, 4], { shift: -1, wide: 1.2 }),
+  lgSee: key('lastgig', [-4, 8, 37], [0, 6.6, 8], { shift: 1, wide: 1.15 }),
+  lgCheck: key('lastgig', [4, 8, 37], [0, 6.6, 8], { shift: -1, wide: 1.15 }),
+  lgRules: key('lastgig', [-5, 10, 44], [0, 9.2, 6], { shift: 1, wide: 1.1 }),
+  lgRest: key('lastgig', [7, 9, 41], [3, 7.6, 7], { shift: -1, wide: 1.15 }),
+
+  bxHero: key('boxcar', [-10, 20, 46], [0, 2.5, 0], { shift: 1, wide: 1.03 }),
+  bxLoad: key('boxcar', [11, 13, 45], [3.5, 2.5, 3], { shift: -1, wide: 1.1 }),
+  bxLink: key('boxcar', [-6, 19, 42], [1, 2.5, -3], { shift: 1, wide: 1.08 }),
+  bxDrop: key('boxcar', [9, 13, 42], [3.5, 2.5, 4], { shift: -1, wide: 1.1 }),
+  bxPair: key('boxcar', [-3, 13, 43], [0, 6, 0], { shift: 1, wide: 1.05 }),
 
   vmHero: key('vortexmc', [-8, 3, 66], [0, 4, 0], { shift: 1 }),
   vmHome: key('vortexmc', [0, 3, 12], [0, 2.2, -16], { wide: 1.45 }),

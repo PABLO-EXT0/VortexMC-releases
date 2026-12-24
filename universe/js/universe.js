@@ -1,4 +1,4 @@
-// The hub's five worlds, a sky that changes colour, and dust that streaks when you fly.
+// The hub's worlds, a sky that changes colour, and dust that streaks when you fly.
 // Each world is made of the same things as the film set you land on, in the same colours.
 export function createUniverse(T) {
   const scene = new T.Scene();
@@ -218,7 +218,47 @@ export function createUniverse(T) {
     } };
   }
 
-  const worlds = { vortexmc: vortex(), ledger: ledger(), cueform: cueform(), grabbit: grabbit(), vidsize: vidsize() };
+  // ---------- Lastgig: a house on its own small world, red dots leaving and teal ones staying
+  function lastgig() {
+    const g = new T.Group(); g.add(glow('#ff9d7e', 9, .34)); const body = new T.Group(); body.position.y = -.35; g.add(body);
+    const ball = new T.Mesh(new T.SphereGeometry(1.25, 48, 32), std('#7a5266', { roughness: .85 })); ball.position.y = -.55; body.add(ball);
+    const wall = new T.Mesh(new T.BoxGeometry(1.5, 1.05, 1.1), std('#fff0d2', { emissive: '#8a6a3a', emissiveIntensity: .25 })); wall.position.y = 1.05; body.add(wall);
+    const tri = new T.Shape([new T.Vector2(-1.05, 0), new T.Vector2(1.05, 0), new T.Vector2(0, .8)]);
+    const roof = new T.Mesh(new T.ExtrudeGeometry(tri, { depth: 1.3, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 2 }), std('#b5403f', { roughness: .5 })); roof.position.set(0, 1.575, -.65); body.add(roof);
+    const part = (w, h, x, y, m) => { const o = new T.Mesh(new T.BoxGeometry(w, h, .06), m); o.position.set(x, y, .57); body.add(o); };
+    part(.34, .64, 0, .86, std('#d8321f')); const win = std('#ffd166', { emissive: '#ffab2e', emissiveIntensity: .8 }); part(.3, .3, -.48, 1.16, win); part(.3, .3, .48, 1.16, win);
+    const chim = new T.Mesh(new T.BoxGeometry(.2, .55, .2), std('#7a3b2c')); chim.position.set(-.55, 2.05, 0); body.add(chim);
+    const orbit = (c, r, n, tilt, speed) => { const t = new T.Group(), m = new T.InstancedMesh(new T.SphereGeometry(.085, 12, 8), std(c, { emissive: c, emissiveIntensity: .55 }), n); m.frustumCulled = false; t.rotation.set(tilt[0], 0, tilt[1]); t.position.y = .3; t.add(m); g.add(t); return { m, r, n, speed }; };
+    const rings = [orbit('#ff5a44', 2.35, 26, [.34, -.3], .34), orbit('#35d3bd', 1.75, 12, [-.22, .28], -.5)];
+    return { g, spin(t) {
+      for (const o of rings) { for (let i = 0; i < o.n; i++) { const a = i / o.n * 2 * Math.PI + t * o.speed; o.m.setMatrixAt(i, M.compose(P.set(Math.cos(a) * o.r, 0, Math.sin(a) * o.r), Q.identity(), S.setScalar(.7 + .5 * ((i % 4) / 3)))); } o.m.instanceMatrix.needsUpdate = true; }
+      body.rotation.y = Math.sin(t * .35) * .5; g.userData.pitch = .1;
+    } };
+  }
+
+  // ---------- Boxcar: a green world with a toy train going round it
+  function boxcar() {
+    const g = new T.Group(); g.add(glow('#7fe0f2', 9, .36)); const tilt = new T.Group(); tilt.rotation.set(.46, 0, .22); g.add(tilt);
+    const ball = new T.Mesh(new T.SphereGeometry(1.35, 48, 32), std('#7cc34a', { roughness: .8 })); tilt.add(ball);
+    const tree = new T.ConeGeometry(.12, .34, 10), green = std('#2f7d4a', { roughness: .8 }), up = new T.Vector3(0, 1, 0);
+    for (let i = 0; i < 26; i++) { const d = fib(i, 26), o = new T.Mesh(tree, green); if (Math.abs(d.y) < .2) continue; o.position.copy(d).multiplyScalar(1.45); o.quaternion.setFromUnitVectors(up, d); ball.add(o); }
+    const R = 2.2;
+    for (const r of [R - .13, R + .13]) { const m = new T.Mesh(new T.TorusGeometry(r, .03, 8, 120), std('#e8f6f8', { roughness: .4 })); m.rotation.x = Math.PI / 2; tilt.add(m); }
+    const wheel = new T.CylinderGeometry(.11, .11, .48, 14); wheel.rotateX(Math.PI / 2);
+    const cars = ['#e4523b', '#f6b52c', '#f6b52c', '#f6b52c', '#f6b52c'].map((c, i) => {
+      const car = new T.Group(), add = (geo, col, x, y) => { const o = new T.Mesh(geo, std(col, { roughness: .45 })); o.position.set(x, y, 0); car.add(o); };
+      add(new T.BoxGeometry(.6, .28, .4), c, 0, .3);
+      if (i) add(new T.BoxGeometry(.34, .34, .3), ['#2a7391', '#6a48c9', '#ff7fb0', '#fff6e0'][i - 1], 0, .58);
+      else { add(new T.BoxGeometry(.24, .34, .42), '#2a7391', -.18, .6); add(new T.CylinderGeometry(.11, .07, .3, 12), '#18303a', .18, .58); }
+      add(wheel, '#18303a', -.18, .12); add(wheel, '#18303a', .18, .12); tilt.add(car); return car;
+    });
+    return { g, spin(t) {
+      cars.forEach((c, i) => { const a = t * .45 - i * .33; c.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); c.rotation.y = a; });
+      ball.rotation.y = t * .1;
+    } };
+  }
+
+  const worlds = { vortexmc: vortex(), ledger: ledger(), cueform: cueform(), grabbit: grabbit(), vidsize: vidsize(), lastgig: lastgig(), boxcar: boxcar() };
   for (const w of Object.values(worlds)) { w.at = new T.Group(); w.at.add(w.g); scene.add(w.at); w.hover = 0; w.scale = 1; }
 
   return { scene, camera, worlds, ntex, sky, stars, dust, skyU, starU, dustU, key, rim, hemi, rgb, ease };

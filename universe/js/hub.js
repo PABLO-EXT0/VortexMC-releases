@@ -1,5 +1,5 @@
 // The hub's own state and controls: scroll, swipe, arrow keys, buttons and dragging. Knows nothing about WebGL.
-import { ORDER, WIDE, TALL, SPAN } from './map.js?v=80b98c5d03';
+import { ORDER, WIDE, TALL, SPAN } from './map.js?v=3d80ba93ce';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -11,7 +11,7 @@ export function createHub({ wake, isCalm, has3D, zoomOut, hitTest, land, stacked
 
   const hub = { tour: 0, goal: 0, yaw: 0, pitch: 0, mx: 0, my: 0, hot: null, active: false, mount, step, place, reset, show, flat };
 
-  // tour: 0 is the whole map, 1 to 5 are the worlds in order.
+  // tour: 0 is the whole map, 1 to ORDER.length are the worlds in order.
   const jump = () => isCalm() || !has3D();
   const go = d => { hub.goal = clamp(Math.round(hub.goal) + d, 0, ORDER.length); if (jump()) hub.tour = hub.goal; show(); wake(); };
   // Home goes straight out to the whole map from wherever the tour is, never back through the worlds in between.
@@ -31,8 +31,8 @@ export function createHub({ wake, isCalm, has3D, zoomOut, hitTest, land, stacked
   function nudge(d) {
     clearTimeout(snap);
     if (jump()) { snap = setTimeout(() => go(Math.sign(d)), 60); return; }
-    hub.goal = clamp(hub.goal + d, 0, 5);
-    snap = setTimeout(() => { const base = Math.round(hub.tour), diff = hub.goal - base, near = Math.round(hub.goal); hub.goal = clamp(Math.abs(diff) > .12 ? (diff > 0 ? Math.max(base + 1, near) : Math.min(base - 1, near)) : base, 0, 5); }, 150);
+    hub.goal = clamp(hub.goal + d, 0, ORDER.length);
+    snap = setTimeout(() => { const base = Math.round(hub.tour), diff = hub.goal - base, near = Math.round(hub.goal); hub.goal = clamp(Math.abs(diff) > .12 ? (diff > 0 ? Math.max(base + 1, near) : Math.min(base - 1, near)) : base, 0, ORDER.length); }, 150);
     wake();
   }
   function step(dt, calm) {
@@ -50,8 +50,8 @@ export function createHub({ wake, isCalm, has3D, zoomOut, hitTest, land, stacked
     shown = i; document.body.dataset.light = i < 0 ? 'hub' : ORDER[i];
     $$('#stop article').forEach((a, j) => { a.hidden = j !== i; }); $('#intro').hidden = i >= 0; stop.hidden = i < 0;
     dock.forEach((a, j) => i === j ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-    $('#prev').disabled = i < 0; $('#next').disabled = i === 4; $('#tomap').hidden = i < 0;
-    $('#where').textContent = i < 0 ? 'Tour' : `${i + 1} of 5`;
+    $('#prev').disabled = i < 0; $('#next').disabled = i === ORDER.length - 1; $('#tomap').hidden = i < 0;
+    $('#where').textContent = i < 0 ? 'Tour' : `${i + 1} of ${ORDER.length}`;
     if (!has3D()) flat();
   }
   function place(points) { if (hub.active) points.forEach(([x, y], i) => { marks[i].style.transform = `translate(-50%,0) translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; }); }
