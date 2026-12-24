@@ -1,6 +1,6 @@
 // The shot list: where the camera stands for every section of every page.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { lerp } from './kit.js?v=0b91721140';
+import { lerp } from './kit.js?v=41cd099125';
 
 // Each set has its own daylight. Text colours for the same names live in style.css.
 const env = (top, horizon, ground, sun, floor = 0, far = 120) => ({
@@ -9,9 +9,9 @@ const env = (top, horizon, ground, sun, floor = 0, far = 120) => ({
 export const ENV = {
   orbit:    env('#02171b', '#12585a', '#0b3f43', '#115053', -70, 190),
   vortexmc: env('#052f33', '#0f6f6c', '#0a5553', '#1f9a90', -42, 105),
-  ledger:   env('#6fb4dc', '#f7e8cc', '#ecd3a6', '#fffaf0'),
+  ledger:   env('#ff9a6a', '#ffd9c4', '#ffcdb2', '#fff1da'),
   cueform:  env('#0b1560', '#2a44d8', '#1c2fa6', '#4a66f5', 0, 135),
-  grabbit:  env('#e8709a', '#ffc4d2', '#f09cb6', '#fff1f0'),
+  grabbit:  env('#07071a', '#24245a', '#121233', '#34347a'),
   vidsize:  env('#061416', '#1c5250', '#0d2b2f', '#35756c', 0, 130),
   lastgig:  env('#081a25', '#8a4f55', '#2a2430', '#ffd9a0', 0, 150),
   boxcar:   env('#2a9fc4', '#c4edf3', '#7cc34a', '#fff6c8', 0, 130)
@@ -30,11 +30,11 @@ export const KEYS = {
   obWind: key('orbit', [0, 10, 52], [0, 9.5, 0], { shift: 1, wide: 1.12 }),
   obDevice: key('orbit', [-8, 11, 48], [0, 9, 0], { shift: -.95, wide: 1.44 }),
 
-  ldHero: key('ledger', [11, 6, 44], [0, 8, 0], { shift: 1, wide: 1.25 }),
-  ldAlarms: key('ledger', [-9, 6, 45], [.8, 7.6, 0], { shift: -1, wide: 1.25 }),
-  ldRoutine: key('ledger', [5, 6.5, 30], [-.6, 5.2, 3], { shift: 1, wide: 1.4 }),
-  ldBudget: key('ledger', [-8, 8, 27], [1, 5.2, 3], { shift: -1, wide: 1.35 }),
-  ldTimers: key('ledger', [8, 11, 42], [0, 15.2, -8], { shift: 1, wide: 1.2 }),
+  ldHero: key('ledger', [11, 7, 47], [0, 9.6, 0], { shift: 1, wide: 1.25 }),
+  ldAlarms: key('ledger', [-9, 7, 47], [.6, 9.6, 0], { shift: -1, wide: 1.25 }),
+  ldRoutine: key('ledger', [5, 9, 44], [0, 9.6, 0], { shift: 1, wide: 1.3 }),
+  ldBudget: key('ledger', [-8, 10, 44], [0, 9.6, 0], { shift: -1, wide: 1.3 }),
+  ldTimers: key('ledger', [8, 10, 46], [0, 9.6, 0], { shift: 1, wide: 1.25 }),
 
   cfHero: key('cueform', [2, 9, 52], [0, 7, 0], { shift: 1 }),
   cfHome: key('cueform', [6, 9, 6], [0, 13, -34], { shift: -1, wide: 1.25 }),

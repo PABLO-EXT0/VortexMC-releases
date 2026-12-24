@@ -2,14 +2,14 @@
 // apps circle it on living planets, and the new versions wait as parcels on a small moon until you wind it up.
 // The wind-up follows the app's own (ui/scene/windup.js). Nothing here makes a sound.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { createWorlds } from './planets.js?v=0b91721140';
-import { controls } from './sets.js?v=0b91721140';
-import { mat, solid, clamp, lerp, approach, rng } from './kit.js?v=0b91721140';
+import { createWorlds } from './planets.js?v=41cd099125';
+import { controls } from './sets.js?v=41cd099125';
+import { mat, solid, clamp, lerp, approach, rng } from './kit.js?v=41cd099125';
 
 const TAU = Math.PI * 2, v3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const smooth = k => k * k * (3 - 2 * k), out3 = k => 1 - (1 - k) ** 3, in2 = k => k * k;
 // id, name, colour, on a PC, on a phone
-const APPS = [['vortexmc', 'VortexMC', '#f7a830', 1, 0], ['ledger', 'Ledger', '#ff7a3d', 0, 1], ['cueform', 'Cueform', '#8593ff', 1, 1], ['grabbit', 'Grabbit', '#ff4d8f', 1, 1],
+const APPS = [['vortexmc', 'VortexMC', '#f7a830', 1, 0], ['ledger', 'Ledger', '#ff7a3d', 0, 1], ['cueform', 'Cueform', '#8593ff', 1, 1], ['grabbit', 'Grabbit', '#7f97ff', 1, 1],
   ['vidsize', 'VidSize', '#ffc845', 1, 1], ['lastgig', 'Lastgig', '#e8503f', 1, 1], ['boxcar', 'Boxcar', '#36b8d4', 1, 1]];
 const CENTRE = v3(0, 9, 0);
 
