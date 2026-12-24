@@ -1,9 +1,9 @@
 // Orbit is the sun in the middle of the map; the other worlds circle it. ORDER is the order of the tour and the dock.
-export const ORDER = ['orbit', 'vortexmc', 'ledger', 'cueform', 'grabbit', 'vidsize', 'lastgig', 'boxcar', 'sleeve'];
+export const ORDER = ['orbit', 'vortexmc', 'ledger', 'cueform', 'grabbit', 'vidsize', 'lastgig', 'boxcar'];
 export const RING = ORDER.slice(1);
 // R is each world's radius in the 3D map. SPAN is the width of its picture in the same units.
-export const R = { orbit: 3.2, vortexmc: 2.3, ledger: 2.3, cueform: 2.3, grabbit: 2.3, vidsize: 2.85, lastgig: 2.3, boxcar: 2.3, sleeve: 2.55 };
-export const SPAN = { orbit: 9.4, vortexmc: 8.6, ledger: 6.1, cueform: 5.6, grabbit: 6.1, vidsize: 5.2, lastgig: 5.6, boxcar: 6.4, sleeve: 6.4 };
+export const R = { orbit: 3.2, vortexmc: 2.3, ledger: 2.3, cueform: 2.3, grabbit: 2.3, vidsize: 2.85, lastgig: 2.3, boxcar: 2.3 };
+export const SPAN = { orbit: 9.4, vortexmc: 8.6, ledger: 6.1, cueform: 5.6, grabbit: 6.1, vidsize: 5.2, lastgig: 5.6, boxcar: 6.4 };
 // How far under its centre each label hangs, in radii: more for the worlds with rings or debris.
 export const UNDER = { vortexmc: 1.24, ledger: 1.2 };
 
@@ -28,7 +28,7 @@ export function ringOf(W, H, stacked, intro) {
   // The sun leaves room for the label of the world above it.
   return { cx, cy: top + r * 1.1 + ry, rx, ry, r, sun: clamp(Math.min(rx - r * 1.2 - 20, ry - r * 1.24 - label - 4), 28, r * 1.75) };
 }
-// Where ring world i (0 to 7) is after the ring has turned by turn. near is -1 at the far side and 1 at the front.
+// Where ring world i (0 to 6) is after the ring has turned by turn. near is -1 at the far side and 1 at the front.
 export function ringAt(g, i, turn) {
   const a = turn + i / RING.length * Math.PI * 2 - Math.PI / 2 + .22, near = Math.sin(a);
   return { x: g.cx + Math.cos(a) * g.rx, y: g.cy + near * g.ry, near, r: g.r * (1 + near * .1) };

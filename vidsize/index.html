@@ -1,152 +1,140 @@
 <!doctype html>
-<html lang="en" data-build="09811e828a">
+<html lang="en" data-build="22a1546b91">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VidSize: make videos smaller, keep the original</title>
 <meta name="description" content="VidSize is a free, open source video compressor for Windows, Linux and Android. It reads each clip first, guards its quality and leaves the original file alone.">
 <link rel="canonical" href="https://vortexmc.space/vidsize/">
-<meta name="theme-color" content="#0d2b2f">
+<meta name="theme-color" content="#d4f1eb">
 <link rel="icon" href="/vidsize/img/icon-tide.png" type="image/png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Apps by Pablo">
 <meta property="og:title" content="VidSize: make videos smaller, keep the original">
 <meta property="og:description" content="A video compressor that looks at each clip before it touches it. Windows, Linux and Android.">
 <meta property="og:url" content="https://vortexmc.space/vidsize/">
-<meta property="og:image" content="https://vortexmc.space/vidsize/og.jpg">
+<meta property="og:image" content="https://vortexmc.space/swarm/og/vidsize.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"VidSize","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, Linux, Android","description":"A video compressor that probes each clip, guards its quality and never overwrites the original by default.","url":"https://vortexmc.space/vidsize/","image":"https://vortexmc.space/vidsize/og.jpg","downloadUrl":"https://github.com/PABLO-EXT0/VidSize/releases/latest","license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Person","name":"Pablo"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
-<link rel="preload" href="/universe/fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/universe/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/universe/css/style.css?v=09811e828a">
-<script>try{if(localStorage.getItem('vmc-motion')==='calm')document.documentElement.classList.add('calm')}catch(e){}</script>
-<script type="module" src="/universe/js/main.js?v=09811e828a"></script>
+<link rel="preload" href="/swarm/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/swarm/css/style.css?v=22a1546b91">
+<script>
+// Pages wear the class "swarm" when the swarm can run. ?stills shows the site without it, ?3d keeps it on a slow computer.
+(function(d,q){try{if((localStorage.getItem('vmc-motion')||(matchMedia('(prefers-reduced-motion:reduce)').matches?'calm':''))==='calm')d.classList.add('calm')}catch(e){}
+if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','1svh')&&CSS.supports('color','color-mix(in srgb,red,red)'))d.classList.add('swarm')})(document.documentElement,location.search)
+</script>
+<script type="module" src="/swarm/js/main.js?v=22a1546b91" onerror="document.documentElement.classList.remove('swarm')"></script>
 </head>
-<body class="on-page" data-page="vidsize" data-light="vidsize">
+<body data-app="vidsize">
 <a class="skip" href="#content">Skip to the text</a>
-
-<div id="flat" aria-hidden="true">
-  <img src="/universe/img/world-orbit.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-ledger.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-cueform.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-sleeve.webp" alt="" width="480" height="480"></div>
-<div id="stage" aria-hidden="true"><picture><source id="still-tall" media="(max-aspect-ratio:8/10),(max-width:1000px) and (min-height:521px) and (max-aspect-ratio:12/10)" srcset="/universe/stills/vidsize-hero-tall.jpg"><img id="still" src="/universe/stills/vidsize-hero-wide.jpg" alt=""></picture><canvas id="view"></canvas></div>
-<div class="bars" aria-hidden="true"><i></i><i></i></div>
-
-<header id="top">
-  <a class="brand" href="/"><span class="home">Pablo</span><span class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All worlds</span></a>
-  <a id="get" href="/vidsize/#download" aria-label="Download VidSize">Download</a>
-  <button type="button" id="motion" aria-pressed="true">Motion on</button>
+<canvas id="swarm" aria-hidden="true"></canvas><i id="probe" aria-hidden="true"></i>
+<header id="top" class="first">
+  <a class="brand" href="/">Pablo's apps</a>
+  <a class="btn" id="get" href="/vidsize/#download">Download</a>
+  <a class="btn line" id="all" href="/">All apps</a>
 </header>
 
 <main id="content" tabindex="-1">
-<article class="page" id="vidsize" data-repo="PABLO-EXT0/VidSize">
-  <section id="hero" data-section="vidsize-hero" class="shot" data-key="vsHero">
+<article data-repo="PABLO-EXT0/VidSize">
+  <section class="step" data-step="picture">
+    <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/vidsize-t1.webp" width="562" height="1215"><img src="/swarm/img/vidsize-1.webp" width="1280" height="800" alt="VidSize screenshot: Pull the water to the size you want"></picture></div>
     <div class="copy">
-      <h1 tabindex="-1">VidSize</h1>
-      <p class="big">Makes videos smaller and leaves the original alone.</p>
-      <p>A video compressor for Windows, Linux and Android. The video is water in a tank: pull the waterline to the size you want.</p>
-      <p class="go"><a class="btn" data-hero href="#download">Download</a><a class="btn line" href="https://github.com/PABLO-EXT0/VidSize">Source code</a></p>
+      <h1 class="name">VidSize</h1>
+      <p class="lead fd" style="--i:2">Pull the waterline to the size you want. The original stays as it is.</p>
+      <p class="go fd" style="--i:4"><a class="btn" data-hero href="#download">Download</a><a class="btn line" href="https://github.com/PABLO-EXT0/VidSize">Source code</a></p>
     </div>
   </section>
-  <section id="probe" data-section="vidsize-probe" class="shot right" data-key="vsProbe">
-    <div class="copy">
-      <h2>It reads the clip first</h2>
-      <p>Before encoding, VidSize probes the file, so the plan fits the video you actually have.</p>
-      <ul class="tags"><li>Codec</li><li>Bitrate</li><li>Resolution</li><li>Frame rate</li><li>10-bit and HDR</li><li>Audio codec</li><li>Duration</li></ul>
-    </div>
+  <section class="step" data-step="picture">
+    <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/vidsize-1.webp" width="1280" height="800"><img src="/swarm/img/vidsize-t1.webp" width="562" height="1215" alt="VidSize screenshot: The same tank on a phone" loading="lazy"></picture></div>
+    <div class="copy"><h2 class="onwide">The same tank on a phone</h2><h2 class="ontall">The same tank on a computer</h2></div>
   </section>
-  <section id="profiles" data-section="vidsize-profiles" class="shot" data-key="vsProfiles">
-    <div class="copy">
-      <h2>Choose how low the water goes</h2>
-      <fieldset class="pick" data-control="profile"><legend>Profile</legend></fieldset>
-      <p id="profile-text" aria-live="polite">Large, Medium, Small, or an exact size in MB. Medium is the default.</p>
-      <p class="small">The tank is an illustration. How much a real video shrinks depends on the clip.</p>
-    </div>
+  <section class="step" data-step="picture">
+    <div class="frame"><img src="/swarm/img/vidsize-t2.webp" width="562" height="1215" alt="VidSize screenshot: Set it once for every new video" loading="lazy"></div>
+    <div class="copy"><h2>Set it once for every new video</h2></div>
   </section>
-  <section id="guard" data-section="vidsize-guard" class="shot right" data-key="vsGuard">
-    <div class="copy">
-      <h2>The red line</h2>
-      <p>Smart Quality Guard keeps a minimum number of bits for every pixel, and draws that safe limit across the tank. VidSize tells you where each clip stands.</p>
-      <dl class="rows">
-        <div><dt>Looks right at this size</dt><dd>The picture keeps enough detail</dd></div>
-        <div><dt>Too small to stay 4K</dt><dd>A 4K clip that would turn blocky, so go down to 1080p</dd></div>
-        <div><dt>Too small for this clip</dt><dd>Below the limit it turns blocky, so go up to it or trim</dd></div>
-        <div><dt>Leave this one alone</dt><dd>Already squeezed, so there is little to gain</dd></div>
-      </dl>
-    </div>
-  </section>
-  <section id="queue" data-section="vidsize-queue" class="shot" data-key="vsQueue">
-    <div class="copy">
-      <h2>Drop in a pile of clips</h2>
-      <p>Each one is a glass along the bottom of the tank. Shrink them all or pause them all at once. Finished videos stand on the Shelf, with the space you got back.</p>
-      <figure class="app">
-        <img src="/vidsize/img/tide.webp" width="1600" height="1000" loading="lazy" alt="Screenshot: VidSize shows a 4K clip as water in a tank. The new size, 527 MB, floats at the waterline just above the red safe limit, and five small glasses along the bottom hold the videos in the queue.">
-        <figcaption>The videos are made-up samples, and the sizes are the app's estimates for them.</figcaption>
-      </figure>
-    </div>
-  </section>
-  <section id="original" data-section="vidsize-original" class="shot low" data-key="vsOriginal">
-    <div class="copy">
-      <h2>Your original stays put</h2>
-      <p>The result is a new file next to the source, such as <code>clip_vidsize_medium.mp4</code>. The original is deleted only if you ask for it, and only after the new file is done.</p>
+  <section class="step" data-step="why">
+    <div class="frame"><img src="/swarm/img/vidsize-planet.webp" width="480" height="480" alt="" loading="lazy"></div>
+    <div class="copy why">
+      <ul>
+        <li><h2>Safe limit</h2><p class="fd" style="--i:1">A red line shows where quality would suffer.</p></li>
+        <li><h2>Many at once</h2><p class="fd" style="--i:2">Drop in a pile of clips and shrink them all.</p></li>
+        <li><h2>Original kept</h2><p class="fd" style="--i:3">You get a new file next to the old one.</p></li>
+      </ul>
     </div>
   </section>
 
-  <div class="sheet vidsize-sheet">
-    <section>
-      <h2>Under the hood</h2>
-      <dl class="facts">
-        <div><dt>Opens</dt><dd>MKV, MOV, MP4, WebM, AVI, M4V and TS</dd></div>
-        <div><dt>Saves</dt><dd>MP4 in H.265 by default, or H.264 for older devices, or AV1</dd></div>
-        <div><dt>Audio</dt><dd>Keep it, compress it to 128 kbps, or mute it</dd></div>
-        <div><dt>Compare</dt><dd>See the same moment before and after, with a line you drag across</dd></div>
-        <div><dt>Trim</dt><dd>Set a start and an end, and encode only that part</dd></div>
-        <div><dt>Colour</dt><dd>10-bit video stays 10-bit in H.265 and AV1</dd></div>
-        <div><dt>Hardware</dt><dd>Finds NVENC, VAAPI, QSV or AMF and falls back to the CPU. Android uses the phone's own encoder</dd></div>
-        <div><dt>Updates</dt><dd>Signed with Ed25519 and checked before they install</dd></div>
-        <div><dt>Licence</dt><dd>Open source under GPL-3.0</dd></div>
-      </dl>
-    </section>
+  <div class="sheet">
     <section id="download">
-      <h2>Get VidSize</h2>
-      <div class="get">
-        <a data-asset="^VidSize_.*x64-setup\.exe$" data-os="win" href="https://github.com/PABLO-EXT0/VidSize/releases/latest"><b>Windows</b><span>Installer, 64-bit<small></small></span></a>
-        <a data-asset="^VidSize_.*\.AppImage$" data-os="linux" href="https://github.com/PABLO-EXT0/VidSize/releases/latest"><b>AppImage</b><span>Linux, x86_64<small></small></span></a>
-        <a data-asset="^VidSize_.*\.deb$" data-os="linux-deb" href="https://github.com/PABLO-EXT0/VidSize/releases/latest"><b>Linux .deb</b><span>Debian and Ubuntu, x86_64<small></small></span></a>
-        <a data-asset="^VidSize-.*android-arm64\.apk$" data-os="android" href="https://github.com/PABLO-EXT0/VidSize/releases/latest"><b>Android</b><span>APK, 64-bit ARM<small></small></span></a>
-      </div>
-      <p>There is no macOS version. <a href="https://github.com/PABLO-EXT0/VidSize/releases">All releases</a></p>
+<h2>Get VidSize</h2>
+<div class="get">
+<a data-asset="^VidSize_.*x64-setup\.exe$" data-os="win" href="https://github.com/PABLO-EXT0/VidSize/releases/latest"><b>Windows</b><span>Installer, 64-bit<small></small></span></a>
+<a data-asset="^VidSize_.*\.AppImage$" data-os="linux" href="https://github.com/PABLO-EXT0/VidSize/releases/latest"><b>AppImage</b><span>Linux, x86_64<small></small></span></a>
+<a data-asset="^VidSize_.*\.deb$" data-os="linux-deb" href="https://github.com/PABLO-EXT0/VidSize/releases/latest"><b>Linux .deb</b><span>Debian and Ubuntu, x86_64<small></small></span></a>
+<a data-asset="^VidSize-.*android-arm64\.apk$" data-os="android" href="https://github.com/PABLO-EXT0/VidSize/releases/latest"><b>Android</b><span>APK, 64-bit ARM<small></small></span></a>
+</div>
+<p>There is no macOS version. <a href="https://github.com/PABLO-EXT0/VidSize/releases">All releases</a></p>
+</section>
+    <section>
+      <p class="big">VidSize makes videos smaller and leaves the original alone. A video compressor for Windows, Linux and Android: the video is water in a tank, and you pull the waterline to the size you want.</p>
     </section>
-    <footer>
-      <h2>Fly on</h2>
-      <nav class="next" aria-label="Other apps"><a href="/orbit/"><img src="/universe/img/world-orbit.webp" alt="" width="480" height="480" loading="lazy">Orbit</a><a href="/vortexmc/"><img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480" loading="lazy">VortexMC</a><a href="/ledger/"><img src="/universe/img/world-ledger.webp" alt="" width="480" height="480" loading="lazy">Ledger</a><a href="/cueform/"><img src="/universe/img/world-cueform.webp" alt="" width="480" height="480" loading="lazy">Cueform</a><a href="/grabbit/"><img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480" loading="lazy">Grabbit</a><a href="/lastgig/"><img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480" loading="lazy">Lastgig</a><a href="/boxcar/"><img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480" loading="lazy">Boxcar</a><a href="/sleeve/"><img src="/universe/img/world-sleeve.webp" alt="" width="480" height="480" loading="lazy">Sleeve</a></nav>
-      <p><a class="btn" href="/">Back to the universe</a></p>
+    <section class="topics">
+      <div id="probe">
+<h2>It reads the clip first</h2>
+<p>Before encoding, VidSize probes the file, so the plan fits the video you actually have.</p>
+<ul class="tags"><li>Codec</li><li>Bitrate</li><li>Resolution</li><li>Frame rate</li><li>10-bit and HDR</li><li>Audio codec</li><li>Duration</li></ul>
+      </div>
+      <div id="profiles">
+<h2>Choose how low the water goes</h2>
+<p>Large, Medium, Small, or an exact size in MB. Medium is the default.</p>
+<p class="small">How much a real video shrinks depends on the clip.</p>
+      </div>
+      <div id="guard">
+<h2>The red line</h2>
+<p>Smart Quality Guard keeps a minimum number of bits for every pixel, and draws that safe limit across the tank. VidSize tells you where each clip stands.</p>
+<dl class="rows">
+<div><dt>Looks right at this size</dt><dd>The picture keeps enough detail</dd></div>
+<div><dt>Too small to stay 4K</dt><dd>A 4K clip that would turn blocky, so go down to 1080p</dd></div>
+<div><dt>Too small for this clip</dt><dd>Below the limit it turns blocky, so go up to it or trim</dd></div>
+<div><dt>Leave this one alone</dt><dd>Already squeezed, so there is little to gain</dd></div>
+</dl>
+      </div>
+      <div id="queue">
+<h2>Drop in a pile of clips</h2>
+<p>Each one is a glass along the bottom of the tank. Shrink them all or pause them all at once. Finished videos stand on the Shelf, with the space you got back.</p>
+      </div>
+      <div id="original">
+<h2>Your original stays put</h2>
+<p>The result is a new file next to the source, such as <code>clip_vidsize_medium.mp4</code>. The original is deleted only if you ask for it, and only after the new file is done.</p>
+      </div>
+    </section>
+    <section>
+<h2>Under the hood</h2>
+<dl class="facts">
+<div><dt>Opens</dt><dd>MKV, MOV, MP4, WebM, AVI, M4V and TS</dd></div>
+<div><dt>Saves</dt><dd>MP4 in H.265 by default, or H.264 for older devices, or AV1</dd></div>
+<div><dt>Audio</dt><dd>Keep it, compress it to 128 kbps, or mute it</dd></div>
+<div><dt>Compare</dt><dd>See the same moment before and after, with a line you drag across</dd></div>
+<div><dt>Trim</dt><dd>Set a start and an end, and encode only that part</dd></div>
+<div><dt>Colour</dt><dd>10-bit video stays 10-bit in H.265 and AV1</dd></div>
+<div><dt>Hardware</dt><dd>Finds NVENC, VAAPI, QSV or AMF and falls back to the CPU. Android uses the phone's own encoder</dd></div>
+<div><dt>Updates</dt><dd>Signed with Ed25519 and checked before they install</dd></div>
+<div><dt>Licence</dt><dd>Open source under GPL-3.0</dd></div>
+</dl>
+</section>
+    <footer class="end">
+      <!-- list:end -->
+      <p class="to">Next</p>
+      <a class="next name" href="/lastgig/" data-app="lastgig">Lastgig</a>
+      <nav aria-label="All apps"><a href="/orbit/">Orbit</a><a href="/vortexmc/">VortexMC</a><a href="/ledger/">Ledger</a><a href="/cueform/">Cueform</a><a href="/grabbit/">Grabbit</a><a href="/vidsize/" aria-current="page">VidSize</a><a href="/lastgig/">Lastgig</a><a href="/boxcar/">Boxcar</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
+      <!-- /list -->
+      <p class="small">The videos in the pictures are made-up samples, and the sizes are the app's estimates for them.</p>
     </footer>
   </div>
 </article>
 </main>
-
-<nav id="dock" aria-label="Apps">
-  <a href="/orbit/" data-app="orbit"><img src="/universe/img/world-orbit.webp" alt="" width="480" height="480"><span><b>Orbit</b><small>Installs and updates the apps</small></span></a>
-  <a href="/vortexmc/" data-app="vortexmc"><img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480"><span><b>VortexMC</b><small>Minecraft launcher</small></span></a>
-  <a href="/ledger/" data-app="ledger"><img src="/universe/img/world-ledger.webp" alt="" width="480" height="480"><span><b>Ledger</b><small>Alarms, routines, budget, timers</small></span></a>
-  <a href="/cueform/" data-app="cueform"><img src="/universe/img/world-cueform.webp" alt="" width="480" height="480"><span><b>Cueform</b><small>Plugin-based music player</small></span></a>
-  <a href="/grabbit/" data-app="grabbit"><img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480"><span><b>Grabbit</b><small>Video and playlist downloader</small></span></a>
-  <a href="/vidsize/" data-app="vidsize" aria-current="page"><img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480"><span><b>VidSize</b><small>Video compressor</small></span></a>
-  <a href="/lastgig/" data-app="lastgig"><img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480"><span><b>Lastgig</b><small>Internet quota watcher</small></span></a>
-  <a href="/boxcar/" data-app="boxcar"><img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480"><span><b>Boxcar</b><small>Files between PC and phone</small></span></a>
-  <a href="/sleeve/" data-app="sleeve"><img src="/universe/img/world-sleeve.webp" alt="" width="480" height="480"><span><b>Sleeve</b><small>Photo and video albums</small></span></a>
-  <i id="playhead" aria-hidden="true"></i>
-</nav>
 </body>
 </html>

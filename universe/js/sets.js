@@ -1,7 +1,7 @@
-// The film sets, one per app (Lastgig and Boxcar are in homes.js, Sleeve in deckset.js). Each returns { group, update }.
+// The film sets, one per app (Lastgig and Boxcar are in homes.js). Each returns { group, update }.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { gelText, inkTexture, ribbon, HOURS, INKS } from './newworlds.js?v=09811e828a';
-import { GOLD, BLACK, BONE, mat, slabGeo, solid, screen, iconSlab, clamp, smooth, lerp, approach, rng } from './kit.js?v=09811e828a';
+import { gelText, inkTexture, ribbon, HOURS, INKS } from './newworlds.js?v=41cd099125';
+import { GOLD, BLACK, BONE, mat, slabGeo, solid, screen, iconSlab, clamp, smooth, lerp, approach, rng } from './kit.js?v=41cd099125';
 
 // What the page controls change. Values are the real choices in each app.
 export const controls = {
@@ -18,9 +18,6 @@ export const controls = {
   wind: 0,             // Orbit: how often Wind it up has been pressed
   poke: { id: '', n: 0 }, // Orbit: the planet last asked for its trick
   phone: false,        // Orbit: looked at from the phone, not the PC
-  cards: 0,            // Sleeve: which set of card colours
-  edited: true,        // Sleeve: the edited copy, or back to the original
-  unlocked: false,     // Sleeve: whether the locked album is open
   profile: 1           // VidSize: 0 Large, 1 Medium, 2 Small, 3 Exact size
 };
 

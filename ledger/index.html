@@ -1,165 +1,153 @@
 <!doctype html>
-<html lang="en" data-build="09811e828a">
+<html lang="en" data-build="22a1546b91">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ledger: alarms, routine, budget and timer for Android</title>
 <meta name="description" content="Ledger is a small Android app by Pablo: group alarms with one switch per day, a daily routine, a budget with monthly limits, and timers. No account, no ads, your data stays on the phone. The internet is used only for app updates.">
 <link rel="canonical" href="https://vortexmc.space/ledger/">
-<meta name="theme-color" content="#6fb4dc">
+<meta name="theme-color" content="#ffe6d8">
 <link rel="icon" href="/ledger/img/icon-jelly.png" type="image/png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Apps by Pablo">
 <meta property="og:title" content="Ledger: alarms, routine, budget and timer for Android">
 <meta property="og:description" content="Group alarms, a daily routine, a budget and timers in one small Android app. No account, no ads, your data stays on the phone. The internet is used only for app updates.">
 <meta property="og:url" content="https://vortexmc.space/ledger/">
-<meta property="og:image" content="https://vortexmc.space/ledger/og.jpg">
+<meta property="og:image" content="https://vortexmc.space/swarm/og/ledger.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ledger","applicationCategory":"LifestyleApplication","operatingSystem":"Android 8.0 or newer","description":"Group alarms, a daily routine, a budget and timers in one Android app. No account, no ads, your data stays on the phone. The internet is used only for app updates.","url":"https://vortexmc.space/ledger/","image":"https://vortexmc.space/ledger/og.jpg","author":{"@type":"Person","name":"Pablo"}}
 </script>
-<link rel="preload" href="/universe/fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/universe/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/universe/css/style.css?v=09811e828a">
-<script>try{if(localStorage.getItem('vmc-motion')==='calm')document.documentElement.classList.add('calm')}catch(e){}</script>
-<script type="module" src="/universe/js/main.js?v=09811e828a"></script>
+<link rel="preload" href="/swarm/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/swarm/css/style.css?v=22a1546b91">
+<script>
+// Pages wear the class "swarm" when the swarm can run. ?stills shows the site without it, ?3d keeps it on a slow computer.
+(function(d,q){try{if((localStorage.getItem('vmc-motion')||(matchMedia('(prefers-reduced-motion:reduce)').matches?'calm':''))==='calm')d.classList.add('calm')}catch(e){}
+if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','1svh')&&CSS.supports('color','color-mix(in srgb,red,red)'))d.classList.add('swarm')})(document.documentElement,location.search)
+</script>
+<script type="module" src="/swarm/js/main.js?v=22a1546b91" onerror="document.documentElement.classList.remove('swarm')"></script>
 </head>
-<body class="on-page" data-page="ledger" data-light="ledger">
+<body data-app="ledger">
 <a class="skip" href="#content">Skip to the text</a>
-
-<div id="flat" aria-hidden="true">
-  <img src="/universe/img/world-orbit.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-ledger.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-cueform.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-sleeve.webp" alt="" width="480" height="480"></div>
-<div id="stage" aria-hidden="true"><picture><source id="still-tall" media="(max-aspect-ratio:8/10),(max-width:1000px) and (min-height:521px) and (max-aspect-ratio:12/10)" srcset="/universe/stills/ledger-hero-tall.jpg"><img id="still" src="/universe/stills/ledger-hero-wide.jpg" alt=""></picture><canvas id="view"></canvas></div>
-<div class="bars" aria-hidden="true"><i></i><i></i></div>
-
-<header id="top">
-  <a class="brand" href="/"><span class="home">Pablo</span><span class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All worlds</span></a>
-  <a id="get" href="/ledger/#download" aria-label="Download Ledger">Download</a>
-  <button type="button" id="motion" aria-pressed="true">Motion on</button>
+<canvas id="swarm" aria-hidden="true"></canvas><i id="probe" aria-hidden="true"></i>
+<header id="top" class="first">
+  <a class="brand" href="/">Pablo's apps</a>
+  <a class="btn" id="get" href="/ledger/#download">Download</a>
+  <a class="btn line" id="all" href="/">All apps</a>
 </header>
 
 <main id="content" tabindex="-1">
-<article class="page" id="ledger" data-repo="PABLO-EXT0/ledger">
-  <section id="hero" data-section="ledger-hero" class="shot" data-key="ldHero">
+<article data-repo="PABLO-EXT0/ledger">
+  <section class="step" data-step="picture">
+    <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/ledger-t1.webp" width="560" height="1212"><img src="/swarm/img/ledger-1.webp" width="1280" height="800" alt="Ledger screenshot: What comes next"></picture></div>
     <div class="copy">
-      <h1 tabindex="-1">Ledger</h1>
-      <p class="big">Alarms, a daily routine, a budget and timers in one small app.</p>
-      <p>The numbers are soft gel you can poke, pull and swipe, and the colours change with the hour. No account and no ads. Your data stays on your phone, and the internet is used only for app updates.</p>
-      <p class="go"><a class="btn" data-hero href="#download">Download</a><a class="btn line" href="https://github.com/PABLO-EXT0/ledger">Source code</a></p>
-      <p class="small">Android 8.0 or newer. To stop a ringing alarm you hold its number until it melts.</p>
+      <h1 class="name">Ledger</h1>
+      <p class="lead fd" style="--i:2">Four daily things in one small Android app, with numbers made of soft gel.</p>
+      <p class="go fd" style="--i:4"><a class="btn" data-hero href="#download">Download</a><a class="btn line" href="https://github.com/PABLO-EXT0/ledger">Source code</a></p>
     </div>
   </section>
-  <section id="alarms" data-section="ledger-alarms" class="shot right" data-key="ldAlarms">
-    <div class="copy">
-      <h2>One switch for a whole day's alarms</h2>
-      <p class="sr">Screenshot: Ledger's Alarms screen in orange gel, with the next alarm, 7:20, a line of drops for the day's alarms and three groups switched on.</p>
-      <div class="pick"><button type="button" class="switch" role="switch" aria-checked="true"><i></i>Weekday mornings, 4 alarms</button></div>
-      <p>An alarm belongs to a group. One switch turns every alarm in that group on or off.</p>
-      <dl class="rows">
-        <div><dt>Days</dt><dd>Pick them per group, always active or inside a date range</dd></div>
-        <div><dt>After midnight</dt><dd>A 12:30 AM bedtime can still belong to the day it was set for</dd></div>
-        <div><dt>Exclusive days</dt><dd>Only the group you switched on last may ring</dd></div>
-        <div><dt>On time</dt><dd>Set as system alarm clocks and set again after a restart</dd></div>
-      </dl>
-    </div>
+  <section class="step" data-step="picture">
+    <div class="frame"><img src="/swarm/img/ledger-t2.webp" width="560" height="1212" alt="Ledger screenshot: Tick off the day" loading="lazy"></div>
+    <div class="copy"><h2>Tick off the day</h2></div>
   </section>
-  <section id="routine" data-section="ledger-routine" class="shot" data-key="ldRoutine">
-    <div class="copy">
-      <h2>Tick off the day. See the week.</h2>
-      <p class="sr">Screenshot: Ledger's Routine screen in pink gel, with 2/8 and the Morning, Shower and Night steps as gel shapes.</p>
-      <p>A checklist for medication, skincare and supplements, split into Morning, Shower and Night.</p>
-      <dl class="rows">
-        <div><dt>Stock</dt><dd>Days left for each product, with a warning 10 days before the last pack runs out</dd></div>
-        <div><dt>Shopping list</dt><dd>What runs out within 30 days, ready to share</dd></div>
-        <div><dt>History</dt><dd>A calendar with your current streak</dd></div>
-      </dl>
-    </div>
+  <section class="step" data-step="picture">
+    <div class="frame"><img src="/swarm/img/ledger-t3.webp" width="560" height="1212" alt="Ledger screenshot: What is free to spend" loading="lazy"></div>
+    <div class="copy"><h2>What is free to spend</h2></div>
   </section>
-  <section id="budget" data-section="ledger-budget" class="shot right" data-key="ldBudget">
-    <div class="copy">
-      <h2>Know what is free to spend</h2>
-      <p class="sr">Screenshot: Ledger's Money screen in green gel, with a balance of 6,220, the daily amount left, category limits and accounts.</p>
-      <p>Upcoming bills and routine restocks come off the balance before Ledger says what is free.</p>
-      <dl class="rows">
-        <div><dt>Accounts</dt><dd>Every account and the total, with investments counted on their own</dd></div>
-        <div><dt>Limits</dt><dd>One per category or one for everything, with what is left per day</dd></div>
-        <div><dt>Compare</dt><dd>This month so far against the same day last month</dd></div>
-      </dl>
-    </div>
+  <section class="step" data-step="picture">
+    <div class="frame"><img src="/swarm/img/ledger-t4.webp" width="560" height="1212" alt="Ledger screenshot: Timers that keep counting" loading="lazy"></div>
+    <div class="copy"><h2>Timers that keep counting</h2></div>
   </section>
-  <section id="timer" data-section="ledger-timers" class="shot" data-key="ldTimers">
-    <div class="copy">
-      <h2>Timers that keep counting</h2>
-      <p class="sr">Screenshot: Ledger's Timer screen at night in blue gel, with a running laundry timer and six quick starts.</p>
-      <fieldset class="pick" data-control="minutes"><legend>Quick start, in minutes</legend></fieldset>
-      <p>Six lengths in one tap, or any number of minutes you choose. Run several at once and name them. Add a minute, pause, resume or cancel.</p>
+  <section class="step" data-step="why">
+    <div class="frame"><img src="/swarm/img/ledger-planet.webp" width="480" height="480" alt="" loading="lazy"></div>
+    <div class="copy why">
+      <ul>
+        <li><h2>Group alarms</h2><p class="fd" style="--i:1">One switch for a whole day of alarms.</p></li>
+        <li><h2>Stays with you</h2><p class="fd" style="--i:2">No account and no ads. Your data stays on the phone.</p></li>
+        <li><h2>Hold to stop</h2><p class="fd" style="--i:3">Hold the ringing number until it melts.</p></li>
+      </ul>
     </div>
   </section>
 
-  <div class="sheet ledger-sheet">
-    <section id="download" class="split">
-      <div><h2>Get Ledger for Android</h2>
-      <p>Android 8.0 or newer. The app is an APK from the GitHub releases page.</p></div>
-      <div><div class="get">
-        <a data-asset="^Ledger-android\.apk$" data-os="android" href="https://github.com/PABLO-EXT0/ledger/releases/latest/download/Ledger-android.apk"><b>Android</b><span>Ledger-android.apk<small></small></span></a>
-      </div><p><a href="https://github.com/PABLO-EXT0/ledger/releases">Changelog</a></p></div>
+  <div class="sheet">
+    <section class="split" id="download">
+<div><h2>Get Ledger for Android</h2>
+<p>Android 8.0 or newer. The app is an APK from the GitHub releases page.</p></div>
+<div><div class="get">
+<a data-asset="^Ledger-android\.apk$" data-os="android" href="https://github.com/PABLO-EXT0/ledger/releases/latest/download/Ledger-android.apk"><b>Android</b><span>Ledger-android.apk<small></small></span></a>
+</div><p><a href="https://github.com/PABLO-EXT0/ledger/releases">Changelog</a></p></div>
+</section>
+    <section>
+      <p class="big">Alarms, a daily routine, a budget and timers in one small app. The numbers are soft gel you can poke, pull and swipe, and the colours change with the hour.</p>
+      <p>No account and no ads. Your data stays on your phone, and the internet is used only for app updates.</p>
     </section>
-    <section id="screen">
-      <h2>On screen</h2>
-      <div class="jelly-shots"><figure class="app"><img src="/ledger/img/jelly-home.webp" alt="Ledger screenshot: home: the next alarm, and the other three areas" width="780" height="1688" loading="lazy"><figcaption>Home: the next alarm, and the other three areas</figcaption></figure><figure class="app"><img src="/ledger/img/jelly-routine.webp" alt="Ledger screenshot: routine" width="780" height="1688" loading="lazy"><figcaption>Routine</figcaption></figure><figure class="app"><img src="/ledger/img/jelly-money.webp" alt="Ledger screenshot: money" width="780" height="1688" loading="lazy"><figcaption>Money</figcaption></figure><figure class="app"><img src="/ledger/img/jelly-night.webp" alt="Ledger screenshot: the same home at night" width="780" height="1688" loading="lazy"><figcaption>The same home at night</figcaption></figure></div>
-      <p class="small">Ledger 3.0's own pages, drawn in a desktop browser with made-up alarms, routine and money.</p>
+    <section class="topics">
+      <div id="alarms">
+<h2>One switch for a whole day's alarms</h2>
+<p>An alarm belongs to a group. One switch turns every alarm in that group on or off.</p>
+<dl class="rows">
+<div><dt>Days</dt><dd>Pick them per group, always active or inside a date range</dd></div>
+<div><dt>After midnight</dt><dd>A 12:30 AM bedtime can still belong to the day it was set for</dd></div>
+<div><dt>Exclusive days</dt><dd>Only the group you switched on last may ring</dd></div>
+<div><dt>On time</dt><dd>Set as system alarm clocks and set again after a restart</dd></div>
+</dl>
+      </div>
+      <div id="routine">
+<h2>Tick off the day. See the week.</h2>
+<p>A checklist for medication, skincare and supplements, split into Morning, Shower and Night.</p>
+<dl class="rows">
+<div><dt>Stock</dt><dd>Days left for each product, with a warning 10 days before the last pack runs out</dd></div>
+<div><dt>Shopping list</dt><dd>What runs out within 30 days, ready to share</dd></div>
+<div><dt>History</dt><dd>A calendar with your current streak</dd></div>
+</dl>
+      </div>
+      <div id="budget">
+<h2>Know what is free to spend</h2>
+<p>Upcoming bills and routine restocks come off the balance before Ledger says what is free.</p>
+<dl class="rows">
+<div><dt>Accounts</dt><dd>Every account and the total, with investments counted on their own</dd></div>
+<div><dt>Limits</dt><dd>One per category or one for everything, with what is left per day</dd></div>
+<div><dt>Compare</dt><dd>This month so far against the same day last month</dd></div>
+</dl>
+      </div>
+      <div id="timer">
+<h2>Timers that keep counting</h2>
+<p>Six lengths in one tap, or any number of minutes you choose. Run several at once and name them. Add a minute, pause, resume or cancel.</p>
+      </div>
     </section>
     <section>
-      <h2>Also in Ledger</h2>
-      <dl class="facts">
-        <div><dt>Reminders</dt><dd>One for each part of the routine, with an All done button on the notification. The routine day starts at 4 AM</dd></div>
-        <div><dt>Prices</dt><dd>What each product in your routine has cost over time</dd></div>
-        <div><dt>Quick entry</dt><dd>Repeat the last budget entry, or log a bill when it falls due</dd></div>
-      </dl>
-    </section>
+<h2>Also in Ledger</h2>
+<dl class="facts">
+<div><dt>Reminders</dt><dd>One for each part of the routine, with an All done button on the notification. The routine day starts at 4 AM</dd></div>
+<div><dt>Prices</dt><dd>What each product in your routine has cost over time</dd></div>
+<div><dt>Quick entry</dt><dd>Repeat the last budget entry, or log a bill when it falls due</dd></div>
+</dl>
+</section>
     <section>
-      <h2>Three steps to your first alarm</h2>
-      <dl class="facts">
-        <div><dt>Open the file</dt><dd>Tap the downloaded APK. Android asks to allow installs from your browser or file manager. Allow it for this one install</dd></div>
-        <div><dt>Set it up</dt><dd>In Settings, clear the reliability checklist: notifications, exact alarms, full-screen alarm and battery optimisation. Then ring a test alarm</dd></div>
-        <div><dt>Stay up to date</dt><dd>Install updates from Settings, Check for updates. Each one goes over the old version and keeps your data</dd></div>
-      </dl>
-    </section>
+<h2>Three steps to your first alarm</h2>
+<dl class="facts">
+<div><dt>Open the file</dt><dd>Tap the downloaded APK. Android asks to allow installs from your browser or file manager. Allow it for this one install</dd></div>
+<div><dt>Set it up</dt><dd>In Settings, clear the reliability checklist: notifications, exact alarms, full-screen alarm and battery optimisation. Then ring a test alarm</dd></div>
+<div><dt>Stay up to date</dt><dd>Install updates from Settings, Check for updates. Each one goes over the old version and keeps your data</dd></div>
+</dl>
+</section>
     <section class="narrow" id="faq"><h2>Before you install</h2>
-      <details><summary>Is it on iPhone or desktop?</summary><p>No. Ledger is Android only.</p></details>
-      <details><summary>My alarm did not ring</summary><p>Some phones, such as Oppo, Realme, Xiaomi and Vivo, stop background apps. Set battery use for Ledger to unrestricted, allow auto-start and lock it in the recent apps list. The Help screen has the steps for each brand. Also check the alarm volume, and do not force-stop the app: Android cancels its alarms until you open it again.</p></details>
-      <details><summary>Can I back up or move my data?</summary><p>Yes. Settings has Export backup, which saves groups, alarms, routine and budget to a file, and Import to bring it into another phone. Ledger can also make a daily automatic backup to a folder you pick.</p></details>
-      <details><summary>Which currency does the budget use?</summary><p>Egyptian pounds (EGP), or one of 13 others you pick in Settings, such as USD, EUR or SAR. Changing it changes the label and does not convert your amounts.</p></details></section>
-    <footer>
-      <h2>Fly on</h2>
-      <nav class="next" aria-label="Other apps"><a href="/orbit/"><img src="/universe/img/world-orbit.webp" alt="" width="480" height="480" loading="lazy">Orbit</a><a href="/vortexmc/"><img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480" loading="lazy">VortexMC</a><a href="/cueform/"><img src="/universe/img/world-cueform.webp" alt="" width="480" height="480" loading="lazy">Cueform</a><a href="/grabbit/"><img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480" loading="lazy">Grabbit</a><a href="/vidsize/"><img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480" loading="lazy">VidSize</a><a href="/lastgig/"><img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480" loading="lazy">Lastgig</a><a href="/boxcar/"><img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480" loading="lazy">Boxcar</a><a href="/sleeve/"><img src="/universe/img/world-sleeve.webp" alt="" width="480" height="480" loading="lazy">Sleeve</a></nav>
-      <p><a class="btn" href="/">Back to the universe</a></p>
+<details><summary>Is it on iPhone or desktop?</summary><p>No. Ledger is Android only.</p></details>
+<details><summary>My alarm did not ring</summary><p>Some phones, such as Oppo, Realme, Xiaomi and Vivo, stop background apps. Set battery use for Ledger to unrestricted, allow auto-start and lock it in the recent apps list. The Help screen has the steps for each brand. Also check the alarm volume, and do not force-stop the app: Android cancels its alarms until you open it again.</p></details>
+<details><summary>Can I back up or move my data?</summary><p>Yes. Settings has Export backup, which saves groups, alarms, routine and budget to a file, and Import to bring it into another phone. Ledger can also make a daily automatic backup to a folder you pick.</p></details>
+<details><summary>Which currency does the budget use?</summary><p>Egyptian pounds (EGP), or one of 13 others you pick in Settings, such as USD, EUR or SAR. Changing it changes the label and does not convert your amounts.</p></details></section>
+    <footer class="end">
+      <!-- list:end -->
+      <p class="to">Next</p>
+      <a class="next name" href="/cueform/" data-app="cueform">Cueform</a>
+      <nav aria-label="All apps"><a href="/orbit/">Orbit</a><a href="/vortexmc/">VortexMC</a><a href="/ledger/" aria-current="page">Ledger</a><a href="/cueform/">Cueform</a><a href="/grabbit/">Grabbit</a><a href="/vidsize/">VidSize</a><a href="/lastgig/">Lastgig</a><a href="/boxcar/">Boxcar</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
+      <!-- /list -->
+      <p class="small">The pictures show Ledger 3.0's own pages with made-up alarms, routine and money.</p>
     </footer>
   </div>
 </article>
 </main>
-
-<nav id="dock" aria-label="Apps">
-  <a href="/orbit/" data-app="orbit"><img src="/universe/img/world-orbit.webp" alt="" width="480" height="480"><span><b>Orbit</b><small>Installs and updates the apps</small></span></a>
-  <a href="/vortexmc/" data-app="vortexmc"><img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480"><span><b>VortexMC</b><small>Minecraft launcher</small></span></a>
-  <a href="/ledger/" data-app="ledger" aria-current="page"><img src="/universe/img/world-ledger.webp" alt="" width="480" height="480"><span><b>Ledger</b><small>Alarms, routines, budget, timers</small></span></a>
-  <a href="/cueform/" data-app="cueform"><img src="/universe/img/world-cueform.webp" alt="" width="480" height="480"><span><b>Cueform</b><small>Plugin-based music player</small></span></a>
-  <a href="/grabbit/" data-app="grabbit"><img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480"><span><b>Grabbit</b><small>Video and playlist downloader</small></span></a>
-  <a href="/vidsize/" data-app="vidsize"><img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480"><span><b>VidSize</b><small>Video compressor</small></span></a>
-  <a href="/lastgig/" data-app="lastgig"><img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480"><span><b>Lastgig</b><small>Internet quota watcher</small></span></a>
-  <a href="/boxcar/" data-app="boxcar"><img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480"><span><b>Boxcar</b><small>Files between PC and phone</small></span></a>
-  <a href="/sleeve/" data-app="sleeve"><img src="/universe/img/world-sleeve.webp" alt="" width="480" height="480"><span><b>Sleeve</b><small>Photo and video albums</small></span></a>
-  <i id="playhead" aria-hidden="true"></i>
-</nav>
 </body>
 </html>
