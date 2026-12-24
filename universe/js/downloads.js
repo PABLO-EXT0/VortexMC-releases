@@ -33,6 +33,9 @@ function hero(el) {
 
 export function wireDownloads(el) {
   const repo = el.dataset.repo; if (!repo) return;
+  // data-tag names a release once for the whole page: links made from data-file point into it until GitHub answers.
+  const tag = el.dataset.tag;
+  if (tag) for (const a of el.querySelectorAll('a[data-file]')) a.href = `https://github.com/${repo}/releases/download/${tag}/${a.dataset.file.replace('{v}', tag.replace(/^\D+/, ''))}`;
   hero(el);
   const key = 'gilt-dl:' + repo, kept = store.get(key);
   if (Array.isArray(kept?.rels)) { apply(el, kept.rels); if (Date.now() - kept.t < TTL) return; }

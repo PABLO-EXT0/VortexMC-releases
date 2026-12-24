@@ -2,16 +2,16 @@
 //
 // Every app has its own HTML file at its own address. A link to another world fetches that file and swaps
 // the text while the camera is inside the clouds. If anything goes wrong the link simply loads the page.
-import { ORDER, urlOf, appOf } from './map.js?v=2828d35957';
-import { createHub } from './hub.js?v=2828d35957';
-import { wireDownloads } from './downloads.js?v=2828d35957';
+import { ORDER, urlOf, appOf } from './map.js?v=d3480f2a0e';
+import { createHub } from './hub.js?v=d3480f2a0e';
+import { wireDownloads } from './downloads.js?v=d3480f2a0e';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const root = document.documentElement, body = document.body, content = $('#content');
 const query = new URLSearchParams(location.search);
 let stage = null, page = body.dataset.page || null, heading = page; // the page on screen, and the one we are flying to
 let stops = [], here = null, booted = false;
-let controls = { plugins: [true, true, true], alarms: true, connections: 8, doors: [true, true, true], left: 61, cargo: [true, true, true, true], wifi: true }, EQ = {};
+let controls = { plugins: [true, true, true], alarms: true, connections: 8, doors: [true, true, true], left: 61, cargo: [true, true, true, true], wifi: true, wind: 0, poke: { id: '', n: 0 }, phone: false }, EQ = {};
 // Stacked: picture on top, text below. Same rule as the stylesheet.
 const tall = matchMedia('(max-aspect-ratio:8/10),(max-width:1000px) and (min-height:521px) and (max-aspect-ratio:12/10)');
 const stacked = () => tall.matches;
@@ -191,7 +191,7 @@ function wire() { // everything on the page that can be pressed; runs once for e
   for (const s of $$('[role=switch]', el)) {
     // Which setting this switch is: one of a list (plugin, door, cargo), or a single one (the Wi-Fi link, the alarms).
     const d = s.dataset, list = ['plugin', 'door', 'cargo'].find(n => n in d);
-    const key = list ? +d[list] : 'link' in d ? 'wifi' : 'alarms';
+    const key = list ? +d[list] : 'link' in d ? 'wifi' : 'phone' in d ? 'phone' : 'alarms';
     // Looked up at each use: the film sets hand in their own controls object once the 3D has loaded.
     const bag = () => list ? controls[list === 'cargo' ? list : list + 's'] : controls;
     s.setAttribute('aria-checked', String(bag()[key]));
@@ -200,6 +200,9 @@ function wire() { // everything on the page that can be pressed; runs once for e
       bag()[key] = on; stage?.poke();
     });
   }
+  // Orbit: wind the toy up, or ask one planet for its trick.
+  for (const b of $$('[data-wind]', el)) b.addEventListener('click', () => { controls.wind++; stage?.poke(); });
+  for (const b of $$('[data-poke]', el)) b.addEventListener('click', () => { controls.poke = { id: b.dataset.poke, n: controls.poke.n + 1 }; stage?.poke(); });
   const left = $('#left', el), leftOut = $('#left-out', el);
   if (left && leftOut) { leftOut.value = left.value = controls.left; left.addEventListener('input', () => { controls.left = +left.value; leftOut.value = left.value; stage?.poke(); }); }
   const conns = $('#conns', el), out = $('#conns-out', el);
@@ -236,7 +239,7 @@ try {
   const test = document.createElement('canvas').getContext('webgl2');
   if (!test) throw new Error('no WebGL');
   test.getExtension('WEBGL_lose_context')?.loseContext();
-  const [{ createStage }, sets] = await Promise.all([import('./stage.js?v=2828d35957'), import('./sets.js?v=2828d35957')]);
+  const [{ createStage }, sets] = await Promise.all([import('./stage.js?v=d3480f2a0e'), import('./sets.js?v=d3480f2a0e')]);
   await document.fonts?.load('20px "League Gothic"').catch(() => { }); // the plugin blocks carry lettering
   Object.assign(sets.controls, controls); controls = sets.controls; EQ = sets.EQ; controls.eq = EQ[PICK.eq.list[PICK.eq.on]];
   stage = createStage($('#view'), hub, { calm, force, stacked, arrive, landed, near: () => root.classList.remove('flight'), page: () => heading, moving: on => root.classList.toggle('moving', on), lost: no3D, slow: tooSlow });

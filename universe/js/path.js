@@ -1,13 +1,13 @@
 // The shot list: where the camera stands for every section of every page.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { lerp } from './kit.js?v=2828d35957';
+import { lerp } from './kit.js?v=d3480f2a0e';
 
 // Each set has its own daylight. Text colours for the same names live in style.css.
 const env = (top, horizon, ground, sun, floor = 0, far = 120) => ({
   top: new THREE.Color(top), horizon: new THREE.Color(horizon), ground: new THREE.Color(ground), sun: new THREE.Color(sun), floor, far
 });
 export const ENV = {
-  orbit:    env('#02171b', '#12585a', '#0b3f43', '#ffb52e', -30, 130),
+  orbit:    env('#02171b', '#12585a', '#0b3f43', '#115053', -70, 190),
   vortexmc: env('#052f33', '#0f6f6c', '#0a5553', '#1f9a90', -42, 105),
   ledger:   env('#6fb4dc', '#f7e8cc', '#ecd3a6', '#fffaf0'),
   cueform:  env('#0b1560', '#2a44d8', '#1c2fa6', '#4a66f5', 0, 135),
@@ -25,6 +25,11 @@ const key = (set, p, t, o = {}) => ({
 });
 
 export const KEYS = {
+  obHero: key('orbit', [-5, 13, 52], [0, 9, 0], { shift: 1, wide: 1.12 }),
+  obPlanets: key('orbit', [9, 12, 46], [0, 9, 0], { shift: -1.05, wide: 1.38 }),
+  obWind: key('orbit', [0, 10, 52], [0, 9.5, 0], { shift: 1, wide: 1.12 }),
+  obDevice: key('orbit', [-8, 11, 48], [0, 9, 0], { shift: -.95, wide: 1.44 }),
+
   ldHero: key('ledger', [11, 6, 44], [0, 8, 0], { shift: 1, wide: 1.25 }),
   ldAlarms: key('ledger', [-9, 6, 45], [.8, 7.6, 0], { shift: -1, wide: 1.25 }),
   ldRoutine: key('ledger', [5, 6.5, 30], [-.6, 5.2, 3], { shift: 1, wide: 1.4 }),

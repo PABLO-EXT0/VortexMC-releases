@@ -1,5 +1,5 @@
 // The hub's own state and controls: scroll, swipe, arrow keys, buttons and dragging. Knows nothing about WebGL.
-import { ORDER, RING, R, SPAN, UNDER, ringOf, ringAt } from './map.js?v=2828d35957';
+import { ORDER, RING, R, SPAN, UNDER, ringOf, ringAt } from './map.js?v=d3480f2a0e';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -75,6 +75,9 @@ export function createHub({ wake, isCalm, has3D, zoomOut, hitTest, land, stacked
       const n = ORDER[j], p = at(n), on = i === j;
       Object.assign(m.style, { left: on ? (tl ? '50%' : '70%') : p.x + 'px', top: on ? (tl ? '32%' : '46%') : p.y + 'px', width: on ? (tl ? '46vh' : '62vh') : SPAN[n] / R[n] * p.r + 'px', opacity: i < 0 || on ? 1 : 0 });
     });
+    // Pictures cannot be clicked, so without 3D the sun's label covers the whole sun.
+    const sun = marks[ORDER.indexOf('orbit')];
+    if (sun) sun.style.width = sun.style.height = has3D() ? '' : Math.round(g.sun * 1.7) + 'px';
     place(ORDER.map((n, j) => { const p = at(n); return [p.x, n === 'orbit' ? p.y - half(j) : p.y + p.r * (UNDER[n] || 1)]; }));
   }
   const setHot = h => { if (h === hub.hot) return; hub.hot = h; el?.classList.toggle('pointing', h !== null); marks.forEach((m, i) => m.classList.toggle('hot', i === h)); wake(); };

@@ -93,7 +93,7 @@ header.over{background:var(--deep);color:var(--deepink);--ink:var(--deepink);--p
 #marks b{display:block;color:var(--ink);font:400 30px/1.05 var(--title)}
 /* Orbit carries its name on the face of the sun. */
 #marks a[data-app=orbit],#marks a[data-app=orbit] b{color:#2a1a02;text-shadow:none}
-#marks a[data-app=orbit]{font-weight:650;font-size:13px}
+#marks a[data-app=orbit]{font-weight:650;font-size:13px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:50%}
 #marks a.hot b{text-decoration:underline;text-decoration-thickness:3px}
 .at-world #marks,.moving #marks{opacity:0;visibility:hidden}
 #intro,#stop{position:absolute;left:var(--edge);transition:opacity .3s,transform .4s;pointer-events:none}
@@ -185,6 +185,21 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:9px;bac
 .app figcaption{font-size:14px;margin-top:10px}
 .bx-shots{display:grid;grid-template-columns:minmax(0,3.46fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:14px}
 @media (max-width:700px){.bx-shots{grid-template-columns:1fr}.bx-shots .app+.app{max-width:260px;justify-self:center}}
+
+/* Orbit: wording for what comes in the next update, and the table of which app runs where. */
+.soon.tag{align-self:flex-start;padding:4px 14px;border-radius:99px;background:var(--mark);color:#1a1206;font-weight:650;font-size:14px}
+.copy>.soon.tag{margin-bottom:-8px}
+#screen>.soon{margin-bottom:18px}
+@media (min-width:701px){.ob-shots{grid-template-columns:minmax(0,3.5fr) minmax(0,1fr)}}
+#screen>.app{margin-block:14px}
+#screen .ob-shots+.ob-shots{margin-top:14px}
+.scroll{overflow-x:auto;margin-bottom:22px}
+.apps{width:100%;border-collapse:collapse;text-align:left;font-size:15px;line-height:1.35}
+.apps caption{text-align:left;font:400 2.1rem/1 var(--title);color:var(--mark);margin-bottom:10px}
+.apps th,.apps td{border-top:2px solid #ffffff30;padding:9px 10px 9px 0;text-align:left;vertical-align:top}
+.apps .no{opacity:.6}
+@media(max-width:480px){.apps{font-size:13px}.apps th,.apps td{padding-right:6px}.apps .soon{display:block}}
+[data-light=orbit] .copy .pick button:not(.switch){min-width:0}
 
 /* The reading sheet at the end of each page */
 .sheet{position:relative;padding:clamp(56px,8vw,120px) var(--edge) calc(var(--dock) + 60px);display:grid;gap:clamp(64px,9vw,130px);margin-top:70svh;background:var(--deep);color:var(--deepink);--ink:var(--deepink);--paper:var(--deep)}

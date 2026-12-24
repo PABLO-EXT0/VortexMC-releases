@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-build="d3480f2a0e">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit: get Pablo's apps and keep them up to date</title>
+<meta name="description" content="Orbit installs, opens and updates Pablo's apps on Linux, Windows and Android.">
+<link rel="canonical" href="https://vortexmc.space/orbit/">
+<meta name="theme-color" content="#04262b">
+<link rel="icon" href="/orbit/img/icon.webp" type="image/webp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apps by Pablo">
+<meta property="og:title" content="Get Orbit, get everything">
+<meta property="og:description" content="Orbit installs, opens and updates Pablo's apps on Linux, Windows and Android.">
+<meta property="og:url" content="https://vortexmc.space/orbit/">
+<meta property="og:image" content="https://vortexmc.space/orbit/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Orbit","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, Linux, Android","description":"Installs, opens and updates Pablo's apps.","url":"https://vortexmc.space/orbit/","image":"https://vortexmc.space/orbit/og.jpg","downloadUrl":"https://github.com/PABLO-EXT0/Orbit/releases/latest","author":{"@type":"Person","name":"Pablo"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="preload" href="/universe/fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/universe/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/universe/css/style.css?v=d3480f2a0e">
+<script>try{if(localStorage.getItem('vmc-motion')==='calm')document.documentElement.classList.add('calm')}catch(e){}</script>
+<script type="module" src="/universe/js/main.js?v=d3480f2a0e"></script>
+</head>
+<body class="on-page" data-page="orbit" data-light="orbit">
+<a class="skip" href="#content">Skip to the text</a>
+
+<div id="flat" aria-hidden="true">
+  <img src="/universe/img/world-orbit.webp" alt="" width="480" height="480">
+  <img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480">
+  <img src="/universe/img/world-ledger.webp" alt="" width="480" height="480">
+  <img src="/universe/img/world-cueform.webp" alt="" width="480" height="480">
+  <img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480">
+  <img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480">
+  <img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480">
+  <img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480"></div>
+<div id="stage" aria-hidden="true"><picture><source id="still-tall" media="(max-aspect-ratio:8/10),(max-width:1000px) and (min-height:521px) and (max-aspect-ratio:12/10)" srcset="/universe/stills/orbit-hero-tall.jpg"><img id="still" src="/universe/stills/orbit-hero-wide.jpg" alt=""></picture><canvas id="view"></canvas></div>
+<div class="bars" aria-hidden="true"><i></i><i></i></div>
+
+<header id="top">
+  <a class="brand" href="/"><span class="home">Pablo</span><span class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All worlds</span></a>
+  <a id="get" href="/orbit/#download" aria-label="Download Orbit">Download</a>
+  <button type="button" id="motion" aria-pressed="true">Motion on</button>
+</header>
+
+<main id="content" tabindex="-1">
+<!-- Releases. data-tag is the one place the version is named: change it to move the download links.
+     (Once the page has asked GitHub, the newest published release wins anyway.)
+     NEXT UPDATE: every element with class="soon" is wording for something that is on Orbit's main branch but not
+     in orbit-v0.1.0. When a release has it, delete those elements (also the one on the home page). -->
+<article class="page" id="orbit" data-repo="PABLO-EXT0/Orbit" data-tag="orbit-v0.1.0">
+  <section id="hero" data-section="orbit-hero" class="shot" data-key="obHero">
+    <div class="copy">
+      <h1 tabindex="-1">Orbit</h1>
+      <p class="big">One app to install, open and update Pablo's apps.</p>
+      <p>Your computer or phone sits in the middle and the apps circle it. For Linux, Windows and Android.</p>
+      <p class="go"><a class="btn" data-hero href="#download">Download</a><a class="btn line" href="https://github.com/PABLO-EXT0/Orbit">Source code</a></p>
+    </div>
+  </section>
+  <section id="planets" data-section="orbit-planets" class="shot right" data-key="obPlanets">
+    <div class="copy">
+      <p class="soon tag">In the next update</p>
+      <h2>Living planets</h2>
+      <p>Each app is a small world with a trick of its own: a block world that rebuilds itself, a toy train round a globe, a house whose meter rolls over. Pick one and watch.</p>
+      <div class="pick"><button type="button" data-poke="vortexmc">VortexMC</button><button type="button" data-poke="ledger">Ledger</button><button type="button" data-poke="cueform">Cueform</button><button type="button" data-poke="grabbit">Grabbit</button><button type="button" data-poke="vidsize">VidSize</button><button type="button" data-poke="lastgig">Lastgig</button><button type="button" data-poke="boxcar">Boxcar</button></div>
+    </div>
+  </section>
+  <section id="windup" data-section="orbit-windup" class="shot" data-key="obWind">
+    <div class="copy">
+      <p class="soon tag">In the next update</p>
+      <h2>Wind it up</h2>
+      <p>To look for new versions, you turn the ring round your device like a clockwork toy and let go. Everything whirls, and parcels fly from the little moon to each app.</p>
+      <p class="go"><button type="button" class="btn" data-wind>Wind it up</button></p>
+      <p class="small">A toy run: nothing is checked from this page. Today's Orbit has a Check now button in its settings.</p>
+    </div>
+  </section>
+  <section id="device" data-section="orbit-device" class="shot right" data-key="obDevice">
+    <div class="copy">
+      <h2>Your device in the middle</h2>
+      <div class="pick"><button type="button" class="switch" role="switch" aria-checked="false" data-phone><i></i>Look from a phone</button></div>
+      <p>An app that is not made for what you are holding is greyed out. VortexMC is for Linux and Windows computers. Ledger is for Android phones.</p>
+      <p class="small soon">The planets drawn here, with Lastgig and Boxcar among them, are the next update's.</p>
+    </div>
+  </section>
+
+  <div class="sheet orbit-sheet">
+    <section>
+      <h2>What it does</h2>
+      <dl class="facts">
+        <div><dt>Get and update</dt><dd>Install an app, open it, remove it, or update everything at once</dd></div>
+        <div><dt>Before you download</dt><dd>See the newest version, what changed and, where known, how big it is</dd></div>
+        <div><dt>Checked first</dt><dd>Each download is verified before it is installed. If something fails, the app you had stays as it was</dd></div>
+        <div><dt>Your choice</dt><dd>A daily check, a question before anything over 100 MB, updating on its own, one notification</dd></div>
+        <div><dt>On a PC</dt><dd>Keep the previous version and go back in one click</dd></div>
+        <div><dt>On a phone</dt><dd>Download on Wi-Fi only. Android still asks you when it needs to</dd></div>
+      </dl>
+    </section>
+    <section id="screen">
+      <h2>On screen</h2>
+      <p class="soon">These pictures show the next update. Version 0.1.0 has still planets and five apps.</p>
+      <div class="bx-shots ob-shots"><figure class="app"><img src="/orbit/img/home.webp" alt="Orbit on a computer: This PC in the middle, seven app planets round it, two of them with an update ready" width="1600" height="990" loading="lazy"><figcaption>Home. Sample data: what is installed is made up.</figcaption></figure><figure class="app"><img src="/orbit/img/home-phone.webp" alt="Orbit on a phone: This phone in the middle of the ring of app planets" width="780" height="1688" loading="lazy"><figcaption>On a phone.</figcaption></figure></div>
+      <div class="bx-shots ob-shots"><figure class="app"><img src="/orbit/img/windup.webp" alt="The wind-up: parcels and coloured cubes whirl round the ring while Orbit checks" width="1600" height="990" loading="lazy"><figcaption>Winding up. Sample data.</figcaption></figure><figure class="app"><img src="/orbit/img/windup-phone.webp" alt="The wind-up on a phone, part way through the check" width="780" height="1688" loading="lazy"><figcaption>On a phone.</figcaption></figure></div>
+      <figure class="app"><img src="/orbit/img/app.webp" alt="An app's page in Orbit: Cueform, with Update, Open and Go back buttons, the installed and newest versions, the download size and what is new" width="1600" height="990" loading="lazy"><figcaption>An app's own page. Sample data.</figcaption></figure>
+      <p class="small">Orbit's own screens, drawn in a desktop browser with example data. Nothing was being downloaded.</p>
+    </section>
+    <section id="download">
+      <h2>Get Orbit, get everything</h2>
+      <p>One download, then pick the apps from inside it. "Everything" means what exists for your system, <span class="soon">and Lastgig and Boxcar from the next update,</span> as below.</p>
+      <div class="get">
+        <a data-asset="^Orbit_.*x64-setup\.exe$" data-file="Orbit_{v}_x64-setup.exe" data-os="win" href="https://github.com/PABLO-EXT0/Orbit/releases/latest"><b>Windows</b><span>Installer, 64-bit<small></small></span></a>
+        <a data-asset="^Orbit_.*\.AppImage$" data-file="Orbit_{v}_amd64.AppImage" data-os="linux" href="https://github.com/PABLO-EXT0/Orbit/releases/latest"><b>AppImage</b><span>Linux, x86_64<small></small></span></a>
+        <a data-asset="^Orbit_.*\.deb$" data-file="Orbit_{v}_amd64.deb" data-os="linux-deb" href="https://github.com/PABLO-EXT0/Orbit/releases/latest"><b>Linux .deb</b><span>Ubuntu, Debian and Mint, x86_64<small></small></span></a>
+        <a data-asset="^Orbit-.*android-arm64\.apk$" data-file="Orbit-{v}-android-arm64.apk" data-os="android" href="https://github.com/PABLO-EXT0/Orbit/releases/latest"><b>Android</b><span>APK, 64-bit ARM, Android 7+<small></small></span></a>
+      </div>
+      <div class="scroll"><table class="apps"><caption>What exists where</caption><thead><tr><th scope="col">App</th><th scope="col">Linux</th><th scope="col">Windows</th><th scope="col">Android</th><th scope="col">In Orbit</th></tr></thead><tbody><tr><th scope="row">VortexMC</th><td>Yes</td><td>Yes</td><td class="no">No</td><td>Yes</td></tr><tr><th scope="row">Ledger</th><td class="no">No</td><td class="no">No</td><td>8.0+</td><td>Yes</td></tr><tr><th scope="row">Cueform</th><td>Yes</td><td>Yes</td><td>7.0+</td><td>Yes</td></tr><tr><th scope="row">Grabbit</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">VidSize</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Lastgig</th><td>Yes</td><td>Yes</td><td>Yes</td><td><span class="soon">In the next update</span></td></tr><tr><th scope="row">Boxcar</th><td>Yes</td><td>Yes</td><td>10+</td><td><span class="soon">In the next update</span></td></tr></tbody></table></div>
+      <p>There is no macOS or iPhone version. <a href="https://github.com/PABLO-EXT0/Orbit/releases">All releases</a></p>
+    </section>
+    <section class="narrow" id="faq"><h2>Early days</h2>
+      <details><summary>How well is it tested?</summary><p>This is the first release. It passes automated builds and tests, but it has had little time on real computers and phones.</p></details>
+      <details><summary>Windows or my phone warns me. What now?</summary><p>On Windows, press More info, then Run anyway. On the phone, allow installing unknown apps; Android then asks you to confirm installs.</p></details>
+      <details><summary>Do I need Orbit to use the apps?</summary><p>No. Every app has its own page here with its own download.</p></details>
+      <details><summary>How does Orbit update itself?</summary><p>Windows, the AppImage and the phone update from inside Orbit. For the .deb, download the new one.</p></details>
+    </section>
+    <footer>
+      <h2>Fly on</h2>
+      <nav class="next" aria-label="Other apps"><a href="/vortexmc/"><img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480" loading="lazy">VortexMC</a><a href="/ledger/"><img src="/universe/img/world-ledger.webp" alt="" width="480" height="480" loading="lazy">Ledger</a><a href="/cueform/"><img src="/universe/img/world-cueform.webp" alt="" width="480" height="480" loading="lazy">Cueform</a><a href="/grabbit/"><img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480" loading="lazy">Grabbit</a><a href="/vidsize/"><img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480" loading="lazy">VidSize</a><a href="/lastgig/"><img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480" loading="lazy">Lastgig</a><a href="/boxcar/"><img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480" loading="lazy">Boxcar</a></nav>
+      <p><a class="btn" href="/">Back to the universe</a></p>
+    </footer>
+  </div>
+</article>
+</main>
+
+<nav id="dock" aria-label="Apps">
+  <a href="/orbit/" data-app="orbit" aria-current="page"><img src="/universe/img/world-orbit.webp" alt="" width="480" height="480"><span><b>Orbit</b><small>Installs and updates the apps</small></span></a>
+  <a href="/vortexmc/" data-app="vortexmc"><img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480"><span><b>VortexMC</b><small>Minecraft launcher</small></span></a>
+  <a href="/ledger/" data-app="ledger"><img src="/universe/img/world-ledger.webp" alt="" width="480" height="480"><span><b>Ledger</b><small>Alarms, routines, budget, timers</small></span></a>
+  <a href="/cueform/" data-app="cueform"><img src="/universe/img/world-cueform.webp" alt="" width="480" height="480"><span><b>Cueform</b><small>Plugin-based music player</small></span></a>
+  <a href="/grabbit/" data-app="grabbit"><img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480"><span><b>Grabbit</b><small>Video and playlist downloader</small></span></a>
+  <a href="/vidsize/" data-app="vidsize"><img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480"><span><b>VidSize</b><small>Video compressor</small></span></a>
+  <a href="/lastgig/" data-app="lastgig"><img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480"><span><b>Lastgig</b><small>Internet quota watcher</small></span></a>
+  <a href="/boxcar/" data-app="boxcar"><img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480"><span><b>Boxcar</b><small>Files between PC and phone</small></span></a>
+  <i id="playhead" aria-hidden="true"></i>
+</nav>
+</body>
+</html>
