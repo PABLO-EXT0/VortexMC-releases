@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url)), check = process.argv.includes('--check');
 const list = (dir, ext) => readdirSync(root + dir).filter(f => f.endsWith(ext)).sort().map(f => dir + f);
 const assets = [...list('universe/css/', '.css'), ...list('universe/js/', '.js')];
-const pages = ['index.html', 'flatpak.html', ...['orbit', 'vortexmc', 'ledger', 'cueform', 'grabbit', 'vidsize', 'lastgig', 'boxcar'].map(a => a + '/index.html')];
+const pages = ['index.html', 'flatpak.html', ...['orbit', 'vortexmc', 'ledger', 'cueform', 'grabbit', 'vidsize', 'lastgig', 'boxcar', 'sleeve'].map(a => a + '/index.html')];
 const bare = text => text.replace(/\?v=[0-9a-z]+(?=['"])/g, '');
 
 const hash = createHash('sha256');

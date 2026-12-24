@@ -35,12 +35,13 @@ Horizon (the Rust rewrite of Minecraft Java) support is unofficial and experimen
 
 ## The website
 
-[vortexmc.space](https://vortexmc.space) is served from this repository's `main` branch by GitHub Pages: a merge to `main` is live within minutes. Each app has its own page (`orbit/`, `vortexmc/`, `ledger/`, `cueform/`, `grabbit/`, `vidsize/`, `lastgig/`, `boxcar/`), and `index.html` is the hub. They share the styles, scripts, fonts and 3D library in `universe/`.
+[vortexmc.space](https://vortexmc.space) is served from this repository's `main` branch by GitHub Pages: a merge to `main` is live within minutes. Each app has its own page (`orbit/`, `vortexmc/`, `ledger/`, `cueform/`, `grabbit/`, `vidsize/`, `lastgig/`, `boxcar/`, `sleeve/`), and `index.html` is the hub. They share the styles, scripts, fonts and 3D library in `universe/`.
 
 - **After any change in `universe/css` or `universe/js`, run `node tools/stamp.mjs`.** It gives every CSS and JS address a new version, so browsers never mix old and new files. `node tools/stamp.mjs --check` tells you if it was forgotten.
-- The header and the rows of apps at the bottom (Orbit, the sun of the map, and the seven around it) are repeated in each page, so change them in all of them.
+- The header and the rows of apps at the bottom (Orbit, the sun of the map, and the eight around it) are repeated in each page, so change them in all of them.
 - To look at it locally: `python3 -m http.server`, then open `http://localhost:8000`. Add `?stills` to an address to see the version without 3D, or `?3d` to keep the 3D on a slow computer.
 - The planets of VidSize, Grabbit and Ledger are built once, in `universe/js/newworlds.js`, and used by the map (`universe.js`) and the Orbit page (`planets.js`). After changing one, render its `universe/img/world-*.webp` picture again.
+- Sleeve's planet is in `universe/js/sleeveworld.js`, which has no imports, and is used by the same two. Render `universe/img/world-sleeve.webp` again after changing it.
 - `universe/stills` holds one picture of each scene, for browsers without WebGL. Render them again when a scene changes.
 
 ## License

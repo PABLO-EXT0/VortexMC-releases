@@ -1,8 +1,8 @@
 // The universe hub: where each world sits, the tour camera, and the space half of every flight.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { createUniverse } from './universe.js?v=41cd099125';
-import { ENV } from './path.js?v=41cd099125';
-import { ORDER, RING, R, UNDER, ringOf, ringAt } from './map.js?v=41cd099125';
+import { createUniverse } from './universe.js?v=09811e828a';
+import { ENV } from './path.js?v=09811e828a';
+import { ORDER, RING, R, UNDER, ringOf, ringAt } from './map.js?v=09811e828a';
 
 // a is the top of the sky, b the horizon, n the clouds. A world's sky is the sky of its page.
 const hex = c => '#' + c.getHexString();
@@ -12,7 +12,8 @@ const SKY = {
   orbit: near('orbit', '#2c8c86', .8, 1),
   vortexmc: near('vortexmc', '#46c9b6', .6, .6), ledger: near('ledger', '#ffffff', .9, 0), cueform: near('cueform', '#7d97ff', .6, .6),
   grabbit: near('grabbit', '#fff1f0', .8, 0), vidsize: near('vidsize', '#fff3c4', .8, 0),
-  lastgig: near('lastgig', '#e08a72', .8, .5), boxcar: near('boxcar', '#ffffff', .9, 0)
+  lastgig: near('lastgig', '#e08a72', .8, .5), boxcar: near('boxcar', '#ffffff', .9, 0),
+  sleeve: near('sleeve', '#d9607f', .7, .8)
 };
 const smooth = t => t * t * (3 - 2 * t), clamp = t => Math.min(1, Math.max(0, t));
 

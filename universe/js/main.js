@@ -2,16 +2,16 @@
 //
 // Every app has its own HTML file at its own address. A link to another world fetches that file and swaps
 // the text while the camera is inside the clouds. If anything goes wrong the link simply loads the page.
-import { ORDER, urlOf, appOf } from './map.js?v=41cd099125';
-import { createHub } from './hub.js?v=41cd099125';
-import { wireDownloads } from './downloads.js?v=41cd099125';
+import { ORDER, urlOf, appOf } from './map.js?v=09811e828a';
+import { createHub } from './hub.js?v=09811e828a';
+import { wireDownloads } from './downloads.js?v=09811e828a';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const root = document.documentElement, body = document.body, content = $('#content');
 const query = new URLSearchParams(location.search);
 let stage = null, page = body.dataset.page || null, heading = page; // the page on screen, and the one we are flying to
 let stops = [], here = null, booted = false;
-let controls = { plugins: [true, true, true], alarms: true, connections: 8, doors: [true, true, true], left: 61, cargo: [true, true, true, true], wifi: true, wind: 0, poke: { id: '', n: 0 }, phone: false }, EQ = {};
+let controls = { plugins: [true, true, true], alarms: true, connections: 8, doors: [true, true, true], left: 61, cargo: [true, true, true, true], wifi: true, wind: 0, poke: { id: '', n: 0 }, phone: false, cards: 0, edited: true, unlocked: false }, EQ = {};
 // Stacked: picture on top, text below. Same rule as the stylesheet.
 const tall = matchMedia('(max-aspect-ratio:8/10),(max-width:1000px) and (min-height:521px) and (max-aspect-ratio:12/10)');
 const stacked = () => tall.matches;
@@ -169,6 +169,7 @@ const PICK = {
   loader: { list: ['Vanilla', 'Fabric', 'Quilt', 'Forge', 'NeoForge', 'Horizon'], on: -1, set(i) { controls.loader = i; } },
   minutes: { list: ['5', '10', '15', '20', '25', '30'], on: 4, set(i, v) { controls.minutes = +v; } },
   eq: { list: ['Flat', 'Bass Boost', 'Vocal', 'Treble', 'Rock', 'Electronic'], on: 0, set(i, v) { controls.eq = EQ[v]; } },
+  cards: { list: ['Original', 'Sunset', 'Forest', 'Sea', 'Candy', 'Stone'], on: 0, set(i) { controls.cards = i; } },
   profile: { list: Object.keys(PROFILES), on: 1, set(i, v) { controls.profile = i; const p = $('#profile-text'); if (p) p.textContent = PROFILES[v]; } }
 };
 for (const p of Object.values(PICK)) p.set(p.on, p.list[p.on]);
@@ -191,7 +192,7 @@ function wire() { // everything on the page that can be pressed; runs once for e
   for (const s of $$('[role=switch]', el)) {
     // Which setting this switch is: one of a list (plugin, door, cargo), or a single one (the Wi-Fi link, the alarms).
     const d = s.dataset, list = ['plugin', 'door', 'cargo'].find(n => n in d);
-    const key = list ? +d[list] : 'link' in d ? 'wifi' : 'phone' in d ? 'phone' : 'alarms';
+    const key = list ? +d[list] : 'link' in d ? 'wifi' : ['phone', 'edited', 'unlocked'].find(n => n in d) || 'alarms';
     // Looked up at each use: the film sets hand in their own controls object once the 3D has loaded.
     const bag = () => list ? controls[list === 'cargo' ? list : list + 's'] : controls;
     s.setAttribute('aria-checked', String(bag()[key]));
@@ -239,7 +240,7 @@ try {
   const test = document.createElement('canvas').getContext('webgl2');
   if (!test) throw new Error('no WebGL');
   test.getExtension('WEBGL_lose_context')?.loseContext();
-  const [{ createStage }, sets] = await Promise.all([import('./stage.js?v=41cd099125'), import('./sets.js?v=41cd099125')]);
+  const [{ createStage }, sets] = await Promise.all([import('./stage.js?v=09811e828a'), import('./sets.js?v=09811e828a')]);
   await document.fonts?.load('20px "League Gothic"').catch(() => { }); // the plugin blocks carry lettering
   Object.assign(sets.controls, controls); controls = sets.controls; EQ = sets.EQ; controls.eq = EQ[PICK.eq.list[PICK.eq.on]];
   stage = createStage($('#view'), hub, { calm, force, stacked, arrive, landed, near: () => root.classList.remove('flight'), page: () => heading, moving: on => root.classList.toggle('moving', on), lost: no3D, slow: tooSlow });

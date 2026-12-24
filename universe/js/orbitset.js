@@ -1,16 +1,17 @@
-// The film set for Orbit: the app's Home screen as a little solar system. Your device is in the middle, the seven
+// The film set for Orbit: the app's Home screen as a little solar system. Your device is in the middle, the eight
 // apps circle it on living planets, and the new versions wait as parcels on a small moon until you wind it up.
 // The wind-up follows the app's own (ui/scene/windup.js). Nothing here makes a sound.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { createWorlds } from './planets.js?v=41cd099125';
-import { controls } from './sets.js?v=41cd099125';
-import { mat, solid, clamp, lerp, approach, rng } from './kit.js?v=41cd099125';
+import { createWorlds } from './planets.js?v=09811e828a';
+import { controls } from './sets.js?v=09811e828a';
+import { mat, solid, clamp, lerp, approach, rng } from './kit.js?v=09811e828a';
 
 const TAU = Math.PI * 2, v3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const smooth = k => k * k * (3 - 2 * k), out3 = k => 1 - (1 - k) ** 3, in2 = k => k * k;
 // id, name, colour, on a PC, on a phone
 const APPS = [['vortexmc', 'VortexMC', '#f7a830', 1, 0], ['ledger', 'Ledger', '#ff7a3d', 0, 1], ['cueform', 'Cueform', '#8593ff', 1, 1], ['grabbit', 'Grabbit', '#7f97ff', 1, 1],
-  ['vidsize', 'VidSize', '#ffc845', 1, 1], ['lastgig', 'Lastgig', '#e8503f', 1, 1], ['boxcar', 'Boxcar', '#36b8d4', 1, 1]];
+  ['vidsize', 'VidSize', '#ffc845', 1, 1], ['lastgig', 'Lastgig', '#e8503f', 1, 1], ['boxcar', 'Boxcar', '#36b8d4', 1, 1],
+  ['sleeve', 'Sleeve', '#ff9fb9', 0, 1, true]]; // the last one: not released, so no parcel comes for it
 const CENTRE = v3(0, 9, 0);
 
 function canvasPlane(w, h, px, draw) {
@@ -43,15 +44,15 @@ export function orbitSet(low) {
   sun.add(glow('#c8fff0', 4.6, .5), ball, face);
 
   // the worlds
-  const W = APPS.map(([id, name, color, pc, phone], i) => {
+  const W = APPS.map(([id, name, color, pc, phone, soon], i) => {
     const o = worlds[id], g = new THREE.Group(); g.add(o.g); group.add(g);
     const tag = canvasPlane(5.6, 1.5, 448, (c, w, h) => {
       c.font = '400 84px "League Gothic",Impact,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.shadowColor = '#04262b'; c.shadowBlur = 14; c.fillStyle = '#fff6dc'; c.fillText(name, w / 2, h / 2); c.fillText(name, w / 2, h / 2);
     });
     tag.redraw(); group.add(tag);
-    const ring = i * 2 % APPS.length; // neighbours in the list sit apart
-    return { id, color, o, g, tag, ring, made: [pc, phone], bump: 0, sat: 1 };
+    const ring = i * 3 % APPS.length; // neighbours in the list sit apart
+    return { id, color, o, g, tag, ring, made: [pc, phone], soon, bump: 0, sat: 1 };
   });
 
   // the depot moon and one parcel for each app
@@ -99,7 +100,7 @@ export function orbitSet(low) {
     const full = S.charge;
     await tween(.6, k => { const x = full * (1 - out3(k)); S.angle -= (S.charge - x) * TAU * 3; S.charge = x; S.speed = 5.2 * smooth(k); S.squeeze = lerp(.83, 1.07, smooth(k)); });
     if (!alive()) return;
-    const mineToo = crates.filter(b => b.w.made[+controls.phone]);
+    const mineToo = crates.filter(b => b.w.made[+controls.phone] && !b.w.soon);
     await tween(1.35, k => mineToo.forEach((b, i) => {
       const e = clamp(k * 1.5 - i * .07); if (e <= 0) return; b.state = 'fly';
       const a = 1.1 - e * 5.4, rr = lerp(13, 8, smooth(e)), near = smooth(clamp((k - .62) / .38));
@@ -157,7 +158,7 @@ export function orbitSet(low) {
       }
       moon.position.set(tall ? 6.4 : 12.5, tall ? 19.8 : 17.6, -3); stone.rotation.y = time * .25;
       crates.forEach((b, i) => {
-        b.g.visible = b.state !== 'done' && !!b.w.made[+phone];
+        b.g.visible = b.state !== 'done' && !!b.w.made[+phone] && !b.w.soon;
         if (b.state === 'moon') { const an = time * .5 + i / crates.length * TAU; b.pos.set(Math.cos(an) * 2.5, Math.sin(an * 2 + i) * .3, Math.sin(an) * 2.5).add(moon.position); }
         b.g.position.copy(b.pos); b.g.rotation.set(time * .6 + i, time * .9 + i, 0); b.g.scale.setScalar(b.state === 'moon' ? .62 : 1.05);
       });

@@ -1,11 +1,12 @@
 // Orbit's own living worlds, copied from the Orbit app (ui/scene/worlds.js at 6e760e8). Used by orbitset.js.
-/* The seven worlds, one per app. The first five are the live ones from vortexmc.space (universe/js/universe.js),
-   Boxcar and Lastgig are new. Each world has:
+/* The eight worlds, one per app. The first five are the live ones from vortexmc.space (universe/js/universe.js),
+   Boxcar and Lastgig are new, and Sleeve is in sleeveworld.js. Each world has:
      g      the group to place, r its radius
      spin(t, dt, e)  one frame; e is 0 at rest and 1 at the height of its trick
      poke() starts the trick
      look   { sat, bri, flash } uniforms: a world that is not installed is asleep, so paler and darker */
-import { tideWorld, riverWorld, jellyWorld } from './newworlds.js?v=41cd099125';
+import { tideWorld, riverWorld, jellyWorld } from './newworlds.js?v=09811e828a';
+import { sleeveWorld } from './sleeveworld.js?v=09811e828a';
 export function createWorlds(T) {
   let look;
   // Every material of a world shares its look
@@ -196,7 +197,10 @@ export function createWorlds(T) {
     } };
   }
 
-  const make = { vortexmc: vortex, ledger, cueform, grabbit, vidsize, boxcar, lastgig }, worlds = {};
+  // ---------- Sleeve: built in sleeveworld.js
+  function sleeve() { const w = sleeveWorld(T, { std, glow, low: Math.min(innerWidth, innerHeight) < 600 }); return { g: w.g, r: w.r, poke: w.poke, spin: (t, dt, e) => w.step(t, dt, e) }; }
+
+  const make = { vortexmc: vortex, ledger, cueform, grabbit, vidsize, boxcar, lastgig, sleeve }, worlds = {};
   for (const [id, f] of Object.entries(make)) { look = { sat: { value: 1 }, bri: { value: 1 }, flash: { value: 0 } }; const w = f(); w.look = look; worlds[id] = w; }
   return { worlds, glow, plain: (c, o) => new T.MeshStandardMaterial({ color: c, roughness: .5, ...o }) };
 }

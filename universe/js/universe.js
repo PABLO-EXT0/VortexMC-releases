@@ -1,6 +1,7 @@
 // The hub's worlds, a sky that changes colour, and dust that streaks when you fly.
 // Each world is made of the same things as the film set you land on, in the same colours.
-import { tideWorld, riverWorld, jellyWorld } from './newworlds.js?v=41cd099125';
+import { tideWorld, riverWorld, jellyWorld } from './newworlds.js?v=09811e828a';
+import { sleeveWorld } from './sleeveworld.js?v=09811e828a';
 export function createUniverse(T) {
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(50, 1, 0.1, 900);
@@ -208,6 +209,9 @@ export function createUniverse(T) {
     } };
   }
 
+  // ---------- Sleeve: built in sleeveworld.js
+  function sleeve() { const w = sleeveWorld(T, { std, glow, low: Math.min(innerWidth, innerHeight) < 600 }); return { g: w.g, spin: (t, dt, still) => w.step(still ? 0 : t, still ? 1 : dt, 0) }; }
+
   // ---------- Orbit: the sun the others circle, ringed like its app icon
   function orbit() {
     const g = new T.Group(), body = new T.Group(); g.add(glow('#ffb52e', 12.5, .5), glow('#fff0c2', 8.6, .45), body);
@@ -222,7 +226,7 @@ export function createUniverse(T) {
     return { g, spin(t) { ball.rotation.y = t * .07; moon.position.set(Math.cos(t * .5 + 5.6) * 4.1, 0, Math.sin(t * .5 + 5.6) * 4.1); } };
   }
 
-  const worlds = { orbit: orbit(), vortexmc: vortex(), ledger: ledger(), cueform: cueform(), grabbit: grabbit(), vidsize: vidsize(), lastgig: lastgig(), boxcar: boxcar() };
+  const worlds = { orbit: orbit(), vortexmc: vortex(), ledger: ledger(), cueform: cueform(), grabbit: grabbit(), vidsize: vidsize(), lastgig: lastgig(), boxcar: boxcar(), sleeve: sleeve() };
   for (const w of Object.values(worlds)) { w.at = new T.Group(); w.at.add(w.g); scene.add(w.at); w.hover = 0; w.scale = 1; }
 
   return { scene, camera, worlds, ntex, sky, stars, dust, skyU, starU, dustU, key, rim, hemi, rgb, ease };

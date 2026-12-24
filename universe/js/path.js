@@ -1,6 +1,6 @@
 // The shot list: where the camera stands for every section of every page.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { lerp } from './kit.js?v=41cd099125';
+import { lerp } from './kit.js?v=09811e828a';
 
 // Each set has its own daylight. Text colours for the same names live in style.css.
 const env = (top, horizon, ground, sun, floor = 0, far = 120) => ({
@@ -14,7 +14,8 @@ export const ENV = {
   grabbit:  env('#07071a', '#24245a', '#121233', '#34347a'),
   vidsize:  env('#061416', '#1c5250', '#0d2b2f', '#35756c', 0, 130),
   lastgig:  env('#081a25', '#8a4f55', '#2a2430', '#ffd9a0', 0, 150),
-  boxcar:   env('#2a9fc4', '#c4edf3', '#7cc34a', '#fff6c8', 0, 130)
+  boxcar:   env('#2a9fc4', '#c4edf3', '#7cc34a', '#fff6c8', 0, 130),
+  sleeve:   env('#0c0908', '#3b2029', '#161210', '#c4607c', -4, 150)
 };
 
 // shift: slides the picture sideways on wide screens so text never covers the subject. On phones the page
@@ -67,6 +68,13 @@ export const KEYS = {
   bxLink: key('boxcar', [-6, 19, 42], [1, 2.5, -3], { shift: 1, wide: 1.08 }),
   bxDrop: key('boxcar', [9, 13, 42], [3.5, 2.5, 4], { shift: -1, wide: 1.1 }),
   bxPair: key('boxcar', [-3, 13, 43], [0, 6, 0], { shift: 1, wide: 1.05 }),
+
+  slHero: key('sleeve', [-8, 11, 50], [0, 9.3, 0], { shift: 1, wide: 1.1 }),
+  slDays: key('sleeve', [7, 10, 48], [0, 9.3, 0], { shift: -1, wide: 1.15 }),
+  slEdit: key('sleeve', [-5, 9, 44], [0, 9.2, 0], { shift: 1, wide: 1.1 }),
+  slClean: key('sleeve', [4, 10, 46], [0, 9.2, 0], { shift: -1, wide: 1.2 }),
+  slLock: key('sleeve', [-6, 11, 45], [0, 9, 0], { shift: 1, wide: 1.1 }),
+  slMake: key('sleeve', [5, 9, 48], [0, 9.2, 0], { shift: -1, wide: 1.2 }),
 
   vmHero: key('vortexmc', [-8, 3, 66], [0, 4, 0], { shift: 1 }),
   vmHome: key('vortexmc', [0, 3, 12], [0, 2.2, -16], { wide: 1.45 }),
