@@ -45,8 +45,19 @@ Horizon (the Rust rewrite of Minecraft Java) support is unofficial and experimen
 
 ## License
 
-All rights reserved, see [LICENSE](https://github.com/PABLO-EXT0/VortexMC/blob/main/LICENSE). Third-party notices: [THIRD_PARTY_LICENSES](https://github.com/PABLO-EXT0/VortexMC/blob/main/THIRD_PARTY_LICENSES/README.md).
+GPL-3.0-only, see [LICENSE](https://github.com/PABLO-EXT0/VortexMC/blob/main/LICENSE). Third-party notices: [THIRD_PARTY_LICENSES](https://github.com/PABLO-EXT0/VortexMC/blob/main/THIRD_PARTY_LICENSES/README.md).
 
 VortexMC is an independent project. It is not affiliated with, endorsed by or connected to Mojang AB, Microsoft or Minecraft. "Minecraft" is a trademark of Mojang. Game files are downloaded from Mojang's official servers; you must own Minecraft and accept the [Minecraft EULA](https://www.minecraft.net/eula) to play online.
 
 [![Made with Slint](https://raw.githubusercontent.com/slint-ui/slint/master/logo/MadeWithSlint-logo-whitebg.png)](https://slint.dev)
+
+## Code signing policy
+
+Windows releases are not signed yet. This project is applying to SignPath Foundation. Once accepted: free code
+signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+Author, reviewer and approver: [PABLO-EXT0](https://github.com/PABLO-EXT0)
+
+## Privacy
+
+See [VortexMC's privacy notes](https://github.com/PABLO-EXT0/VortexMC#privacy).
