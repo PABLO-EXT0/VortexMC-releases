@@ -1,5 +1,5 @@
 // Works out where every piece of a planet goes, away from the page so that scrolling stays smooth.
-import { gen, genAll } from './planets.js?v=39546e5001';
+import { gen, genAll } from './planets.js?v=21cf250489';
 
 onmessage = ({ data: { id, kinds, counts, cols, rows, slot } }) => {
   const g = counts ? genAll(kinds, counts, cols, rows) : gen(kinds[0], cols, rows, slot);
