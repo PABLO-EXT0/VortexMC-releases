@@ -1,12 +1,13 @@
 // The shot list: where the camera stands for every section of every page.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { lerp } from './kit.js?v=4b3cc6cab4';
+import { lerp } from './kit.js?v=2828d35957';
 
 // Each set has its own daylight. Text colours for the same names live in style.css.
 const env = (top, horizon, ground, sun, floor = 0, far = 120) => ({
   top: new THREE.Color(top), horizon: new THREE.Color(horizon), ground: new THREE.Color(ground), sun: new THREE.Color(sun), floor, far
 });
 export const ENV = {
+  orbit:    env('#02171b', '#12585a', '#0b3f43', '#ffb52e', -30, 130),
   vortexmc: env('#052f33', '#0f6f6c', '#0a5553', '#1f9a90', -42, 105),
   ledger:   env('#6fb4dc', '#f7e8cc', '#ecd3a6', '#fffaf0'),
   cueform:  env('#0b1560', '#2a44d8', '#1c2fa6', '#4a66f5', 0, 135),

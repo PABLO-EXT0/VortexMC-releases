@@ -258,7 +258,21 @@ export function createUniverse(T) {
     } };
   }
 
-  const worlds = { vortexmc: vortex(), ledger: ledger(), cueform: cueform(), grabbit: grabbit(), vidsize: vidsize(), lastgig: lastgig(), boxcar: boxcar() };
+  // ---------- Orbit: the sun the others circle, ringed like its app icon
+  function orbit() {
+    const g = new T.Group(), body = new T.Group(); g.add(glow('#ffb52e', 12.5, .5), glow('#fff0c2', 8.6, .45), body);
+    const geo = new T.IcosahedronGeometry(3, 24), p = geo.attributes.position, cs = [], a = col('#ffc247'), b = col('#fff3cf');
+    for (let i = 0; i < p.count; i++) { P.fromBufferAttribute(p, i).normalize(); C.copy(a).lerp(b, Math.min(1, Math.max(0, (fbm(P.x * 2.6 + 7, P.y * 2.6, P.z * 2.6) - .36) * 3.2))); cs.push(C.r, C.g, C.b); }
+    geo.setAttribute('color', new T.Float32BufferAttribute(cs, 3));
+    const ball = new T.Mesh(geo, new T.MeshBasicMaterial({ vertexColors: true, fog: false, toneMapped: false })); body.add(ball);
+    const tilt = new T.Group(); tilt.rotation.set(.34, 0, -.26); g.add(tilt);
+    tilt.add(new T.Mesh(new T.TorusGeometry(4.1, .07, 10, 160), new T.MeshBasicMaterial({ color: '#eef6ee', fog: false })));
+    tilt.children[0].rotation.x = Math.PI / 2;
+    const moon = new T.Mesh(new T.SphereGeometry(.38, 24, 18), std('#ffb52e', { emissive: '#ffb52e', emissiveIntensity: .7 })); tilt.add(moon);
+    return { g, spin(t) { ball.rotation.y = t * .07; moon.position.set(Math.cos(t * .5 + 5.6) * 4.1, 0, Math.sin(t * .5 + 5.6) * 4.1); } };
+  }
+
+  const worlds = { orbit: orbit(), vortexmc: vortex(), ledger: ledger(), cueform: cueform(), grabbit: grabbit(), vidsize: vidsize(), lastgig: lastgig(), boxcar: boxcar() };
   for (const w of Object.values(worlds)) { w.at = new T.Group(); w.at.add(w.g); scene.add(w.at); w.hover = 0; w.scale = 1; }
 
   return { scene, camera, worlds, ntex, sky, stars, dust, skyU, starU, dustU, key, rim, hemi, rgb, ease };
