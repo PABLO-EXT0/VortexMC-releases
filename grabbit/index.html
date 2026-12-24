@@ -86,7 +86,7 @@
       <h2>Streams become one file</h2>
       <p>Many videos arrive as hundreds of small pieces. Grabbit reads HLS and DASH streams and saves them as a single mp4. When a page hides its video from the extension, the popup offers a yt-dlp download instead.</p>
       <p>Large downloads your browser starts can be handed to Grabbit too, if you turn that on.</p>
-      <p class="small">Streams need ffmpeg and ffprobe on your machine. The Android app has them built in.</p>
+      <p class="small">Streams need ffmpeg. On Windows, Grabbit downloads it by itself, and the Android app has it built in. On Linux, install it with your package manager.</p>
     </div>
   </section>
 
@@ -98,7 +98,7 @@
     <section id="download">
       <h2>Get Grabbit</h2>
       <div class="get">
-        <a data-asset="^Grabbit-windows-x64\.zip$" data-os="win" href="https://github.com/PABLO-EXT0/grabbit/releases/latest/download/Grabbit-windows-x64.zip"><b>Windows</b><span>64-bit app and installer, zip<small></small></span></a>
+        <a data-asset="^Grabbit-Setup\.exe$" data-os="win" href="https://github.com/PABLO-EXT0/grabbit/releases/latest/download/Grabbit-Setup.exe"><b>Windows</b><span>Setup for Windows 10 or newer, 64-bit<small></small></span></a>
         <a data-asset="^grabbit-linux-x64\.tar\.gz$" data-os="linux" href="https://github.com/PABLO-EXT0/grabbit/releases/latest/download/grabbit-linux-x64.tar.gz"><b>Linux</b><span>x86-64, glibc 2.35 or newer<small></small></span></a>
         <a data-asset="^Grabbit-android-arm64\.apk$" data-os="android" href="https://github.com/PABLO-EXT0/grabbit/releases/latest/download/Grabbit-android-arm64.apk"><b>Android</b><span>arm64 APK, installed by hand<small></small></span></a>
         <a data-asset="^grabbit-firefox\.xpi$" data-os="firefox" href="https://github.com/PABLO-EXT0/grabbit/releases/latest/download/grabbit-firefox.xpi"><b>Firefox</b><span>Signed extension, Firefox 140 or newer<small></small></span></a>
@@ -108,10 +108,10 @@
     </section>
     <section class="narrow" id="faq"><h2>Good to know before you grab</h2>
       <details><summary>What it will not download</summary><p>Protected (DRM) content and live streams. Grabbit says so rather than saving a broken file. For HLS it only handles plain AES-128 encryption with a key it can fetch.</p></details>
-      <details><summary>What do I need installed?</summary><p>The app and the browser extension, together. Streams also need ffmpeg and ffprobe, and playlists and pages the extension cannot read need yt-dlp. On Windows, yt-dlp comes with the app and <code>winget install Gyan.FFmpeg</code> adds the rest. On Linux, use your package manager for both. The Android app has everything built in and needs no extension.</p></details>
-      <details><summary>Windows says it is unsafe</summary><p>The Windows build is not code-signed, so Windows may show a warning. Unzip it, then run <code>install_windows.ps1</code> from that folder in PowerShell (no administrator needed). The release lists a SHA256 checksum for every file if you want to check.</p></details>
+      <details><summary>What do I need installed?</summary><p>The app and the browser extension, together. Streams also need ffmpeg and ffprobe, and playlists and pages the extension cannot read need yt-dlp. On Windows, yt-dlp comes with the app, and Grabbit downloads the rest by itself when it first starts (about 160 MB, once). On Linux, use your package manager for both, and for Deno, which YouTube needs. The Android app has everything built in and needs no extension.</p></details>
+      <details><summary>Windows says it is unsafe</summary><p>The Windows build is not code-signed, so Windows may show a warning. The setup needs no administrator. The release lists a SHA256 checksum for every file if you want to check.</p></details>
       <details><summary>Installing on Linux</summary><p>Unpack the tarball and run <code>grabbit-linux-x64/scripts/install.sh</code>. It installs into your home folder. Start Grabbit from the application menu.</p></details>
-      <details><summary>Installing the extension</summary><p>Firefox: open <code>about:addons</code>, use the gear menu, choose Install Add-on From File and pick the .xpi. Chrome, Edge and Brave: unzip, open the extensions page, turn on Developer mode, choose Load unpacked and pick the folder. Keep that folder where it is.</p></details>
+      <details><summary>Installing the extension</summary><p>Firefox: open <code>about:addons</code>, use the gear menu, choose Install Add-on From File and pick the .xpi. Chrome, Edge and Brave: open the extensions page, turn on Developer mode and choose Load unpacked. On Windows the app brings the folder: pick <code>%LOCALAPPDATA%\Grabbit\chrome-extension</code>. On Linux, unzip the Chrome download, pick that folder and keep it where it is.</p></details>
       <details><summary>Installing on Android</summary><p>The APK is not from an app store, so Android will ask you to allow installing from this source. The Android app has its own in-app browser that spots videos and downloads them, so it does not use the browser extensions.</p></details>
       <details><summary>"Sign in to confirm you're not a bot"</summary><p>YouTube sometimes asks for this. Sign in to YouTube in your browser, then in Grabbit open Settings, choose that browser under "Use a browser's sign-in", and try again. This usually helps. In Firefox, use a normal tab to sign in, not a container or private one, and Grabbit 1.2.3 or newer. yt-dlp reads that browser's cookies on your computer and sends them only to the site they belong to. On Android, sign in once in the app's Browser tab and download from there. YouTube can restrict an account that is used for downloading, so a spare account is safer.</p></details>
       <details><summary>Does it phone home?</summary><p>The app asks GitHub for the latest release at startup and once a day. Nothing about you is sent, and you can turn that off in Settings. An update is checked against the release checksums before it installs, and running downloads are only stopped after you agree.</p></details></section>
