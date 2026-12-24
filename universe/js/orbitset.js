@@ -2,9 +2,9 @@
 // apps circle it on living planets, and the new versions wait as parcels on a small moon until you wind it up.
 // The wind-up follows the app's own (ui/scene/windup.js). Nothing here makes a sound.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { createWorlds } from './planets.js?v=e01428d58b';
-import { controls } from './sets.js?v=e01428d58b';
-import { mat, solid, clamp, lerp, approach, rng } from './kit.js?v=e01428d58b';
+import { createWorlds } from './planets.js?v=0b91721140';
+import { controls } from './sets.js?v=0b91721140';
+import { mat, solid, clamp, lerp, approach, rng } from './kit.js?v=0b91721140';
 
 const TAU = Math.PI * 2, v3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const smooth = k => k * k * (3 - 2 * k), out3 = k => 1 - (1 - k) ** 3, in2 = k => k * k;

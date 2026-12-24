@@ -1,6 +1,6 @@
 // The shot list: where the camera stands for every section of every page.
 import * as THREE from '../vendor/three-0.180/three.module.min.js';
-import { lerp } from './kit.js?v=e01428d58b';
+import { lerp } from './kit.js?v=0b91721140';
 
 // Each set has its own daylight. Text colours for the same names live in style.css.
 const env = (top, horizon, ground, sun, floor = 0, far = 120) => ({
@@ -12,7 +12,7 @@ export const ENV = {
   ledger:   env('#6fb4dc', '#f7e8cc', '#ecd3a6', '#fffaf0'),
   cueform:  env('#0b1560', '#2a44d8', '#1c2fa6', '#4a66f5', 0, 135),
   grabbit:  env('#e8709a', '#ffc4d2', '#f09cb6', '#fff1f0'),
-  vidsize:  env('#e08f0c', '#ffd462', '#e9a526', '#fff3c4', 0, 130),
+  vidsize:  env('#061416', '#1c5250', '#0d2b2f', '#35756c', 0, 130),
   lastgig:  env('#081a25', '#8a4f55', '#2a2430', '#ffd9a0', 0, 150),
   boxcar:   env('#2a9fc4', '#c4edf3', '#7cc34a', '#fff6c8', 0, 130)
 };
