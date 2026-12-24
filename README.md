@@ -35,13 +35,29 @@ Horizon (the Rust rewrite of Minecraft Java) support is unofficial and experimen
 
 ## The website
 
-[vortexmc.space](https://vortexmc.space) is served from this repository's `main` branch by GitHub Pages: a merge to `main` is live within minutes. Each app has its own page (`orbit/`, `vortexmc/`, `ledger/`, `cueform/`, `grabbit/`, `vidsize/`, `lastgig/`, `boxcar/`), and `index.html` is the hub. They share the styles, scripts, fonts and 3D library in `universe/`.
+[vortexmc.space](https://vortexmc.space) is served from this repository's `main` branch by GitHub Pages: a merge to `main` is live within minutes. `index.html` shows every app at once, and each app has its own page (`orbit/`, `vortexmc/`, `ledger/` and so on). They share the styles, scripts, fonts and pictures in `swarm/`.
 
-- **After any change in `universe/css` or `universe/js`, run `node tools/stamp.mjs`.** It gives every CSS and JS address a new version, so browsers never mix old and new files. `node tools/stamp.mjs --check` tells you if it was forgotten.
-- The header and the rows of apps at the bottom (Orbit, the sun of the map, and the seven around it) are repeated in each page, so change them in all of them.
-- To look at it locally: `python3 -m http.server`, then open `http://localhost:8000`. Add `?stills` to an address to see the version without 3D, or `?3d` to keep the 3D on a slow computer.
-- The planets of VidSize, Grabbit and Ledger are built once, in `universe/js/newworlds.js`, and used by the map (`universe.js`) and the Orbit page (`planets.js`). After changing one, render its `universe/img/world-*.webp` picture again.
-- `universe/stills` holds one picture of each scene, for browsers without WebGL. Render them again when a scene changes.
+Every page is ordinary HTML that works by itself. Where the browser can, 64,000 little pieces (42,000 on a phone) draw the planets and the screenshots on top of it:
+
+| File in `swarm/js` | What it does |
+| --- | --- |
+| `apps.js` | The list of apps: name, one line, two background colors |
+| `main.js` | Scrolling, links between pages, and what the pieces should show |
+| `swarm.js`, `shaders.js`, `gl.js` | The pieces: how they move, react and are drawn |
+| `planets.js` | Each app's planet, and how its parts move |
+| `downloads.js` | Points the download buttons at the newest release on GitHub |
+
+- **After any change in `swarm/css` or `swarm/js`, run `node tools/stamp.mjs`.** It gives every CSS and JS address a new version, so browsers never mix old and new files, and it rewrites the lists of apps in every page. `node tools/stamp.mjs --check` tells you if it was forgotten.
+- To look at it locally: `python3 -m http.server`, then open `http://localhost:8000`. Add `?stills` to an address to see the site without the pieces, or `?3d` to keep them on a slow computer.
+- `universe/`, `hub/`, `shared/`, `site.js`, `style.css` and `vortex.js` belong to the earlier designs. No page uses them any more.
+
+### Adding an app
+
+1. Add it to `swarm/js/apps.js`. The home page makes room for it by itself, up to 16 apps.
+2. Copy an app's folder and change the words, the links and `data-repo`. Put its screenshots in `swarm/img` and name them in the page, with their sizes. A `<source>` holds the picture for phones.
+3. Add its colors and lettering to the list at the top of `swarm/css/style.css`. `--wide` is the width of the name at a letter size of 1.
+4. Give it a planet in `planets.js`. Until then it gets a plain one. Save a 480 by 480 picture of it as `swarm/img/<app>-planet.webp`, for browsers without the pieces.
+5. Run `node tools/stamp.mjs` and add the page to `sitemap.xml`.
 
 ## License
 

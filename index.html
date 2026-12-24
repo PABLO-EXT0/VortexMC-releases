@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="en" data-build="41cd099125">
+<html lang="en" data-build="22a1546b91">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apps by Pablo</title>
 <meta name="description" content="Orbit, the installer for Pablo's apps, and seven small apps: VortexMC, Ledger, Cueform, Grabbit, VidSize, Lastgig and Boxcar. A Minecraft launcher, a life organiser, a plugin-based music player, a video downloader, a video compressor, an internet quota watcher and a file sender.">
 <link rel="canonical" href="https://vortexmc.space/">
-<meta name="theme-color" content="#04191f">
+<meta name="theme-color" content="#f3efe9">
 <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Apps by Pablo">
-<meta property="og:title" content="Pick a world. Take it home.">
+<meta property="og:title" content="Pablo's apps">
 <meta property="og:description" content="Orbit and seven apps: VortexMC, Ledger, Cueform, Grabbit, VidSize, Lastgig and Boxcar.">
 <meta property="og:url" content="https://vortexmc.space/">
-<meta property="og:image" content="https://vortexmc.space/hub/og-universe.jpg">
+<meta property="og:image" content="https://vortexmc.space/swarm/og/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,72 +21,85 @@
 // Old VortexMC anchors, from when it was the home page.
 if (/^#(install|features|faq|flatpak)$/.test(location.hash)) location.replace('/vortexmc/' + location.hash);
 </script>
-<link rel="preload" href="/universe/fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/universe/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/universe/css/style.css?v=41cd099125">
-<script>try{if(localStorage.getItem('vmc-motion')==='calm')document.documentElement.classList.add('calm')}catch(e){}</script>
-<script type="module" src="/universe/js/main.js?v=41cd099125"></script>
+<link rel="preload" href="/swarm/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/swarm/css/style.css?v=22a1546b91">
+<script>
+// Pages wear the class "swarm" when the swarm can run. ?stills shows the site without it, ?3d keeps it on a slow computer.
+(function(d,q){try{if((localStorage.getItem('vmc-motion')||(matchMedia('(prefers-reduced-motion:reduce)').matches?'calm':''))==='calm')d.classList.add('calm')}catch(e){}
+if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','1svh')&&CSS.supports('color','color-mix(in srgb,red,red)'))d.classList.add('swarm')})(document.documentElement,location.search)
+</script>
+<script type="module" src="/swarm/js/main.js?v=22a1546b91" onerror="document.documentElement.classList.remove('swarm')"></script>
 </head>
-<body class="on-hub" data-page="" data-light="hub">
+<body>
 <a class="skip" href="#content">Skip to the text</a>
-
-<div id="flat" aria-hidden="true">
-  <img src="/universe/img/world-orbit.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-ledger.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-cueform.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480">
-  <img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480"></div>
-<div id="stage" aria-hidden="true"><picture><source id="still-tall" media="(max-aspect-ratio:8/10),(max-width:1000px) and (min-height:521px) and (max-aspect-ratio:12/10)"><img id="still" alt="" hidden></picture><canvas id="view"></canvas></div>
-<div class="bars" aria-hidden="true"><i></i><i></i></div>
-
-<header id="top">
-  <a class="brand" href="/"><span class="home">Pablo</span><span class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All worlds</span></a>
-  <a id="get" href="/" aria-label="Download" hidden>Download</a>
-  <button type="button" id="motion" aria-pressed="true">Motion on</button>
+<canvas id="swarm" aria-hidden="true"></canvas><i id="probe" aria-hidden="true"></i>
+<header id="top" class="first">
+  <a class="brand" href="/">Pablo's apps</a>
+  <a class="btn" id="get" href="/orbit/#download">Download</a>
+  <a class="btn line" id="all" href="/">All apps</a>
 </header>
 
 <main id="content" tabindex="-1">
-<div id="hub">
-  <div id="marks" aria-hidden="true">
-    <a href="/orbit/" data-app="orbit" tabindex="-1"><b>Orbit</b>Gets the apps</a>
-    <a href="/vortexmc/" data-app="vortexmc" tabindex="-1"><b>VortexMC</b>Minecraft launcher</a>
-    <a href="/ledger/" data-app="ledger" tabindex="-1"><b>Ledger</b>Alarms, money, timers</a>
-    <a href="/cueform/" data-app="cueform" tabindex="-1"><b>Cueform</b>Plugin-based music player</a>
-    <a href="/grabbit/" data-app="grabbit" tabindex="-1"><b>Grabbit</b>Video and playlist downloader</a>
-    <a href="/vidsize/" data-app="vidsize" tabindex="-1"><b>VidSize</b>Video compressor</a>
-    <a href="/lastgig/" data-app="lastgig" tabindex="-1"><b>Lastgig</b>Internet quota watcher</a>
-    <a href="/boxcar/" data-app="boxcar" tabindex="-1"><b>Boxcar</b>Files between PC and phone</a></div>
-  <div id="intro">
-    <h1 tabindex="-1">Pick a world. <br>Take it home.</h1>
-    <p>Seven apps by Pablo, circling Orbit, their installer. Choose a world<span class="tour">, or <span class="m">scroll</span><span class="t">swipe up</span> to pass them all</span>.</p>
-  </div>
-  <div id="stop" hidden aria-live="polite">
-    <article hidden><h2>Orbit</h2><p>One app to install and update Pablo's apps.</p><p class="go"><a class="btn" href="/orbit/">Land on Orbit</a><span>Windows, Linux and Android</span></p></article>
-    <article hidden><h2>VortexMC</h2><p>Every loader. One vortex.</p><p class="go"><a class="btn" href="/vortexmc/">Land on VortexMC</a><span>Windows and Linux</span></p></article>
-    <article hidden><h2>Ledger</h2><p>Group alarms, a daily routine, a budget and timers in one small app.</p><p class="go"><a class="btn" href="/ledger/">Land on Ledger</a><span>Android 8.0 or newer</span></p></article>
-    <article hidden><h2>Cueform</h2><p>A music player that plays through plugins you choose.</p><p class="go"><a class="btn" href="/cueform/">Land on Cueform</a><span>Windows, Linux and Android</span></p></article>
-    <article hidden><h2>Grabbit</h2><p>Grab it. All of it.</p><p class="go"><a class="btn" href="/grabbit/">Land on Grabbit</a><span>Windows, Linux and Android</span></p></article>
-    <article hidden><h2>VidSize</h2><p>Makes videos smaller and leaves the original alone.</p><p class="go"><a class="btn" href="/vidsize/">Land on VidSize</a><span>Windows, Linux and Android</span></p></article>
-    <article hidden><h2>Lastgig</h2><p>See which apps use your internet quota.</p><p class="go"><a class="btn" href="/lastgig/">Land on Lastgig</a><span>Windows, Linux and Android</span></p></article>
-    <article hidden><h2>Boxcar</h2><p>Files ride between your computer and your phone on a toy train.</p><p class="go"><a class="btn" href="/boxcar/">Land on Boxcar</a><span>Windows, Linux and Android</span></p></article>
-  </div>
-  <div id="ctl"><button id="tomap" type="button" hidden>Back to map</button><button id="prev" type="button" aria-label="Previous world" disabled><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="where">Tour</span><button id="next" type="button" aria-label="Next world"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-</div>
-</main>
+  <!-- list:home -->
+  <section class="step" data-step="home" id="apps">
+    <h1 class="sr">Pablo's apps</h1>
+    <div class="names">
+      <a class="fd" style="--i:0" href="#orbit" data-app="orbit"><img src="/swarm/img/orbit-planet.webp" alt="" width="480" height="480" loading="lazy"><span class="name">Orbit</span><small>One app that installs the rest.</small></a>
+      <a class="fd" style="--i:1" href="#vortexmc" data-app="vortexmc"><img src="/swarm/img/vortexmc-planet.webp" alt="" width="480" height="480" loading="lazy"><span class="name">VortexMC</span><small>Every loader. One vortex.</small></a>
+      <a class="fd" style="--i:2" href="#ledger" data-app="ledger"><img src="/swarm/img/ledger-planet.webp" alt="" width="480" height="480" loading="lazy"><span class="name">Ledger</span><small>Alarms, routine, money and timers.</small></a>
+      <a class="fd" style="--i:3" href="#cueform" data-app="cueform"><img src="/swarm/img/cueform-planet.webp" alt="" width="480" height="480" loading="lazy"><span class="name">Cueform</span><small>Music that plays through plugins you choose.</small></a>
+      <a class="fd" style="--i:4" href="#grabbit" data-app="grabbit"><img src="/swarm/img/grabbit-planet.webp" alt="" width="480" height="480" loading="lazy"><span class="name">Grabbit</span><small>Grab it. All of it.</small></a>
+      <a class="fd" style="--i:5" href="#vidsize" data-app="vidsize"><img src="/swarm/img/vidsize-planet.webp" alt="" width="480" height="480" loading="lazy"><span class="name">VidSize</span><small>Makes videos smaller.</small></a>
+      <a class="fd" style="--i:6" href="#lastgig" data-app="lastgig"><img src="/swarm/img/lastgig-planet.webp" alt="" width="480" height="480" loading="lazy"><span class="name">Lastgig</span><small>See what eats your internet quota.</small></a>
+      <a class="fd" style="--i:7" href="#boxcar" data-app="boxcar"><img src="/swarm/img/boxcar-planet.webp" alt="" width="480" height="480" loading="lazy"><span class="name">Boxcar</span><small>Files ride a toy train to your phone.</small></a>
+    </div>
+  </section>
+  <section class="step" data-step="planet" data-app="orbit" id="orbit">
+    <a class="frame" href="/orbit/" aria-hidden="true" tabindex="-1"><img src="/swarm/img/orbit-planet.webp" alt="" width="480" height="480" loading="lazy"></a>
+    <div class="copy"><div><h2 class="name">Orbit</h2><p class="line2 fd">One app that installs the rest.</p></div><a class="btn fd" href="/orbit/" aria-label="Open Orbit">Open</a></div>
+  </section>
+  <section class="step" data-step="planet" data-app="vortexmc" id="vortexmc">
+    <a class="frame" href="/vortexmc/" aria-hidden="true" tabindex="-1"><img src="/swarm/img/vortexmc-planet.webp" alt="" width="480" height="480" loading="lazy"></a>
+    <div class="copy"><div><h2 class="name">VortexMC</h2><p class="line2 fd">Every loader. One vortex.</p></div><a class="btn fd" href="/vortexmc/" aria-label="Open VortexMC">Open</a></div>
+  </section>
+  <section class="step" data-step="planet" data-app="ledger" id="ledger">
+    <a class="frame" href="/ledger/" aria-hidden="true" tabindex="-1"><img src="/swarm/img/ledger-planet.webp" alt="" width="480" height="480" loading="lazy"></a>
+    <div class="copy"><div><h2 class="name">Ledger</h2><p class="line2 fd">Alarms, routine, money and timers.</p></div><a class="btn fd" href="/ledger/" aria-label="Open Ledger">Open</a></div>
+  </section>
+  <section class="step" data-step="planet" data-app="cueform" id="cueform">
+    <a class="frame" href="/cueform/" aria-hidden="true" tabindex="-1"><img src="/swarm/img/cueform-planet.webp" alt="" width="480" height="480" loading="lazy"></a>
+    <div class="copy"><div><h2 class="name">Cueform</h2><p class="line2 fd">Music that plays through plugins you choose.</p></div><a class="btn fd" href="/cueform/" aria-label="Open Cueform">Open</a></div>
+  </section>
+  <section class="step" data-step="planet" data-app="grabbit" id="grabbit">
+    <a class="frame" href="/grabbit/" aria-hidden="true" tabindex="-1"><img src="/swarm/img/grabbit-planet.webp" alt="" width="480" height="480" loading="lazy"></a>
+    <div class="copy"><div><h2 class="name">Grabbit</h2><p class="line2 fd">Grab it. All of it.</p></div><a class="btn fd" href="/grabbit/" aria-label="Open Grabbit">Open</a></div>
+  </section>
+  <section class="step" data-step="planet" data-app="vidsize" id="vidsize">
+    <a class="frame" href="/vidsize/" aria-hidden="true" tabindex="-1"><img src="/swarm/img/vidsize-planet.webp" alt="" width="480" height="480" loading="lazy"></a>
+    <div class="copy"><div><h2 class="name">VidSize</h2><p class="line2 fd">Makes videos smaller.</p></div><a class="btn fd" href="/vidsize/" aria-label="Open VidSize">Open</a></div>
+  </section>
+  <section class="step" data-step="planet" data-app="lastgig" id="lastgig">
+    <a class="frame" href="/lastgig/" aria-hidden="true" tabindex="-1"><img src="/swarm/img/lastgig-planet.webp" alt="" width="480" height="480" loading="lazy"></a>
+    <div class="copy"><div><h2 class="name">Lastgig</h2><p class="line2 fd">See what eats your internet quota.</p></div><a class="btn fd" href="/lastgig/" aria-label="Open Lastgig">Open</a></div>
+  </section>
+  <section class="step" data-step="planet" data-app="boxcar" id="boxcar">
+    <a class="frame" href="/boxcar/" aria-hidden="true" tabindex="-1"><img src="/swarm/img/boxcar-planet.webp" alt="" width="480" height="480" loading="lazy"></a>
+    <div class="copy"><div><h2 class="name">Boxcar</h2><p class="line2 fd">Files ride a toy train to your phone.</p></div><a class="btn fd" href="/boxcar/" aria-label="Open Boxcar">Open</a></div>
+  </section>
+  <!-- /list -->
 
-<nav id="dock" aria-label="Apps">
-  <a href="/orbit/" data-app="orbit"><img src="/universe/img/world-orbit.webp" alt="" width="480" height="480"><span><b>Orbit</b><small>Installs and updates the apps</small></span></a>
-  <a href="/vortexmc/" data-app="vortexmc"><img src="/universe/img/world-vortexmc.webp" alt="" width="480" height="480"><span><b>VortexMC</b><small>Minecraft launcher</small></span></a>
-  <a href="/ledger/" data-app="ledger"><img src="/universe/img/world-ledger.webp" alt="" width="480" height="480"><span><b>Ledger</b><small>Alarms, routines, budget, timers</small></span></a>
-  <a href="/cueform/" data-app="cueform"><img src="/universe/img/world-cueform.webp" alt="" width="480" height="480"><span><b>Cueform</b><small>Plugin-based music player</small></span></a>
-  <a href="/grabbit/" data-app="grabbit"><img src="/universe/img/world-grabbit.webp" alt="" width="480" height="480"><span><b>Grabbit</b><small>Video and playlist downloader</small></span></a>
-  <a href="/vidsize/" data-app="vidsize"><img src="/universe/img/world-vidsize.webp" alt="" width="480" height="480"><span><b>VidSize</b><small>Video compressor</small></span></a>
-  <a href="/lastgig/" data-app="lastgig"><img src="/universe/img/world-lastgig.webp" alt="" width="480" height="480"><span><b>Lastgig</b><small>Internet quota watcher</small></span></a>
-  <a href="/boxcar/" data-app="boxcar"><img src="/universe/img/world-boxcar.webp" alt="" width="480" height="480"><span><b>Boxcar</b><small>Files between PC and phone</small></span></a>
-  <i id="playhead" aria-hidden="true"></i>
-</nav>
+  <div class="sheet last">
+    <section>
+      <h2>Start with Orbit</h2>
+      <p class="big">Orbit installs the other apps and keeps them up to date. Every app also has its own page and its own download.</p>
+      <p class="go"><a class="btn" href="/orbit/#download">Get Orbit</a><a class="btn line" href="https://github.com/PABLO-EXT0">Source code</a></p>
+    </section>
+    <footer class="end">
+      <!-- list:end -->
+      <nav aria-label="All apps"><a href="/orbit/">Orbit</a><a href="/vortexmc/">VortexMC</a><a href="/ledger/">Ledger</a><a href="/cueform/">Cueform</a><a href="/grabbit/">Grabbit</a><a href="/vidsize/">VidSize</a><a href="/lastgig/">Lastgig</a><a href="/boxcar/">Boxcar</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
+      <!-- /list -->
+    </footer>
+  </div>
+</main>
 </body>
 </html>
