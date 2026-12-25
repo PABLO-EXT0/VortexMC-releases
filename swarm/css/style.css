@@ -158,6 +158,8 @@ th,td{padding:12px 16px 12px 0;border-top:1px solid var(--line)}thead th{border:
 .swarm .names{position:fixed;inset:0;z-index:2;display:block;pointer-events:none}
 .swarm .names a{position:absolute;min-height:44px;--max:clamp(20px,min(2.7vw,4.3vh),46px)}
 .swarm .names img{display:none}
+/* a finger resting on a planet plays it, so it must not select words or open the link's menu */
+.swarm .names,.swarm .names a,.swarm [data-step=planet] .frame,.swarm [data-step=why] .frame{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .swarm .names .name{transition:transform .5s var(--ease);display:block}
 .swarm .names small{opacity:0;transform:translateY(-5px);transition:opacity .3s,transform .5s var(--ease)}
 .swarm .names .hot .name,.swarm .names a:focus-visible .name{transform:scale(1.1)}

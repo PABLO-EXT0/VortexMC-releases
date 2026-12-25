@@ -2,10 +2,11 @@
 // main.js says what to show with show(); everything here is about how the pieces get there and how they react.
 //
 // Sizes: main.js speaks in CSS pixels. In here the window is 2 units high, with 0,0 in the middle.
-import { APPS, HOME_TINT } from './apps.js?v=736bccc4f6';
-import { GL, clamp, damp, linear, mix } from './gl.js?v=736bccc4f6';
-import { EYE, TW, programs } from './shaders.js?v=736bccc4f6';
-import { RADIUS, TURN, eul, gen, genAll } from './planets.js?v=736bccc4f6';
+import { APPS, HOME_TINT } from './apps.js?v=86ddc807ba';
+import { GL, clamp, damp, linear, mix } from './gl.js?v=86ddc807ba';
+import { EYE, TW, programs } from './shaders.js?v=86ddc807ba';
+import { RADIUS, TURN, blocks, eul, gen, genAll } from './planets.js?v=86ddc807ba';
+import { SHAPES, sample } from './shapes.js?v=86ddc807ba';
 
 const MOST = 16; // planets the shaders have room for (they keep one spare)
 const kinds = APPS.slice(0, MOST).map(a => a.planet || a.id).map(k => (RADIUS[k] ? k : 'plain'));
@@ -21,6 +22,8 @@ export class Swarm {
     this.pointer = { x: 0, y: 0, on: false, down: false, mouse: false, pull: 0 };
     this.focus = -1; // the planet whose name has the keyboard's focus
     this.hover = -1;
+    this.held = -1; // the planet a finger is resting on
+    this.peeked = { i: -1, until: 0 }; // the planet that was tapped to see what it does
     this.sharp = 1; // goes down on a computer that can't keep up
     this.now = 0;
     this.shapes = new Map(); this.pictures = new Map();
@@ -49,6 +52,11 @@ export class Swarm {
     this.tint = tints.home.map(c => [...c]); this.flat = 0; this.home = 1; this.box = [0, 0, 1, 1];
     // Every planet has its own clock, energy and lean, so touching one does not disturb the others.
     this.life = kinds.map((_, i) => ({ clock: i * 7.3, energy: 0, x: 0, y: 0 }));
+    // What each planet turns into: how far it has, and which of its models it showed last.
+    this.morphs = kinds.map(() => ({ k: 0, shown: -1, since: 0 }));
+    this.um = new Float32Array((MOST + 1) * 4); this.mz = new Float32Array((MOST + 1) * 4); this.made = null; this.models = new Map();
+    const g = gl.g, model = (Type, inside, type) => ({ data: new Type(cells * 4), tex: gl.texture(TW, th, inside, type, null), type });
+    this.model = { Q: model(Float32Array, g.RGBA32F, g.FLOAT), N: model(Float32Array, g.RGBA32F, g.FLOAT), C: model(Uint8Array, g.RGBA8, g.UNSIGNED_BYTE) };
     this.states = new Float32Array((MOST + 1) * 4); this.spins = new Float32Array((MOST + 1) * 9); this.leans = new Float32Array((MOST + 1) * 9);
   }
 
@@ -59,7 +67,7 @@ export class Swarm {
     const here = () => { const g = job.counts ? genAll(job.kinds, job.counts, job.cols, job.rows) : gen(job.kinds[0], job.cols, job.rows, job.slot); return g; };
     if (this.worker === undefined) {
       try {
-        this.worker = new Worker(new URL('./planets.worker.js?v=736bccc4f6', import.meta.url), { type: 'module' });
+        this.worker = new Worker(new URL('./planets.worker.js?v=86ddc807ba', import.meta.url), { type: 'module' });
         this.worker.onmessage = ({ data }) => { this.jobs.get(data.id)?.done(data); this.jobs.delete(data.id); };
         this.worker.onerror = () => { this.worker = null; for (const j of this.jobs.values()) j.done(j.here()); this.jobs.clear(); };
       } catch { this.worker = null; }
@@ -153,7 +161,8 @@ export class Swarm {
     if (on !== this.hover) { this.hover = on; this.onTouch?.(on); }
     this.awake = mine;
     kinds.forEach((kind, i) => {
-      const a = this.life[i], me = i === mine, near = p.on && shown && (f.home ? i === on : i === f.app), [cx, cy, , r] = shown ? f.spots.subarray(i * 4, i * 4 + 4) : [0, 0, 0, 1];
+      // the pointer no longer sets off a planet's trick: it turns into what its app does instead
+      const a = this.life[i], me = i === mine && i !== on, near = p.on && shown && (f.home ? i === on : i === f.app), [cx, cy, , r] = shown ? f.spots.subarray(i * 4, i * 4 + 4) : [0, 0, 0, 1];
       a.energy = damp(a.energy, +me, me ? 5 : 2.6, dt);
       a.clock += dt * (this.calm ? 0 : 1.15 + a.energy * 1.5);
       a.x = damp(a.x, near ? clamp((x - cx) / r, -1.3, 1.3) * 0.62 : 0, 4, dt);
@@ -163,6 +172,51 @@ export class Swarm {
       this.leans.set(eul(a.y + Math.sin(this.now * 0.5 + i) * 0.09 * sway, a.x + Math.sin(this.now * 0.37 + i * 2) * 0.16 * sway, 0), i * 9);
       this.states.set([a.clock % 4000, a.energy, (1 + a.energy * (f.home ? 0.17 : 0.05)) / RADIUS[kind], 0], i * 4);
     });
+    this.morph(dt, on);
+  }
+
+  /* ---- what a planet turns into ---- */
+  // A planet plays under the mouse or the keyboard's focus, under a resting finger, and for a while after a tap.
+  plays(i, on) {
+    const mouse = this.pointer.mouse && this.pointer.on;
+    return (i === on && (mouse || i === this.focus)) || i === this.held || (i === this.peeked.i && this.now < this.peeked.until);
+  }
+  peek(i, seconds) { this.peeked = { i, until: this.now + seconds }; this.wake(); }
+  morph(dt, on) {
+    const f = this.to, layout = f.picture ? null : f.home ? f.key : 'planet ' + f.app;
+    // The models are laid out for one arrangement of pieces. Another one waits until they have all gone back.
+    if (layout && layout !== this.made && this.morphs.every(m => !m.k)) {
+      this.made = layout;
+      for (const t of Object.values(this.model)) t.data.fill(0);
+    }
+    const here = layout !== null && layout === this.made;
+    if (here) {
+      this.mz.set(f.spots);
+      // a planet alone on screen nearly fills it: its model, which is taller than the planet, is drawn a little smaller
+      if (!f.home) for (let i = 3; i < this.mz.length; i += 4) this.mz[i] *= 0.84;
+    }
+    this.morphs.forEach((m, i) => {
+      const want = here && this.trip > 0.9 && (f.home || i === f.app) && this.plays(i, on) && !!SHAPES[APPS[i].id];
+      if (want && !m.k) { m.shown++; m.since = this.now; this.load(i, m.shown, f); }
+      // with motion off it is simply there
+      m.k = this.calm ? +want : clamp(m.k + (want ? dt / 0.75 : -dt / (here ? 0.6 : 0.25)));
+      this.um.set([m.k, this.calm ? 0.3 : this.now - m.since, 0, 0], i * 4);
+    });
+  }
+  // Writes planet i's next model into the pieces that make up that planet.
+  load(i, turn, f) {
+    const list = SHAPES[APPS[i].id], which = turn % list.length;
+    const block = f.home ? blocks(f.counts, kinds.length, this.cols, this.rows)[i] : { x: 0, y: 0, w: this.cols, h: this.rows };
+    const n = block.w * block.h, key = [APPS[i].id, which, n, block.w].join();
+    if (!this.models.has(key)) this.models.set(key, sample(list[which], n, 1.2, block.w));
+    const made = this.models.get(key), { g } = this.gl;
+    for (const [name, t] of Object.entries(this.model)) {
+      for (let v = 0; v < block.h; v++) t.data.set(made[name].subarray(v * block.w * 4, (v + 1) * block.w * 4), ((block.y + v) * this.cols + block.x) * 4);
+      // which planet a piece belongs to; 0 is left for the pieces that have no model
+      if (name === 'N') for (let v = 0; v < block.h; v++) for (let u = 0; u < block.w; u++) t.data[((block.y + v) * this.cols + block.x + u) * 4 + 3] = i + 1;
+      g.bindTexture(g.TEXTURE_2D, t.tex);
+      g.texSubImage2D(g.TEXTURE_2D, 0, 0, 0, TW, this.th, g.RGBA, t.type, t.data);
+    }
   }
 
   /* ---- drawing ---- */
@@ -204,7 +258,7 @@ export class Swarm {
     this.change();
     if (!this.to) return;
     const { gl, programs: pr, from: A, to: B, pointer: p, calm } = this, { g } = gl, { W, H } = this;
-    const x = (p.x * 2 - W) / H, y = 1 - (p.y / H) * 2, big = B.home ? 0.5 : 1;
+    const x = (p.x * 2 - W) / H, y = 1 - (p.y / H) * 2;
 
     // While nothing moves, get the next shapes ready, one at a time.
     if (this.soon && this.trip > 1.6 && this.now > (this.nextUp || 0)) {
@@ -225,7 +279,7 @@ export class Swarm {
 
     const none = { p: null, n: null, c: null }, sa = A.picture ? none : this.shapeOf(A) || none, sb = B.picture ? none : this.shapeOf(B) || none;
     const both = { oP: sa.p, oC: sb.p, nP: sa.n, nC: sb.n, rP: A.box, rC: B.box, fP: [A.picture, A.home, 0], fC: [B.picture, B.home, 0], zP: A.spots, zC: B.spots, st: this.states, B: this.spins, G: this.leans, time: this.now % 600 };
-    const reach = (this.stacked ? 0.15 : 0.2) * big, held = p.down && p.mouse;
+    const reach = this.stacked ? 0.15 : 0.2, held = p.down && p.mouse;
     if (calm) { // no flying: the pieces are simply there, and follow the pointer's lean
       gl.into(this.places, pr.set, both);
       if (this.jump) { gl.into(this.speeds, pr.still, {}); this.jump = false; this.trip = 9; }
@@ -233,10 +287,12 @@ export class Swarm {
       this.left = Math.min(this.left + dt, 0.05);
       while (this.left >= 1 / 61) {
         this.left -= 1 / 60; this.trip += 1.25 / 60;
+        // Only screenshots are pushed about by the pointer: a planet that twitched and came back looked broken.
+        const touch = B.picture ? 1 : 0;
         gl.into(this.speeds, pr.speed, {
           tp: this.places.now.t, tv: this.speeds.now.t, ...both, dt: 1 / 60, tr: this.trip,
-          pt: [x, y, held ? reach * 2.1 : reach * (B.picture ? 0.8 : 1) * (1 + this.quick * 0.35), this.press], pv: this.pull,
-          loose: Math.max(this.loose, this.swirl * 0.8), push: (held ? 95 : B.picture ? 7 : B.home ? 12 : 18) + this.quick * (B.picture ? 14 : B.home ? 34 : 62),
+          pt: [x, y, held ? reach * 2.1 : reach * 0.8 * (1 + this.quick * 0.35), this.press * touch], pv: touch ? this.pull : [0, 0, 0],
+          loose: Math.max(this.loose, this.swirl * 0.8), push: (held ? 95 : 7) + this.quick * 14,
           burst: this.burst * 7, swirl: this.swirl * this.swirl * (B.home ? 26 : 15),
         });
         gl.into(this.places, pr.place, { tp: this.places.now.t, tv: this.speeds.now.t, dt: 1 / 60 });
@@ -259,7 +315,7 @@ export class Swarm {
     gl.fill();
     g.depthMask(true); g.clear(g.DEPTH_BUFFER_BIT); g.enable(g.DEPTH_TEST);
     const near = 0.3, far = 20, view = [(EYE * H) / W, 0, 0, 0, 0, EYE, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, (-EYE * (far + near) + 2 * far * near) / (near - far), EYE];
-    gl.use(pr.piece, { tp: this.places.now.t, tv: this.speeds.now.t, cP: sa.c, cC: sb.c, ...both, sP: A.picture && this.picture(A.src), sC: B.picture && this.picture(B.src), VP: view, L: [-0.5, 0.8, 0.75], lit: 1 });
+    gl.use(pr.piece, { tp: this.places.now.t, tv: this.speeds.now.t, cP: sa.c, cC: sb.c, ...both, aQ: this.model.Q.tex, aN: this.model.N.tex, aC: this.model.C.tex, um: this.um, mz: this.mz, sP: A.picture && this.picture(A.src), sC: B.picture && this.picture(B.src), VP: view, L: [-0.5, 0.8, 0.75], lit: 1 });
     g.bindVertexArray(gl.none);
     g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, this.count);
   }

@@ -45,6 +45,7 @@ Every page is ordinary HTML that works by itself. Where the browser can, 64,000 
 | `main.js` | Scrolling, links between pages, and what the pieces should show |
 | `swarm.js`, `shaders.js`, `gl.js` | The pieces: how they move, react and are drawn |
 | `planets.js` | Each app's planet, and how its parts move |
+| `shapes.js` | What each planet turns into under the pointer or a resting finger |
 | `downloads.js` | Points the download buttons at the newest release on GitHub |
 
 - **After any change in `swarm/css` or `swarm/js`, run `node tools/stamp.mjs`.** It gives every CSS and JS address a new version, so browsers never mix old and new files, and it rewrites the lists of apps in every page. `node tools/stamp.mjs --check` tells you if it was forgotten.
