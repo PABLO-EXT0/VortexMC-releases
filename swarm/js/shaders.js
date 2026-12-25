@@ -2,8 +2,8 @@
 // Names ending in P are the shape the pieces come from, names ending in C the one they are going to.
 //   aQ aN aC the models planets turn into (shapes.js), um how far each has turned and for how long, mz where it is
 //   fP, fC   1 0 0 for a picture, 0 1 0 for the home page, 0 0 0 for one planet     rP, rC   middle and size of the shape
-import { MOVE } from './planets.js?v=8b607699a5';
-import { MORPH } from './shapes.js?v=8b607699a5';
+import { MOVE } from './planets.js?v=f3eb83909e';
+import { MORPH } from './shapes.js?v=f3eb83909e';
 
 export const TW = 256; // pieces per row in the textures that hold them
 export const EYE = 4.2; // how far away the viewer is
