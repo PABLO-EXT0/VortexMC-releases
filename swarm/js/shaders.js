@@ -1,7 +1,9 @@
 // The programs that move and draw the pieces on the graphics card. cols by rows is how many pieces there are.
 // Names ending in P are the shape the pieces come from, names ending in C the one they are going to.
+//   aQ aN aC the models planets turn into (shapes.js), um how far each has turned and for how long, mz where it is
 //   fP, fC   1 0 0 for a picture, 0 1 0 for the home page, 0 0 0 for one planet     rP, rC   middle and size of the shape
-import { MOVE } from './planets.js?v=736bccc4f6';
+import { MOVE } from './planets.js?v=86ddc807ba';
+import { MORPH } from './shapes.js?v=86ddc807ba';
 
 export const TW = 256; // pieces per row in the textures that hold them
 export const EYE = 4.2; // how far away the viewer is
@@ -31,7 +33,8 @@ void main(){ivec2 c=ivec2(gl_FragCoord.xy);vec3 n;o=vec4(place(c.y*${TW}+c.x,tru
     still: 'out vec4 o;void main(){o=vec4(0.,0.,0.,1.);}',
     // A new trip begins: every piece counts as belonging to the old shape again.
     leave: 'uniform sampler2D t;out vec4 o;void main(){o=vec4(texelFetch(t,ivec2(gl_FragCoord.xy),0).xyz,0.);}',
-    pieceShape: `uniform sampler2D tp,tv,cP,cC;uniform mat4 VP;uniform vec3 L;${target}
+    pieceShape: `uniform sampler2D tp,tv,cP,cC,aQ,aN,aC;uniform mat4 VP;uniform vec3 L;uniform vec4 um[17],mz[17];${target}
+${MORPH}
 out vec2 q;out vec2 suv;out vec4 col;out float mP,mC,mx,sh,hi;
 void main(){int i=gl_InstanceID;ivec2 c=ivec2(i%${TW},i/${TW});vec4 P=texelFetch(tp,c,0),V=texelFetch(tv,c,0);vec2 k=vec2(float(gl_VertexID&1),float(gl_VertexID>>1));q=k*2.-1.;float r=h11(float(i)+.5);
  float w=V.w;vec3 no;vec4 tt=place(i,w>.5,no);vec3 t=tt.xyz;col=mix(texelFetch(cP,c,0),texelFetch(cC,c,0),w);float far=clamp(max(0.,length(t-P.xyz)-.05)*2.2,0.,1.),sp=clamp(length(V.xyz)*.35,0.,1.),m=mix(fP.x,fC.x,w);
@@ -40,7 +43,16 @@ void main(){int i=gl_InstanceID;ivec2 c=ivec2(i%${TW},i/${TW});vec4 P=texelFetch
  v=v*co+cross(ax,v)*s+ax*dot(ax,v)*(1.-co);n=n*co+cross(ax,n)*s+ax*dot(ax,n)*(1.-co);if(n.z<0.)n=-n;
  n=normalize(mix(mix(no,n,.12),n,max(m,far)));float df=clamp(dot(n,normalize(L)),0.,1.);sh=mix(.6+.56*df,1.,m*(1.-far));hi=pow(clamp(dot(n,normalize(vec3(-.3,.55,1.))),0.,1.),22.)*.3*(1.-m*(1.-far));
  suv=(vec2(float(i%${cols}),float(i/${cols}))+.5+vec2(q.x,-q.y)*.5*(1.+.05*(1.-far)))/GD;mP=fP.x;mC=fC.x;mx=w;
- gl_Position=VP*vec4(P.xyz+v,1.);}`,
+ vec3 pos=P.xyz;vec4 mn=texelFetch(aN,c,0);
+ if(mn.w>.5){int g=int(mn.w)-1;float how=um[g].x;if(how>0.){
+  // each piece sets off at its own moment and swirls over
+  float go=clamp(how*1.45-fract(r*71.)*.45,0.,1.);go=go*go*(3.-2.*go);
+  vec4 mq=texelFetch(aQ,c,0),mc=texelFetch(aC,c,0),z=mz[g];vec3 to=mq.xyz,tn=mn.xyz;float age=um[g].y;anim(int(mq.w+.5),to,tn,age);
+  float sway=.42+sin(age*.9)*.32;to=z.xyz+G[g]*ry(to,sway)*.98*z.w;tn=G[g]*ry(tn,sway);
+  float arc=sin(go*3.14159);pos=z.xyz+ry(mix(P.xyz,to,go)-z.xyz,arc*1.2)*(1.+arc*.22);
+  v=mix(v,vec3(q*mc.a*.08*z.w*(.85+r*.35),0.),go);n=normalize(mix(n,tn,go)+1e-4);col.rgb=mix(col.rgb,mc.rgb,go);
+  sh=mix(sh,.6+.56*clamp(dot(n,normalize(L)),0.,1.),go);hi=mix(hi,pow(clamp(dot(n,normalize(vec3(-.3,.55,1.))),0.,1.),22.)*.3,go);mP*=1.-go;mC*=1.-go;}}
+ gl_Position=VP*vec4(pos+v,1.);}`,
     piece: `in vec2 q;in vec2 suv;in vec4 col;in float mP,mC,mx,sh,hi;out vec4 o;uniform sampler2D sP,sC;uniform float lit;
 void main(){float m=mix(mP,mC,mx);float d=mix(dot(q,q),0.,m);if(d>1.)discard;vec3 a=mP>.5?texture(sP,suv,-.5).rgb:col.rgb,b=mC>.5?texture(sC,suv,-.5).rgb:col.rgb;vec3 c=mix(a,b,mx);o=vec4((c*sh+hi)*lit,1.);}`,
     // Behind the pieces: the app's two colors, and soft shadows under planets and pictures.

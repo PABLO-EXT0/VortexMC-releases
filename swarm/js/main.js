@@ -2,10 +2,10 @@
 //
 // Each page is ordinary HTML that works without any of this. When the swarm can run, <html> has the class "swarm": the
 // steps become empty stretches of page, their words stay in place on screen, and the pieces draw the pictures.
-import { APPS } from './apps.js?v=736bccc4f6';
-import { clamp } from './gl.js?v=736bccc4f6';
-import { Swarm } from './swarm.js?v=736bccc4f6';
-import { wireDownloads } from './downloads.js?v=736bccc4f6';
+import { APPS } from './apps.js?v=86ddc807ba';
+import { clamp } from './gl.js?v=86ddc807ba';
+import { Swarm } from './swarm.js?v=86ddc807ba';
+import { wireDownloads } from './downloads.js?v=86ddc807ba';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const root = document.documentElement, body = document.body, top = $('#top');
@@ -170,7 +170,8 @@ document.addEventListener('focusout', () => { if (swarm) swarm.focus = -1; });
 
 /* ---- the pointer ---- */
 let pressed = false;
-const overUI = e => !!e.target.closest?.('a:not(.names a),button,summary,.sheet,code');
+// the planet beside an app's name on the first page is a link too, and plays like the others
+const overUI = e => !!e.target.closest?.('a:not(.names a,[data-step=planet] .frame),button,summary,.sheet,code');
 function point(e, on = true) {
   if (!swarm) return;
   const p = swarm.pointer;
@@ -190,6 +191,31 @@ document.addEventListener('pointerleave', () => { if (swarm) swarm.pointer.on = 
 // A finger that scrolls still brushes through the pieces.
 addEventListener('touchmove', e => { if (swarm && !overUI(e)) point(e.touches[0]); }, { passive: true });
 for (const type of ['touchend', 'touchcancel']) addEventListener(type, () => { pressed = false; if (swarm) { swarm.pointer.on = swarm.pointer.down = false; swarm.wake(); } }, { passive: true });
+
+/* ---- fingers: a phone has no hover ---- */
+// Resting a finger on a planet makes it play; a quick tap still opens the app, and a finger that moves is scrolling.
+// Beside an app's own words, where a tap opens nothing, a tap plays it for a few seconds.
+let finger = null, swallow = 0;
+function letGo() {
+  if (!finger) return;
+  clearTimeout(finger.timer);
+  if (finger.held) swallow = performance.now() + 500; // the click that ends a long rest is not a tap
+  finger = null;
+  if (swarm) { swarm.held = -1; swarm.wake(); }
+}
+addEventListener('pointerdown', e => {
+  letGo(); swallow = 0;
+  if (e.pointerType === 'mouse' || !swarm || !staged() || overUI(e) || scrollY > sheetTop() - 60) return;
+  const i = swarm.pick(e.clientX, e.clientY);
+  if (i < 0) return;
+  if (app && steps[at]?.dataset.step === 'why') return swarm.peek(i, 4);
+  finger = { x: e.clientX, y: e.clientY, held: false };
+  finger.timer = setTimeout(() => { finger.held = true; swarm.held = i; swarm.wake(); }, 320);
+});
+addEventListener('pointermove', e => { if (finger && e.pointerType !== 'mouse' && Math.hypot(e.clientX - finger.x, e.clientY - finger.y) > 10) letGo(); }, { passive: true });
+for (const type of ['pointerup', 'pointercancel', 'blur']) addEventListener(type, letGo);
+addEventListener('contextmenu', e => { if (finger) e.preventDefault(); }); // no menu under a resting finger
+addEventListener('click', e => { if (performance.now() < swallow) { e.preventDefault(); e.stopImmediatePropagation(); swallow = 0; } }, true);
 
 function touched(i) { // the planet under the pointer
   $$('.names a', main).forEach((a, k) => a.classList.toggle('hot', k === i));

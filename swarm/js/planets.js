@@ -1082,30 +1082,35 @@ export const TURN = {
   underpass: t => [0.5, Math.sin(t * 0.25) * 0.55 - 0.15, 0],
   plain: t => [0, Math.sin(t * 0.6) * 0.6, 0],
 };
-// All planets at once, sharing the pieces: `counts` says how many planets each row holds.
+// All planets at once, sharing the pieces: `counts` says how many planets each row holds. blocks() says which
+// rectangle of the grid of pieces each planet gets.
+export function blocks(counts, n, cols, rows) {
+  const out = [];
+  let y = 0;
+  counts.forEach((c, r) => {
+    const y1 = r === counts.length - 1 ? rows : Math.round(y + (rows * c) / n);
+    for (let i = 0; i < c; i++) {
+      const x = Math.round((i * cols) / c);
+      out.push({ x, y, w: Math.round(((i + 1) * cols) / c) - x, h: y1 - y });
+    }
+    y = y1;
+  });
+  return out;
+}
 export function genAll(kinds, counts, cols, rows) {
   const N = cols * rows,
     P = new Float32Array(N * 4),
     M = new Float32Array(N * 4),
-    K = new Uint8Array(N * 4),
-    n = kinds.length;
-  let y = 0,
-    k = 0;
-  counts.forEach((c, r) => {
-    const y1 = r === counts.length - 1 ? rows : Math.round(y + (rows * c) / n);
-    for (let i = 0; i < c; i++, k++) {
-      const x0 = Math.round((i * cols) / c),
-        w = Math.round(((i + 1) * cols) / c) - x0,
-        g = gen(kinds[k], w, y1 - y, k);
-      for (let v = 0; v < y1 - y; v++) {
-        const f = v * w * 4,
-          t = ((y + v) * cols + x0) * 4;
-        P.set(g.P.subarray(f, f + w * 4), t);
-        M.set(g.M.subarray(f, f + w * 4), t);
-        K.set(g.K.subarray(f, f + w * 4), t);
-      }
+    K = new Uint8Array(N * 4);
+  blocks(counts, kinds.length, cols, rows).forEach(({ x, y, w, h }, k) => {
+    const g = gen(kinds[k], w, h, k);
+    for (let v = 0; v < h; v++) {
+      const f = v * w * 4,
+        t = ((y + v) * cols + x) * 4;
+      P.set(g.P.subarray(f, f + w * 4), t);
+      M.set(g.M.subarray(f, f + w * 4), t);
+      K.set(g.K.subarray(f, f + w * 4), t);
     }
-    y = y1;
   });
   return { P, M, K };
 }
