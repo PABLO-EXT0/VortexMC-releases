@@ -2,11 +2,11 @@
 // main.js says what to show with show(); everything here is about how the pieces get there and how they react.
 //
 // Sizes: main.js speaks in CSS pixels. In here the window is 2 units high, with 0,0 in the middle.
-import { APPS, HOME_TINT } from './apps.js?v=86ddc807ba';
-import { GL, clamp, damp, linear, mix } from './gl.js?v=86ddc807ba';
-import { EYE, TW, programs } from './shaders.js?v=86ddc807ba';
-import { RADIUS, TURN, blocks, eul, gen, genAll } from './planets.js?v=86ddc807ba';
-import { SHAPES, sample } from './shapes.js?v=86ddc807ba';
+import { APPS, HOME_TINT } from './apps.js?v=8b607699a5';
+import { GL, clamp, damp, linear, mix } from './gl.js?v=8b607699a5';
+import { EYE, TW, programs } from './shaders.js?v=8b607699a5';
+import { RADIUS, TURN, blocks, eul, gen, genAll } from './planets.js?v=8b607699a5';
+import { SHAPES, sample } from './shapes.js?v=8b607699a5';
 
 const MOST = 16; // planets the shaders have room for (they keep one spare)
 const kinds = APPS.slice(0, MOST).map(a => a.planet || a.id).map(k => (RADIUS[k] ? k : 'plain'));
@@ -44,6 +44,7 @@ export class Swarm {
     const p = this.programs = {};
     for (const name of ['speed', 'place', 'set', 'still', 'leave', 'back']) p[name] = gl.program(code[name]);
     p.piece = gl.program(code.piece, code.pieceShape);
+    p.turning = gl.program(code.piece, code.turningShape);
 
     this.from = this.to = this.wanted = null;
     this.trip = 0; // how far along the change of shape is; everything has arrived at about 1
@@ -67,7 +68,7 @@ export class Swarm {
     const here = () => { const g = job.counts ? genAll(job.kinds, job.counts, job.cols, job.rows) : gen(job.kinds[0], job.cols, job.rows, job.slot); return g; };
     if (this.worker === undefined) {
       try {
-        this.worker = new Worker(new URL('./planets.worker.js?v=86ddc807ba', import.meta.url), { type: 'module' });
+        this.worker = new Worker(new URL('./planets.worker.js?v=8b607699a5', import.meta.url), { type: 'module' });
         this.worker.onmessage = ({ data }) => { this.jobs.get(data.id)?.done(data); this.jobs.delete(data.id); };
         this.worker.onerror = () => { this.worker = null; for (const j of this.jobs.values()) j.done(j.here()); this.jobs.clear(); };
       } catch { this.worker = null; }
@@ -315,7 +316,8 @@ export class Swarm {
     gl.fill();
     g.depthMask(true); g.clear(g.DEPTH_BUFFER_BIT); g.enable(g.DEPTH_TEST);
     const near = 0.3, far = 20, view = [(EYE * H) / W, 0, 0, 0, 0, EYE, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, (-EYE * (far + near) + 2 * far * near) / (near - far), EYE];
-    gl.use(pr.piece, { tp: this.places.now.t, tv: this.speeds.now.t, cP: sa.c, cC: sb.c, ...both, aQ: this.model.Q.tex, aN: this.model.N.tex, aC: this.model.C.tex, um: this.um, mz: this.mz, sP: A.picture && this.picture(A.src), sC: B.picture && this.picture(B.src), VP: view, L: [-0.5, 0.8, 0.75], lit: 1 });
+    const turning = this.um.some((v, i) => i % 4 === 0 && v > 0);
+    gl.use(turning ? pr.turning : pr.piece, { tp: this.places.now.t, tv: this.speeds.now.t, cP: sa.c, cC: sb.c, ...both, aQ: this.model.Q.tex, aN: this.model.N.tex, aC: this.model.C.tex, um: this.um, mz: this.mz, sP: A.picture && this.picture(A.src), sC: B.picture && this.picture(B.src), VP: view, L: [-0.5, 0.8, 0.75], lit: 1 });
     g.bindVertexArray(gl.none);
     g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, this.count);
   }
