@@ -12,5 +12,6 @@ export const APPS = [
   { id: 'lastgig', name: 'Lastgig', line: 'See what eats your internet quota.', tint: ['#3a1c1a', '#150908'] },
   { id: 'boxcar', name: 'Boxcar', line: 'Files ride a toy train to your phone.', tint: ['#0f3045', '#051119'] },
   { id: 'sleeve', name: 'Sleeve', line: 'Every day is a card.', tint: ['#3a1826', '#15090e'] },
+  { id: 'underpass', name: 'Underpass', line: 'Your own VPN, drawn as a road.', tint: ['#22301a', '#0b1009'] },
 ];
 export const HOME_TINT = ['#1c1e2a', '#08090d'];
