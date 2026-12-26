@@ -1,0 +1,140 @@
+/* The first page: every app on one map. The app pages have style.css; this page has only this file.
+   The layout is one screen that never scrolls. */
+@font-face{font-family:'Instrument Sans';src:url(/swarm/fonts/instrument-sans.woff2) format('woff2');font-weight:400 700;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font:100%/1.35 "Instrument Sans",system-ui,sans-serif;color-scheme:dark;--ink:#f7f7ff;--muted:#a6aec4;--line:#c8d3ff29;--veil:#b4c1ff12;--gold:#ffda8a;--pad:clamp(22px,3.3vw,74px);--head:clamp(74px,10.6svh,110px);--footer:clamp(74px,10.7svh,110px);--ease:cubic-bezier(.22,.7,.22,1)}
+html,body{margin:0;min-height:100%;background:#070914;color:var(--ink)}
+body{--accent:#ffda8a;--smoke:#182246;--deep:#070916;--hot:#4e587e;-webkit-font-smoothing:antialiased}
+a,button,input{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none}
+button,input{border:0;background:transparent;padding:0}
+button,a{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+button,input,a,nav{user-select:none}
+h1,p{margin:0}
+svg{display:block}
+i{display:inline-flex;align-items:center;justify-content:center;flex:none}
+i svg{width:1.15em;height:1.15em}
+#stage{width:100%;height:100svh;min-height:560px;position:relative;display:grid;grid-template-rows:var(--head) minmax(0,1fr);overflow:hidden;isolation:isolate}
+#sky{inset:0;position:fixed;overflow:hidden;background:radial-gradient(ellipse at 53% 48%,#171c36 0%,#090f23 44%,#050813 80%);pointer-events:none}
+#dust,#twinkle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#twinkle b{position:absolute;width:var(--w);height:var(--w);background:#d6e5ff;clip-path:polygon(50% 0,58% 40%,100% 50%,58% 58%,50% 100%,41% 58%,0 50%,41% 41%);animation:shine var(--s) ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes shine{0%,15%{opacity:.15;transform:scale(.62)}85%,100%{opacity:.95;transform:scale(1.05)}}
+#planets{position:absolute;pointer-events:none;inset:0;width:100%;height:100%;z-index:2;opacity:0;transition:opacity .32s ease}
+#planets.on{opacity:1}
+.still{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1;pointer-events:none;transition:opacity .35s ease,transform .45s var(--ease)}
+.gl .still{opacity:0}
+body:not(.gl) button:hover>.still{transform:scale(1.09) rotate(-5deg)}
+header,.tools,.brand,.get,.round,.filters,.filters button,.hint,.mapBottom,dialog form{display:flex;align-items:center}
+header{padding:0 var(--pad);justify-content:space-between;position:relative;z-index:7}
+.brand{font-size:clamp(1.28rem,1.66vw,1.82rem);letter-spacing:-.058em;gap:.45em;font-weight:690}
+.brand svg{height:1.65em;width:1.8em;color:var(--gold);transition:transform .65s var(--ease)}
+.brand:hover svg{transform:rotate(-25deg)}
+.tools{gap:clamp(4px,.75vw,16px)}
+.round{border-radius:50%;width:40px;height:40px;justify-content:center;font-size:1.16rem;transition:background .22s}
+.round:hover{background:var(--veil)}
+.get{font-size:.92rem;line-height:1;font-weight:650;letter-spacing:-.02em;color:#151523;background:#f7f6fc;border-radius:99px;justify-content:center;padding:.88em 1.33em;margin-left:.55em;transition:transform .25s,background .25s}
+.get:hover{transform:translateY(-2px);background:#ffe5b5}
+.filters button:hover{color:var(--ink)}
+#motion{position:absolute;z-index:8;bottom:calc((var(--footer) - 40px)/2);right:var(--pad);border:1px solid var(--line);font-size:1rem;color:var(--ink);background:var(--veil)}
+#motion:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}
+#motion:hover:before{content:attr(aria-label);position:absolute;right:115%;font-size:.875rem;white-space:nowrap;pointer-events:none;background:var(--panel,#161927);padding:7px 12px;border-radius:9px;box-shadow:0 2px 8px #0001}
+#map{display:grid;grid-template-rows:1fr var(--footer);min-height:0}
+#chart{position:relative;width:min(100%,205svh);height:100%;margin:auto}
+#lines{position:absolute;width:100%;height:100%;inset:0;overflow:visible;pointer-events:none}
+.beacon{animation:drift 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes drift{to{opacity:.35;transform:scale(.72)}}
+.node{position:absolute;left:var(--x);top:var(--y);height:var(--d);width:var(--d);transform:translate(-50%,-50%);border-radius:50%;text-align:center;isolation:auto}
+.node:before{content:"";position:absolute;inset:-40%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,var(--color),transparent);opacity:.2;transition:opacity .4s,transform .4s}
+.node[data-i="0"]:before{inset:-30%;opacity:.48;background:radial-gradient(closest-side,#ffd580bc 0%,#ffa72f72 38%,#e396311c 63%,transparent 100%)}
+.node.hot:before{opacity:.6;transform:scale(1.16)}
+.node:after{content:"";position:absolute;inset:-9%;border:1px dashed color-mix(in srgb,var(--color) 52%,transparent);border-radius:50%;opacity:0;transform:scale(.8);transition:opacity .26s,transform .47s var(--ease);pointer-events:none}
+.node.hot:after{opacity:.75;transform:scale(1)}
+.node .label{position:absolute;top:calc(50% + var(--drop));left:50%;transform:translateX(-50%);font-size:clamp(.97rem,1.21vw,1.27rem);font-weight:600;letter-spacing:-.022em;line-height:1.2;white-space:nowrap;text-shadow:0 1px 6px #050818,0 1px 15px #050818,0 0 5px #050818;z-index:4;padding:2px .4em .5em;transition:color .22s}
+.node.hot .label{color:var(--color)}
+.node .label small{display:block;position:absolute;left:50%;top:calc(100% - .28em);width:max-content;transform:translate(-50%,3px);opacity:0;transition:.24s;font-weight:450;letter-spacing:0;font-size:clamp(.83rem,.98vw,1rem);color:#cfd6ed;pointer-events:none;padding:.15em .4em}
+.node[data-i="0"] .label{font-weight:670;font-size:clamp(1.55rem,2.1vw,2.2rem);letter-spacing:-.046em}
+.node.hot .label small,.node[data-i="0"] .label small,.filtered .node .label small{opacity:1;transform:translate(-50%,0)}
+.node[data-i="0"] small{color:#e4d7b6}
+.mapBottom{padding:0 var(--pad);position:relative;z-index:5}
+.hint{color:#adb5ce;gap:.65em;font-size:.906rem;font-weight:460}
+.hint i{font-size:1.08rem}
+.filters{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(4px,.55vw,12px);white-space:nowrap}
+.filters button{gap:.47em;font-size:clamp(.9rem,1.03vw,1rem);border-radius:24px;font-weight:540;letter-spacing:-.012em;padding:.79em 1.12em;color:#adb5ce;transition:background .25s,color .25s}
+.filters button[aria-pressed=true]{background:#e6eaff13;color:#fff;box-shadow:inset 0 0 0 1px #e6eaff30}
+.filters button[aria-pressed=true] i{color:var(--gold)}
+dialog{background:var(--panel,#131625);color:var(--ink);border:1px solid var(--line);border-radius:23px;margin:12svh auto auto;width:min(92vw,540px);padding:0;box-shadow:0 24px 84px #0005}
+dialog::backdrop{background:#06061186;backdrop-filter:blur(13px)}
+dialog form{gap:.8em;padding:13px 15px 13px 23px;border-bottom:1px solid var(--line);font-size:1.13rem}
+dialog input{flex:1;min-width:0;outline:none;user-select:text}
+#results{padding:.5rem;overflow:auto;max-height:58svh}
+.result{display:flex;align-items:center;width:100%;padding:5px 15px;gap:1rem;border-radius:12px}
+.result:is(:hover,:focus-visible){background:var(--veil)}
+.result img{width:46px;height:46px}
+.result span{margin-left:auto;color:var(--muted);font-size:.94rem}
+#results p{padding:1rem}
+.calm *{animation:none!important;transition:none!important}
+@media (max-width:1080px){
+.hint{display:none}
+.filters button{padding-inline:.94em}
+.github{display:none}
+}
+@media (max-width:900px){
+.brand{font-size:1.16rem}
+.tools{gap:0}
+.get{padding-inline:1.05em}
+}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+:root{--pad:5vw;--head:70px;--footer:68px}
+#stage{min-height:600px}
+header{height:var(--head);align-items:flex-start;padding-top:14px}
+.brand{font-size:1.25rem;height:40px}
+.tools{gap:2px}
+.get{margin-left:3px;font-size:.87rem}
+#motion{left:auto;top:15px;bottom:auto;right:calc(var(--pad) + 137px);width:38px;height:38px;border:0;background:none}
+#motion:hover:before{display:none}
+.filters{overflow-x:auto;scrollbar-width:none;max-width:100%;padding-inline:12px;gap:4px;justify-content:safe center}
+.filters button{padding:.82em .82em;font-size:.87rem;gap:.45em}
+.filters button i{display:none}
+.node .label{font-size:clamp(.875rem,2.4vw,1.08rem)}
+.node[data-i="0"] .label{font-size:1.33rem}
+.node .label small{display:none;font-size:.84rem}
+.filtered .node .label small{display:block}
+#chart{width:min(100%,92svh)}
+}
+@media (max-width:480px){
+.filters button{padding:.8em .64em;font-size:.855rem}
+.filters{padding-inline:9px;gap:0}
+}
+@media (max-width:384px){
+.brand{font-size:1.09rem;gap:5px}
+.brand svg{width:1.6em}
+.filters{padding:0 4px}
+.filters button{padding-inline:6px}
+.get{padding-inline:11px}
+#motion{right:calc(var(--pad) + 123px)}
+}
+@media (max-height:640px) and (min-width:761px){
+:root{--head:65px;--footer:62px}
+#stage{min-height:536px}
+.node .label{font-size:.9rem}
+.node[data-i="0"] .label{font-size:1.35rem}
+}
+.sketch>.still{opacity:0}
+.sketch-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.node.hot .label{transform:translate(-50%,.15em)}
+@media(hover:none){
+.hint span{font-size:0}
+.hint span:after{font-size:.875rem;content:'Tap to preview'}
+.node.hot .label:after{content:"Tap to open";position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;letter-spacing:0;font-size:.81rem;padding:3px 7px;background:#141829f5;border:1px solid #ffffff42;border-radius:20px;color:#fff}
+.node.hot .label small{display:none!important}
+.node.hot{z-index:5}
+}
+/* without JavaScript the apps are a plain list of links */
+html:not(.js) #stage{height:auto;overflow:visible}
+html:not(.js) #map{display:block;padding-bottom:40px}
+html:not(.js) #chart{height:auto;width:min(100%,900px)}
+html:not(.js) #mapNodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:56px 16px;padding:0 var(--pad) 40px}
+html:not(.js) .node{position:relative;transform:none;width:120px;height:120px;margin:0 auto}
+html:not(.js) .node .label{top:100%}
+html:not(.js) :is(#searchBtn,#motion,.mapBottom){display:none}

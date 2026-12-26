@@ -10,8 +10,8 @@ layout(location=0) in vec2 q;out vec2 uv;void main(){uv=q*.5+.5;gl_Position=vec4
 const HEAD = '#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;\n';
 
 export class GL {
-  constructor(canvas) {
-    const g = (this.g = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' }));
+  constructor(canvas, clear = false) {
+    const g = (this.g = canvas.getContext('webgl2', { antialias: true, alpha: clear, powerPreference: 'high-performance' }));
     if (!g) throw new Error('no WebGL2');
     this.float = !!g.getExtension('EXT_color_buffer_float');
     if (!this.float) g.getExtension('EXT_color_buffer_half_float');
