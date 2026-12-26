@@ -1,8 +1,8 @@
 // The first page: every app as a planet on one map. A mouse or the keyboard previews an app and a click opens its page;
 // with a finger the first tap previews and the second opens. The planets are the swarm's, and pictures where it can't run.
-import { APPS } from './apps.js?v=05b55fba2e';
-import { Swarm } from './swarm.js?v=05b55fba2e';
-import { SHAPES, sample } from './shapes.js?v=05b55fba2e';
+import { APPS } from './apps.js?v=a676f8d9ee';
+import { Swarm } from './swarm.js?v=a676f8d9ee';
+import { SHAPES, sample } from './shapes.js?v=a676f8d9ee';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const body = document.body, stage = $('#stage'), chart = $('#chart'), lines = $('#lines');
@@ -122,17 +122,17 @@ nodes.forEach((el, i) => {
 // On a wide window: a point on the outer orbit (degrees, radius), or a spot of its own.
 const WIDE = {
   orbit: { at: [0.5, 0.463], r: 111 }, vortexmc: { on: 'mid', t: 172, r: 78 }, cueform: { at: [0.711, 0.371], r: 77 }, boxcar: { at: [0.634, 0.699], r: 66 },
-  lastgig: { t: 194, r: 50 }, grabbit: { t: 244, r: 61 }, ledger: { t: 283, r: 59 }, backseat: { t: 321, r: 54 },
+  lastgig: { t: 194, r: 50 }, yardshift: { t: 224, r: 50 }, grabbit: { t: 244, r: 61 }, ledger: { t: 283, r: 59 }, backseat: { t: 321, r: 54 },
   underpass: { t: 9, r: 62 }, sleeve: { t: 45, r: 54 }, sweep: { t: 107, r: 54 }, vidsize: { t: 147, r: 55 },
 };
 // On a tall one: left, top and radius.
 const TALL = {
   orbit: [0.5, 0.443, 64], vortexmc: [0.17, 0.265, 46], ledger: [0.45, 0.085, 37], cueform: [0.83, 0.33, 43], grabbit: [0.755, 0.136, 36],
   vidsize: [0.144, 0.51, 33], lastgig: [0.155, 0.738, 34], boxcar: [0.37, 0.659, 41], sleeve: [0.618, 0.826, 36], underpass: [0.835, 0.602, 39],
-  sweep: [0.324, 0.886, 33], backseat: [0.862, 0.847, 31],
+  sweep: [0.324, 0.886, 33], backseat: [0.862, 0.847, 31], yardshift: [0.5, 0.21, 32],
 };
 // How far under each planet its name starts, in radiuses.
-const DROP = { orbit: 0.75, vortexmc: 0.87, ledger: 0.91, cueform: 0.94, grabbit: 0.88, vidsize: 0.92, lastgig: 0.99, boxcar: 0.96, sleeve: 0.94, underpass: 1, sweep: 0.95, backseat: 1 };
+const DROP = { orbit: 0.75, vortexmc: 0.87, ledger: 0.91, cueform: 0.94, grabbit: 0.88, vidsize: 0.92, lastgig: 0.99, boxcar: 0.96, sleeve: 0.94, underpass: 1, sweep: 0.95, backseat: 1, yardshift: 0.96 };
 const rad = deg => deg * Math.PI / 180;
 
 function mapLayout() {

@@ -43,5 +43,8 @@ export const APPS = [
   { id: 'backseat', name: 'Backseat', line: 'Run your laptop from your phone.', tint: ['#36290f', '#141006'],
     role: 'Remote desktop', group: 'connections', color: '#a9ceff',
     about: "Control your Linux laptop from your Android phone or use your phone as its microphone." },
+  { id: 'yardshift', name: 'YardShift', line: 'Assign trucks and routes without the spreadsheet.', tint: ['#2b1e36', '#110b16'],
+    role: 'Truck dispatch board', group: 'everyday', color: '#ffb438',
+    about: "Assign trucks to drivers and routes, check fleet rules and sync between Linux, Windows and Android over Wi-Fi or Tailscale." },
 ];
 export const HOME_TINT = ['#1c1e2a', '#08090d'];

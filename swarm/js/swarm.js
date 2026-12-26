@@ -2,11 +2,11 @@
 // main.js says what to show with show(); everything here is about how the pieces get there and how they react.
 //
 // Sizes: main.js speaks in CSS pixels. In here the window is 2 units high, with 0,0 in the middle.
-import { APPS, HOME_TINT } from './apps.js?v=05b55fba2e';
-import { GL, clamp, damp, linear, mix } from './gl.js?v=05b55fba2e';
-import { EYE, TW, programs } from './shaders.js?v=05b55fba2e';
-import { RADIUS, TURN, blocks, eul, gen, genAll } from './planets.js?v=05b55fba2e';
-import { SHAPES, sample } from './shapes.js?v=05b55fba2e';
+import { APPS, HOME_TINT } from './apps.js?v=a676f8d9ee';
+import { GL, clamp, damp, linear, mix } from './gl.js?v=a676f8d9ee';
+import { EYE, TW, programs } from './shaders.js?v=a676f8d9ee';
+import { RADIUS, TURN, blocks, eul, gen, genAll } from './planets.js?v=a676f8d9ee';
+import { SHAPES, sample } from './shapes.js?v=a676f8d9ee';
 
 const MOST = 16; // planets the shaders have room for (they keep one spare)
 const kinds = APPS.slice(0, MOST).map(a => a.planet || a.id).map(k => (RADIUS[k] ? k : 'plain'));
@@ -68,7 +68,7 @@ export class Swarm {
     const here = () => { const g = job.counts ? genAll(job.kinds, job.counts, job.cols, job.rows) : gen(job.kinds[0], job.cols, job.rows, job.slot); return g; };
     if (this.worker === undefined) {
       try {
-        this.worker = new Worker(new URL('./planets.worker.js?v=05b55fba2e', import.meta.url), { type: 'module' });
+        this.worker = new Worker(new URL('./planets.worker.js?v=a676f8d9ee', import.meta.url), { type: 'module' });
         this.worker.onmessage = ({ data }) => { this.jobs.get(data.id)?.done(data); this.jobs.delete(data.id); };
         this.worker.onerror = () => { this.worker = null; for (const j of this.jobs.values()) j.done(j.here()); this.jobs.clear(); };
       } catch { this.worker = null; }

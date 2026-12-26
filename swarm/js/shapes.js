@@ -244,6 +244,34 @@ function phoneMic() {
   ];
 }
 
+// YardShift: a sunset-amber delivery truck on a dashed road
+function yardTruck() {
+  const amber = '#ffb438',
+    body = '#eceaf2',
+    dark = '#1f1c2e',
+    glass = '#392a54',
+    road = '#262138',
+    stripe = '#ffe299';
+  const wheel = x => [
+    cyl(0.2, 0.1, 2, '#14121e', [x, -0.34, 0.36], { d: 1.8 }),
+    cyl(0.2, 0.1, 2, '#14121e', [x, -0.34, -0.36], { d: 1.8 }),
+    cyl(0.09, 0.12, 2, '#a6aec4', [x, -0.34, 0.36], { d: 2 }),
+    cyl(0.09, 0.12, 2, '#a6aec4', [x, -0.34, -0.36], { d: 2 }),
+  ];
+  return [
+    box(1.12, 0.72, 0.68, p => (p[2] > 0.3 && Math.abs(p[1] - 0.02) < 0.09 && Math.abs(p[0] + 0.12) < 0.22 ? amber : body), [-0.24, 0.14, 0]),
+    box(0.46, 0.52, 0.62, amber, [0.55, 0.04, 0]),
+    box(0.28, 0.22, 0.58, glass, [0.64, 0.14, 0], { d: 2 }),
+    box(1.52, 0.14, 0.58, dark, [0.02, -0.24, 0]),
+    ball(0.065, '#fff3b8', [0.8, -0.1, 0.2], { d: 3 }),
+    ball(0.065, '#fff3b8', [0.8, -0.1, -0.2], { d: 3 }),
+    ...wheel(-0.56),
+    ...wheel(-0.2),
+    ...wheel(0.5),
+    box(1.86, 0.08, 0.9, p => (Math.abs(p[2]) < 0.05 && Math.abs(((p[0] * 3 + 9) % 1) - 0.5) < 0.25 ? stripe : road), [0, -0.58, 0]),
+  ];
+}
+
 // How the parts of a model move once the pieces have arrived. The numbers are a part's `mo` in shapes.js.
 export const MORPH = `vec2 turnAt(vec2 p,vec2 o,float a){float c=cos(a),s=sin(a);p-=o;return o+vec2(c*p.x-s*p.y,s*p.x+c*p.y);}
 void anim(int k,inout vec3 p,inout vec3 n,float t){
@@ -279,6 +307,7 @@ export const SHAPES = {
   underpass: [tunnel],
   sweep: [wrecker, park],
   backseat: [lapPhone, phoneMic],
+  yardshift: [yardTruck],
 };
 
 /* n points over a model: where (x, y, z, how it moves), which way each faces, and its color and size.

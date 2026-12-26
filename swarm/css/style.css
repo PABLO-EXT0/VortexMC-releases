@@ -13,6 +13,7 @@
 @font-face{font-family:'Name Underpass';src:url(/swarm/fonts/overpass.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Name Sweep';src:url(/swarm/fonts/bungee.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Name Backseat';src:url(/swarm/fonts/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:'Name YardShift';src:url(/swarm/fonts/overpass.woff2) format('woff2');font-weight:100 900;font-display:swap}
 
 :root{color-scheme:dark;--ink:#f4f1ea;--soft:#f4f1eab8;--line:#f4f1ea24;--on:#111116;--card:#ffffff12;--tint:#1c1e2a;--tint2:#08090d;--paper:color-mix(in srgb,var(--tint) 45%,#0b0b0f);--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(20px,3.1vw,64px);--col:clamp(270px,32.8vw,560px)}
 /* --k evens out how big the letterings look, --wide is how wide the name is, in letter sizes */
@@ -30,6 +31,8 @@
 [data-app=sweep]{--tint:#3a1f33;--tint2:#150b12;--face:'Name Sweep',sans-serif;--track:-.01em;--k:.8;--wide:4.4}
 [data-app=backseat]{--tint:#36290f;--tint2:#141006;--face:'Name Backseat',sans-serif;--track:-.035em;--k:.95;--wide:4.6}
 [data-app=backseat] .name,.name[data-app=backseat]{font-weight:900}
+[data-app=yardshift]{--tint:#2b1e36;--tint2:#110b16;--face:'Name YardShift',sans-serif;--track:-.035em;--k:.9;--wide:4.6}
+[data-app=yardshift] .name,.name[data-app=yardshift]{font-weight:900}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--tint);scrollbar-color:#f4f1ea4d transparent}
