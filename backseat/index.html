@@ -78,9 +78,9 @@ if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','
 <p>You need both: the app on the phone, and Backseat running on the laptop.</p>
 <div class="get">
 <a data-asset="^Backseat-.*-android-arm64\.apk$" data-os="android" href="https://github.com/PABLO-EXT0/Backseat/releases/latest"><b>Android</b><span>APK, 64-bit ARM, Android 13+<small></small></span></a>
-<a data-asset="^backseat-laptop-.*-linux-x86_64\.tar\.gz$" data-os="linux" href="https://github.com/PABLO-EXT0/Backseat/releases/latest"><b>Laptop</b><span>Linux x86_64, Hyprland, Sway and other wlroots desktops<small></small></span></a>
+<a data-asset="^Backseat-.*-linux-x86_64\.AppImage$" data-os="linux" href="https://github.com/PABLO-EXT0/Backseat/releases/latest"><b>Laptop</b><span>AppImage, x86_64. Hyprland, Sway and other wlroots desktops<small></small></span></a>
 </div>
-<p>On the laptop, unpack the download and run <code>backseat/install.sh</code>. It installs what is missing (ffmpeg and PipeWire's tools), which asks for your password, and starts Backseat at every login. Then open "Backseat: pair a phone" from the app menu and scan the code with your phone. To update the laptop side, run the newer download's installer. <a href="https://github.com/PABLO-EXT0/Backseat/releases">All releases</a></p>
+<p>On the laptop, the easiest way is <a href="/orbit/">Orbit</a>, which installs Backseat and keeps it up to date. You can also download the AppImage, allow it to run as a program in the file's properties, and open it: it sets itself up and updates itself. Then press "Pair a phone" in the Backseat window and scan the code with Backseat on your phone. <a href="https://github.com/PABLO-EXT0/Backseat/releases">All releases</a></p>
 </section>
     <section>
       <p class="big">Backseat is for the laptop in the next room: check on it, press the key you need, or lend it your phone as a microphone.</p>
@@ -98,10 +98,10 @@ if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','
       </div>
     </section>
     <section class="narrow" id="faq"><h2>Good to know</h2>
-<details><summary>Does it work away from home?</summary><p>Not yet. The phone and the laptop have to be on the same home network. If your laptop has a firewall, it has to let port 47800 in.</p></details>
+<details><summary>Does it work away from home?</summary><p>Not yet. The phone and the laptop have to be on the same home network. If a firewall on your laptop is in the way, the Backseat window has a button that lets your phone in.</p></details>
 <details><summary>Can it use the phone as a webcam?</summary><p>Not yet. The Camera button says so.</p></details>
 <details><summary>Who can get in?</summary><p>Only phones you pair with a code shown on the laptop, which works once and for two minutes. A paired phone controls the laptop completely, so remove one you lose. The app asks for your fingerprint or screen lock again after five minutes away.</p></details>
-<details><summary>How well is it tested?</summary><p>Backseat is new. The link has been run against a test desktop on Sway. The lock, the keyboard and the live connection have not been tried on a phone yet, nor the laptop side on Hyprland.</p></details></section>
+<details><summary>How well is it tested?</summary><p>Backseat is new. It has had little use beyond one phone and one laptop, so others may behave differently.</p></details></section>
     <footer class="end">
       <!-- list:end -->
       <p class="to">Next</p>
