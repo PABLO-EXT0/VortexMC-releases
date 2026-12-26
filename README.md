@@ -35,18 +35,21 @@ Horizon (the Rust rewrite of Minecraft Java) support is unofficial and experimen
 
 ## The website
 
-[vortexmc.space](https://vortexmc.space) is served from this repository's `main` branch by GitHub Pages: a merge to `main` is live within minutes. `index.html` shows every app at once, and each app has its own page (`orbit/`, `vortexmc/`, `ledger/` and so on). They share the styles, scripts, fonts and pictures in `swarm/`.
+[vortexmc.space](https://vortexmc.space) is served from this repository's `main` branch by GitHub Pages: a merge to `main` is live within minutes. `index.html` is a map of every app on one screen, and each app has its own page (`orbit/`, `vortexmc/`, `ledger/` and so on). They share the scripts, fonts and pictures in `swarm/`.
 
 Every page is ordinary HTML that works by itself. Where the browser can, 64,000 little pieces (42,000 on a phone) draw the planets and the screenshots on top of it:
 
 | File in `swarm/js` | What it does |
 | --- | --- |
-| `apps.js` | The list of apps: name, one line, two background colors |
-| `main.js` | Scrolling, links between pages, and what the pieces should show |
+| `apps.js` | The list of apps: name, one line, colors, and what the map says about it |
+| `map.js` | The home page: where each app sits, the filters and the search |
+| `main.js` | An app's page: scrolling, links between pages, and what the pieces should show |
 | `swarm.js`, `shaders.js`, `gl.js` | The pieces: how they move, react and are drawn |
 | `planets.js` | Each app's planet, and how its parts move |
 | `shapes.js` | What each planet turns into under the pointer or a resting finger |
 | `downloads.js` | Points the download buttons at the newest release on GitHub |
+
+The map is styled by `swarm/css/map.css`, the app pages by `swarm/css/style.css`.
 
 - **After any change in `swarm/css` or `swarm/js`, run `node tools/stamp.mjs`.** It gives every CSS and JS address a new version, so browsers never mix old and new files, and it rewrites the lists of apps in every page. `node tools/stamp.mjs --check` tells you if it was forgotten.
 - To look at it locally: `python3 -m http.server`, then open `http://localhost:8000`. Add `?stills` to an address to see the site without the pieces, or `?3d` to keep them on a slow computer.
@@ -54,7 +57,7 @@ Every page is ordinary HTML that works by itself. Where the browser can, 64,000 
 
 ### Adding an app
 
-1. Add it to `swarm/js/apps.js`. The home page makes room for it by itself, up to 16 apps.
+1. Add it to `swarm/js/apps.js`, up to 16 apps. Then give it a place in `WIDE`, `TALL` and `DROP` in `swarm/js/map.js`; until then the map shows all apps in plain rows.
 2. Copy an app's folder and change the words, the links and `data-repo`. Put its screenshots in `swarm/img` and name them in the page, with their sizes. The site is dark only, so every picture must show the app's dark look. A `<source>` holds the picture for phones.
 3. Add its colors and lettering to the list at the top of `swarm/css/style.css`. `--wide` is the width of the name at a letter size of 1.
 4. Give it a planet in `planets.js`. Until then it gets a plain one. Save a 480 by 480 picture of it as `swarm/img/<app>-planet.webp`, for browsers without the pieces.

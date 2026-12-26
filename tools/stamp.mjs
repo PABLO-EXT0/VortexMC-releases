@@ -3,7 +3,7 @@
 //   node tools/stamp.mjs           updates the pages
 //   node tools/stamp.mjs --check   exits with an error if that was forgotten
 //
-// 1. The parts that every page repeats (the home page's planets, the links at the end) are written from the list in
+// 1. The parts that are repeated (the map's planets on the home page, the links at the end of every app's page) are written from the list in
 //    swarm/js/apps.js, between <!-- list:… --> and <!-- /list -->. Don't edit those parts by hand.
 // 2. Every CSS and JS address gets one version, so a browser can never mix files from two releases. GitHub Pages lets
 //    browsers keep each file for 10 minutes. The version is a hash of all the CSS and JS together: it goes on <link>
@@ -19,21 +19,12 @@ const assets = [...list('swarm/css/', '.css'), ...list('swarm/js/', '.js')];
 const pages = ['index.html', 'flatpak.html', ...APPS.map(a => a.id + '/index.html')];
 for (const a of APPS) for (const f of [`${a.id}/index.html`, `swarm/img/${a.id}-planet.webp`]) if (!existsSync(root + f)) { console.error(`${a.name} needs the file ${f}`); process.exit(1); }
 
-const planet = a => `<img src="/swarm/img/${a.id}-planet.webp" alt="" width="480" height="480" loading="lazy">`;
+const planet = a => `<img src="/swarm/img/${a.id}-planet.webp" alt="" width="480" height="480">`;
 const lists = {
-  // The first page: every app at once, then one app at a time.
-  home: () => `
-  <section class="step" data-step="home" id="apps">
-    <h1 class="sr">Pablo's apps</h1>
-    <div class="names">
-${APPS.map((a, i) => `      <a class="fd" style="--i:${i}" href="#${a.id}" data-app="${a.id}">${planet(a)}<span class="name">${a.name}</span><small>${a.line}</small></a>`).join('\n')}
-    </div>
-  </section>
-${APPS.map(a => `  <section class="step" data-step="planet" data-app="${a.id}" id="${a.id}">
-    <a class="frame" href="/${a.id}/" aria-hidden="true" tabindex="-1">${planet(a)}</a>
-    <div class="copy"><div><h2 class="name">${a.name}</h2><p class="line2 fd">${a.line}</p></div><a class="btn fd" href="/${a.id}/" aria-label="Open ${a.name}">Open</a></div>
-  </section>`).join('\n')}
-  `,
+  // The map on the first page. The links work by themselves; map.js puts them on their orbits.
+  map: () => `
+${APPS.map((a, i) => `        <a class="node" href="/${a.id}/" data-app="${a.id}" style="--color:${a.color}">${planet(a).replace('<img ', '<img class="still" draggable="false" ')}<span class="label">${a.name}<small>${i ? a.role : 'Install &amp; update apps'}</small></span></a>`).join('\n')}
+        `,
   // The end of every page: the next app, and a link to each of the others.
   end: page => {
     const i = APPS.findIndex(a => page === a.id + '/index.html'), next = i >= 0 && APPS[(i + 1) % APPS.length];
