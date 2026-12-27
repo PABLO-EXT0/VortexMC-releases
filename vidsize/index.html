@@ -23,20 +23,16 @@
 </script>
 <link rel="preload" href="/swarm/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/swarm/css/style.css?v=a676f8d9ee">
-<script>
-// Pages wear the class "swarm" when the swarm can run. ?stills shows the site without it, ?3d keeps it on a slow computer.
-(function(d,q){try{if(localStorage.getItem('vmc-motion')==='calm')d.classList.add('calm')}catch(e){}
-if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','1svh')&&CSS.supports('color','color-mix(in srgb,red,red)'))d.classList.add('swarm')})(document.documentElement,location.search)
-</script>
-<script type="module" src="/swarm/js/main.js?v=a676f8d9ee" onerror="document.documentElement.classList.remove('swarm')"></script>
+<link rel="stylesheet" href="/story.css">
+<script type="module" src="/story.js"></script>
 </head>
-<body data-app="vidsize">
+<body style="--accent:#88e2d6" data-app="vidsize">
 <a class="skip" href="#content">Skip to the text</a>
-<canvas id="swarm" aria-hidden="true"></canvas><i id="probe" aria-hidden="true"></i>
+
 <header id="top" class="first">
-  <a class="brand" href="/">Pablo's apps</a>
+  <a class="brand" href="/">Pablo</a>
   <a class="btn" id="get" href="/vidsize/#download">Download</a>
-  <a class="btn line" id="all" href="/">All apps</a>
+  <a class="btn line" id="all" href="/#vidsize">All apps</a>
 </header>
 
 <main id="content" tabindex="-1">
@@ -44,7 +40,7 @@ if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','
   <section class="step" data-step="picture">
     <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/vidsize-t1.webp" width="562" height="1215"><img src="/swarm/img/vidsize-1.webp" width="1280" height="800" alt="VidSize screenshot: Pull the water to the size you want"></picture></div>
     <div class="copy">
-      <h1 class="name">VidSize</h1>
+      <img class="app-icon" alt="" src="/vidsize/img/icon-tide.png"><h1 class="name">VidSize</h1>
       <p class="lead fd" style="--i:2">Pull the waterline to the size you want. The original stays as it is.</p>
       <p class="go fd" style="--i:4"><a class="btn" data-hero href="#download">Download</a><a class="btn line" href="https://github.com/PABLO-EXT0/VidSize">Source code</a></p>
     </div>
@@ -130,12 +126,12 @@ if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','
       <!-- list:end -->
       <p class="to">Next</p>
       <a class="next name" href="/lastgig/" data-app="lastgig">Lastgig</a>
-      <nav aria-label="All apps"><a href="/orbit/">Orbit</a><a href="/vortexmc/">VortexMC</a><a href="/ledger/">Ledger</a><a href="/cueform/">Cueform</a><a href="/grabbit/">Grabbit</a><a href="/vidsize/" aria-current="page">VidSize</a><a href="/lastgig/">Lastgig</a><a href="/boxcar/">Boxcar</a><a href="/sleeve/">Sleeve</a><a href="/underpass/">Underpass</a><a href="/sweep/">Sweep</a><a href="/backseat/">Backseat</a><a href="/yardshift/">YardShift</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
+      <nav aria-label="All apps"><a href="/orbit/">Library</a><a href="/vortexmc/">VortexMC</a><a href="/ledger/">Ledger</a><a href="/cueform/">Cueform</a><a href="/grabbit/">Grabbit</a><a href="/vidsize/" aria-current="page">VidSize</a><a href="/lastgig/">Lastgig</a><a href="/boxcar/">Boxcar</a><a href="/sleeve/">Sleeve</a><a href="/underpass/">Underpass</a><a href="/sweep/">Sweep</a><a href="/backseat/">Backseat</a><a href="/yardshift/">YardShift</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
       <!-- /list -->
       <p class="small">The videos in the pictures are made-up samples, and the sizes are the app's estimates for them.</p>
     </footer>
   </div>
 </article>
 </main>
-</body>
+<dialog id="zoom"><button>Close ×</button><img alt=""></dialog></body>
 </html>

@@ -23,20 +23,16 @@
 </script>
 <link rel="preload" href="/swarm/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/swarm/css/style.css?v=a676f8d9ee">
-<script>
-// Pages wear the class "swarm" when the swarm can run. ?stills shows the site without it, ?3d keeps it on a slow computer.
-(function(d,q){try{if(localStorage.getItem('vmc-motion')==='calm')d.classList.add('calm')}catch(e){}
-if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','1svh')&&CSS.supports('color','color-mix(in srgb,red,red)'))d.classList.add('swarm')})(document.documentElement,location.search)
-</script>
-<script type="module" src="/swarm/js/main.js?v=a676f8d9ee" onerror="document.documentElement.classList.remove('swarm')"></script>
+<link rel="stylesheet" href="/story.css">
+<script type="module" src="/story.js"></script>
 </head>
-<body data-app="backseat">
+<body style="--accent:#a9ceff" data-app="backseat">
 <a class="skip" href="#content">Skip to the text</a>
-<canvas id="swarm" aria-hidden="true"></canvas><i id="probe" aria-hidden="true"></i>
+
 <header id="top" class="first">
-  <a class="brand" href="/">Pablo's apps</a>
+  <a class="brand" href="/">Pablo</a>
   <a class="btn" id="get" href="/backseat/#download">Download</a>
-  <a class="btn line" id="all" href="/">All apps</a>
+  <a class="btn line" id="all" href="/#backseat">All apps</a>
 </header>
 
 <main id="content" tabindex="-1">
@@ -44,7 +40,7 @@ if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','
   <section class="step" data-step="picture">
     <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/backseat-t1.webp" width="560" height="1212"><img src="/swarm/img/backseat-1.webp" width="1280" height="591" alt="Backseat screenshot with a made-up laptop screen: the phone held sideways, the laptop's screen in the middle with keys and buttons on both sides"></picture></div>
     <div class="copy">
-      <h1 class="name">Backseat</h1>
+      <img class="app-icon" alt="" src="/backseat/img/icon.svg"><h1 class="name">Backseat</h1>
       <p class="lead fd" style="--i:2">Your Linux laptop on your Android phone. See it, touch it, type on it, and talk into it.</p>
       <p class="go fd" style="--i:4"><a class="btn" data-hero href="#download">Download</a><a class="btn line" href="https://github.com/PABLO-EXT0/Backseat">Source code</a></p>
     </div>
@@ -80,7 +76,7 @@ if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','
 <a data-asset="^Backseat-.*-android-arm64\.apk$" data-os="android" href="https://github.com/PABLO-EXT0/Backseat/releases/latest"><b>Android</b><span>APK, 64-bit ARM, Android 13+<small></small></span></a>
 <a data-asset="^Backseat-.*-linux-x86_64\.AppImage$" data-os="linux" href="https://github.com/PABLO-EXT0/Backseat/releases/latest"><b>Laptop</b><span>AppImage, x86_64. Hyprland, Sway and other wlroots desktops<small></small></span></a>
 </div>
-<p>On the laptop, the easiest way is <a href="/orbit/">Orbit</a>, which installs Backseat and keeps it up to date. You can also download the AppImage, allow it to run as a program in the file's properties, and open it: it sets itself up and updates itself. Then press "Pair a phone" in the Backseat window and scan the code with Backseat on your phone. <a href="https://github.com/PABLO-EXT0/Backseat/releases">All releases</a></p>
+<p>On the laptop, the easiest way is <a href="/orbit/">Library</a>, which installs Backseat and keeps it up to date. You can also download the AppImage, allow it to run as a program in the file's properties, and open it: it sets itself up and updates itself. Then press "Pair a phone" in the Backseat window and scan the code with Backseat on your phone. <a href="https://github.com/PABLO-EXT0/Backseat/releases">All releases</a></p>
 </section>
     <section>
       <p class="big">Backseat is for the laptop in the next room: check on it, press the key you need, or lend it your phone as a microphone.</p>
@@ -106,12 +102,12 @@ if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','
       <!-- list:end -->
       <p class="to">Next</p>
       <a class="next name" href="/yardshift/" data-app="yardshift">YardShift</a>
-      <nav aria-label="All apps"><a href="/orbit/">Orbit</a><a href="/vortexmc/">VortexMC</a><a href="/ledger/">Ledger</a><a href="/cueform/">Cueform</a><a href="/grabbit/">Grabbit</a><a href="/vidsize/">VidSize</a><a href="/lastgig/">Lastgig</a><a href="/boxcar/">Boxcar</a><a href="/sleeve/">Sleeve</a><a href="/underpass/">Underpass</a><a href="/sweep/">Sweep</a><a href="/backseat/" aria-current="page">Backseat</a><a href="/yardshift/">YardShift</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
+      <nav aria-label="All apps"><a href="/orbit/">Library</a><a href="/vortexmc/">VortexMC</a><a href="/ledger/">Ledger</a><a href="/cueform/">Cueform</a><a href="/grabbit/">Grabbit</a><a href="/vidsize/">VidSize</a><a href="/lastgig/">Lastgig</a><a href="/boxcar/">Boxcar</a><a href="/sleeve/">Sleeve</a><a href="/underpass/">Underpass</a><a href="/sweep/">Sweep</a><a href="/backseat/" aria-current="page">Backseat</a><a href="/yardshift/">YardShift</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
       <!-- /list -->
       <p class="small">The pictures are Backseat 0.1.0's own interface with a made-up laptop screen as sample data, drawn on a computer, not taken on a phone.</p>
     </footer>
   </div>
 </article>
 </main>
-</body>
+<dialog id="zoom"><button>Close ×</button><img alt=""></dialog></body>
 </html>

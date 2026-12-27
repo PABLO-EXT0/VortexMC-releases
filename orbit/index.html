@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orbit: get Pablo's apps and keep them up to date</title>
+<title>Library (Orbit): get Pablo's apps and keep them up to date</title>
 <meta name="description" content="Orbit installs, opens and updates Pablo's apps on Linux, Windows and Android.">
 <link rel="canonical" href="https://vortexmc.space/orbit/">
 <meta name="theme-color" content="#123a33">
@@ -11,7 +11,7 @@
 <link rel="icon" href="/orbit/img/icon.webp" type="image/webp">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Apps by Pablo">
-<meta property="og:title" content="Get Orbit, get everything">
+<meta property="og:title" content="Get Library (Orbit)">
 <meta property="og:description" content="Orbit installs, opens and updates Pablo's apps on Linux, Windows and Android.">
 <meta property="og:url" content="https://vortexmc.space/orbit/">
 <meta property="og:image" content="https://vortexmc.space/swarm/og/night-orbit.jpg">
@@ -23,31 +23,27 @@
 </script>
 <link rel="preload" href="/swarm/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/swarm/css/style.css?v=a676f8d9ee">
-<script>
-// Pages wear the class "swarm" when the swarm can run. ?stills shows the site without it, ?3d keeps it on a slow computer.
-(function(d,q){try{if(localStorage.getItem('vmc-motion')==='calm')d.classList.add('calm')}catch(e){}
-if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','1svh')&&CSS.supports('color','color-mix(in srgb,red,red)'))d.classList.add('swarm')})(document.documentElement,location.search)
-</script>
-<script type="module" src="/swarm/js/main.js?v=a676f8d9ee" onerror="document.documentElement.classList.remove('swarm')"></script>
+<link rel="stylesheet" href="/story.css">
+<script type="module" src="/story.js"></script>
 </head>
-<body data-app="orbit">
+<body style="--accent:#ffd47d" data-app="orbit">
 <a class="skip" href="#content">Skip to the text</a>
-<canvas id="swarm" aria-hidden="true"></canvas><i id="probe" aria-hidden="true"></i>
+
 <header id="top" class="first">
-  <a class="brand" href="/">Pablo's apps</a>
+  <a class="brand" href="/">Pablo</a>
   <a class="btn" id="get" href="/orbit/#download">Download</a>
-  <a class="btn line" id="all" href="/">All apps</a>
+  <a class="btn line" id="all" href="/#orbit">All apps</a>
 </header>
 
 <main id="content" tabindex="-1">
 <!-- Releases. data-tag is the one place the version is named: change it to move the download links.
      (Once the page has asked GitHub, the newest published release wins anyway.) -->
-<article data-repo="PABLO-EXT0/Orbit" data-tag="orbit-v0.1.6">
+<article data-repo="PABLO-EXT0/Orbit">
   <section class="step" data-step="picture">
     <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/orbit-016-t1.webp" width="560" height="1212"><img src="/swarm/img/orbit-016-1.webp" width="1280" height="792" alt="Orbit screenshot: Your device in the middle, your apps around it"></picture></div>
     <div class="copy">
-      <h1 class="name">Orbit</h1>
-      <p class="lead fd" style="--i:2">Orbit installs, opens and updates every app on this page.</p>
+      <img class="app-icon" alt="" src="/orbit/img/icon.webp"><h1 class="name">Library</h1>
+      <p class="lead fd" style="--i:2">Library is the new name for Orbit. Install, open and update Pablo’s apps. Current installers and screenshots may still say Orbit.</p>
       <p class="go fd" style="--i:4"><a class="btn" data-hero href="#download">Download</a><a class="btn line" href="https://github.com/PABLO-EXT0/Orbit">Source code</a></p>
     </div>
   </section>
@@ -76,7 +72,7 @@ if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','
 
   <div class="sheet">
     <section id="download">
-<h2>Get Orbit, get everything</h2>
+<h2>Get Library (Orbit)</h2>
 <p>One download, then pick the apps from inside it.</p>
 <div class="get">
 <a data-asset="^Orbit_.*x64-setup\.exe$" data-file="Orbit_{v}_x64-setup.exe" data-os="win" href="https://github.com/PABLO-EXT0/Orbit/releases/latest"><b>Windows</b><span>Installer, 64-bit<small></small></span></a>
@@ -126,12 +122,12 @@ if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','
       <!-- list:end -->
       <p class="to">Next</p>
       <a class="next name" href="/vortexmc/" data-app="vortexmc">VortexMC</a>
-      <nav aria-label="All apps"><a href="/orbit/" aria-current="page">Orbit</a><a href="/vortexmc/">VortexMC</a><a href="/ledger/">Ledger</a><a href="/cueform/">Cueform</a><a href="/grabbit/">Grabbit</a><a href="/vidsize/">VidSize</a><a href="/lastgig/">Lastgig</a><a href="/boxcar/">Boxcar</a><a href="/sleeve/">Sleeve</a><a href="/underpass/">Underpass</a><a href="/sweep/">Sweep</a><a href="/backseat/">Backseat</a><a href="/yardshift/">YardShift</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
+      <nav aria-label="All apps"><a href="/orbit/" aria-current="page">Library</a><a href="/vortexmc/">VortexMC</a><a href="/ledger/">Ledger</a><a href="/cueform/">Cueform</a><a href="/grabbit/">Grabbit</a><a href="/vidsize/">VidSize</a><a href="/lastgig/">Lastgig</a><a href="/boxcar/">Boxcar</a><a href="/sleeve/">Sleeve</a><a href="/underpass/">Underpass</a><a href="/sweep/">Sweep</a><a href="/backseat/">Backseat</a><a href="/yardshift/">YardShift</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
       <!-- /list -->
       <p class="small">The pictures show Orbit's own screens with sample data: what is installed is made up.</p>
     </footer>
   </div>
 </article>
 </main>
-</body>
+<dialog id="zoom"><button>Close ×</button><img alt=""></dialog></body>
 </html>

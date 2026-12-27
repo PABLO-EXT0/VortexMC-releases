@@ -1,0 +1,26 @@
+@font-face{font-family:Cover;src:url(/swarm/fonts/league-gothic.woff2)}
+body[data-app]{background:radial-gradient(ellipse at 74% 29%,var(--tint),#10100f 70%) fixed}
+#top .brand{font:bold italic 29px Georgia,serif;letter-spacing:-.06em}
+#top .brand:after{content:'.';color:var(--accent)}
+#top #all{margin-left:auto}
+#top #get{display:none}
+.step[data-step=picture]{min-height:84svh}
+.step[data-step=picture] .frame img{display:block;width:100%;height:auto;max-height:65svh;object-fit:contain;cursor:zoom-in;border-radius:0}
+.frame picture,.frame button{display:block;width:100%}
+.step .copy h1.name{font:400 min(10vw,18vh)/1 Cover;letter-spacing:0;text-transform:uppercase;white-space:normal}
+.step .copy .app-icon{width:64px;height:64px;border-radius:23%}
+.go .btn:not(.line){background:var(--accent);color:#141313;border-radius:4px}
+.step[data-step=why]{grid-template-columns:1fr;padding-block:60px}
+.step[data-step=why] .frame{display:none}
+.step .why ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:36px;width:100%}
+.shots{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:17px auto 0}
+.shots button{width:43px;min-height:40px;border-radius:25px;border:1px solid #fff3;font:14px monospace}
+.shots [aria-pressed=true]{color:#111;background:var(--accent)}
+.caption{text-align:center;font-size:15px;margin-top:12px}
+#zoom{background:#090909fa;max-width:100%;max-height:100%;width:100%;height:100%;border:0;color:white;padding:2vh 2vw}
+#zoom::backdrop{background:#090909}
+#zoom img{width:96vw;height:calc(95dvh - 60px);object-fit:contain}
+#zoom button{display:block;margin-left:auto;padding:12px 20px}
+@media(max-aspect-ratio:1/1){.step .copy h1.name{font-size:17vw}.step[data-step=picture] .frame img{max-height:49svh}.step .copy{gap:14px}.step .copy .app-icon{width:44px;height:44px}}
+@media(prefers-reduced-motion:no-preference){@keyframes reveal{from{opacity:0;transform:translateY(12px)}}.step:first-child{animation:reveal .4s ease-out}}
+.step[hidden]{display:none}

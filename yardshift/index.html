@@ -23,20 +23,16 @@
 </script>
 <link rel="preload" href="/swarm/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/swarm/css/style.css?v=a676f8d9ee">
-<script>
-// Pages wear the class "swarm" when the swarm can run. ?stills shows the site without it, ?3d keeps it on a slow computer.
-(function(d,q){try{if(localStorage.getItem('vmc-motion')==='calm')d.classList.add('calm')}catch(e){}
-if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','1svh')&&CSS.supports('color','color-mix(in srgb,red,red)'))d.classList.add('swarm')})(document.documentElement,location.search)
-</script>
-<script type="module" src="/swarm/js/main.js?v=a676f8d9ee" onerror="document.documentElement.classList.remove('swarm')"></script>
+<link rel="stylesheet" href="/story.css">
+<script type="module" src="/story.js"></script>
 </head>
-<body data-app="yardshift">
+<body style="--accent:#ffb438" data-app="yardshift">
 <a class="skip" href="#content">Skip to the text</a>
-<canvas id="swarm" aria-hidden="true"></canvas><i id="probe" aria-hidden="true"></i>
+
 <header id="top" class="first">
-  <a class="brand" href="/">Pablo's apps</a>
+  <a class="brand" href="/">Pablo</a>
   <a class="btn" id="get" href="/yardshift/#download">Download</a>
-  <a class="btn line" id="all" href="/">All apps</a>
+  <a class="btn line" id="all" href="/#yardshift">All apps</a>
 </header>
 
 <main id="content" tabindex="-1">
@@ -44,7 +40,7 @@ if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','
   <section class="step" data-step="picture">
     <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/yardshift-t1.webp" width="560" height="1212"><img src="/swarm/img/yardshift-1.webp" width="1280" height="800" alt="YardShift dispatch board with made-up data: driver rows, truck pills, spare trucks on the right, and a button to copy the truck column"></picture></div>
     <div class="copy">
-      <h1 class="name">YardShift</h1>
+      <img class="app-icon" alt="" src="/yardshift/img/icon.png"><h1 class="name">YardShift</h1>
       <p class="lead fd" style="--i:2">A local truck dispatch board that ships completely empty. Set up your own fleet, rules and routes.</p>
       <p class="go fd" style="--i:4"><a class="btn" data-hero href="#download">Download</a><a class="btn line" href="https://github.com/PABLO-EXT0/YardShift">Source code</a></p>
     </div>
@@ -81,7 +77,7 @@ if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','
 <a data-asset="^YardShift_.*_x64-setup\.exe$" data-os="windows" href="https://github.com/PABLO-EXT0/YardShift/releases/latest"><b>Windows</b><span>Installer, x64<small></small></span></a>
 <a data-asset="^YardShift-.*-android-arm64\.apk$" data-os="android" href="https://github.com/PABLO-EXT0/YardShift/releases/latest"><b>Android</b><span>APK, 64-bit ARM<small></small></span></a>
 </div>
-<p>The easiest way to install YardShift and keep it updated is through <a href="/orbit/">Orbit</a>, so you do not have to come back to GitHub for each release. You can also grab the right installer above. <a href="https://github.com/PABLO-EXT0/YardShift/releases">All releases</a></p>
+<p>The easiest way to install YardShift and keep it updated is through <a href="/orbit/">Library</a>, so you do not have to come back to GitHub for each release. You can also grab the right installer above. <a href="https://github.com/PABLO-EXT0/YardShift/releases">All releases</a></p>
 </section>
     <section>
       <p class="big">YardShift replaces the daily spreadsheet shuffle: paste your roster, drag trucks into place, let the solver fill the gaps around sleeper reserves and driver restrictions, and copy the finished truck column back out.</p>
@@ -117,13 +113,13 @@ if(window.WebGL2RenderingContext&&!/[?&]stills/.test(q)&&CSS.supports('height','
     <footer class="end">
       <!-- list:end -->
       <p class="to">Next</p>
-      <a class="next name" href="/orbit/" data-app="orbit">Orbit</a>
-      <nav aria-label="All apps"><a href="/orbit/">Orbit</a><a href="/vortexmc/">VortexMC</a><a href="/ledger/">Ledger</a><a href="/cueform/">Cueform</a><a href="/grabbit/">Grabbit</a><a href="/vidsize/">VidSize</a><a href="/lastgig/">Lastgig</a><a href="/boxcar/">Boxcar</a><a href="/sleeve/">Sleeve</a><a href="/underpass/">Underpass</a><a href="/sweep/">Sweep</a><a href="/backseat/">Backseat</a><a href="/yardshift/" aria-current="page">YardShift</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
+      <a class="next name" href="/orbit/" data-app="orbit">Library</a>
+      <nav aria-label="All apps"><a href="/orbit/">Library</a><a href="/vortexmc/">VortexMC</a><a href="/ledger/">Ledger</a><a href="/cueform/">Cueform</a><a href="/grabbit/">Grabbit</a><a href="/vidsize/">VidSize</a><a href="/lastgig/">Lastgig</a><a href="/boxcar/">Boxcar</a><a href="/sleeve/">Sleeve</a><a href="/underpass/">Underpass</a><a href="/sweep/">Sweep</a><a href="/backseat/">Backseat</a><a href="/yardshift/" aria-current="page">YardShift</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
       <!-- /list -->
       <p class="small">The pictures show YardShift 0.1.0 with made-up drivers, trucks and routes loaded in preview mode. Licensed under GPL-3.0-only.</p>
     </footer>
   </div>
 </article>
 </main>
-</body>
+<dialog id="zoom"><button>Close ×</button><img alt=""></dialog></body>
 </html>
