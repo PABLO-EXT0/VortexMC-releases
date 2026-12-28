@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-build="a676f8d9ee">
+<html lang="en" data-build="ea24abb0b2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VortexMC – Minecraft launcher for Windows and Linux</title>
-<meta name="description" content="VortexMC is a free Minecraft launcher for Windows and Linux with Fabric, Quilt, Forge, NeoForge and Horizon support.">
+<title>VortexMC – Minecraft launcher for Windows, Linux and Android</title>
+<meta name="description" content="VortexMC is a free Minecraft launcher for Windows, Linux and Android with Fabric, Quilt, Forge, NeoForge and Horizon support.">
 <link rel="canonical" href="https://vortexmc.space/vortexmc/">
 <meta name="theme-color" content="#3a2112">
 <meta name="color-scheme" content="dark">
@@ -13,15 +13,15 @@
 <meta property="og:site_name" content="VortexMC">
 <meta property="og:url" content="https://vortexmc.space/vortexmc/">
 <meta property="og:title" content="VortexMC – Every loader. One vortex.">
-<meta property="og:description" content="VortexMC is a free Minecraft launcher for Windows and Linux with Fabric, Quilt, Forge, NeoForge and Horizon support.">
+<meta property="og:description" content="VortexMC is a free Minecraft launcher for Windows, Linux and Android with Fabric, Quilt, Forge, NeoForge and Horizon support.">
 <meta property="og:image" content="https://vortexmc.space/swarm/og/night-vortexmc.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="VortexMC's planet, built from blocks, with the words Every loader. One vortex.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"VortexMC","url":"https://vortexmc.space/vortexmc/"},{"@type":"SoftwareApplication","name":"VortexMC","url":"https://vortexmc.space/vortexmc/","description":"VortexMC is a free Minecraft launcher for Windows and Linux with Fabric, Quilt, Forge, NeoForge and Horizon support.","applicationCategory":"GameApplication","operatingSystem":"Windows, Linux","screenshot":"https://vortexmc.space/img/home-dark.webp","downloadUrl":"https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"VortexMC","url":"https://vortexmc.space/vortexmc/"},{"@type":"SoftwareApplication","name":"VortexMC","url":"https://vortexmc.space/vortexmc/","description":"VortexMC is a free Minecraft launcher for Windows, Linux and Android with Fabric, Quilt, Forge, NeoForge and Horizon support.","applicationCategory":"GameApplication","operatingSystem":"Windows, Linux, Android","screenshot":"https://vortexmc.space/img/home-dark.webp","downloadUrl":"https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
 <link rel="preload" href="/swarm/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/swarm/css/style.css?v=a676f8d9ee">
+<link rel="stylesheet" href="/swarm/css/style.css?v=ea24abb0b2">
 <link rel="stylesheet" href="/story.css">
 <script type="module" src="/story.js"></script>
 </head>
@@ -40,7 +40,7 @@
     <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/vortexmc-discover-t1.webp" width="780" height="1688"><img src="/swarm/img/vortexmc-1.webp" width="1280" height="706" alt="VortexMC screenshot"></picture></div>
     <div class="copy">
       <img class="app-icon" alt="" src="/img/icon.svg"><h1 class="name">VortexMC</h1>
-      <p class="lead fd" style="--i:2">A free Minecraft launcher for Windows and Linux that keeps all your instances side by side.</p>
+      <p class="lead fd" style="--i:2">A free Minecraft launcher for Windows, Linux and Android that keeps all your instances side by side.</p>
       <p class="go fd" style="--i:4"><a class="btn" data-hero href="#install">Download</a><a class="btn line" href="https://discord.gg/PFhXETJvDB">Join Discord</a></p>
     </div>
   </section>
@@ -71,6 +71,7 @@
 <a data-asset="windows.*portable\.zip$" data-os="win-zip" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest"><b>Windows zip</b><span>Portable, nothing to install<small></small></span></a>
 <a data-asset="\.AppImage$" data-os="linux" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest"><b>Linux</b><span>AppImage, x86_64. Needs FUSE 2<small></small></span></a>
 <a data-asset="linux.*portable\.tar\.gz$" data-os="linux-zip" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest"><b>Linux tar.gz</b><span>Portable, x86_64<small></small></span></a>
+<a data-asset="android-arm64-v8a.*\.apk$" data-os="android" href="https://github.com/PABLO-EXT0/VortexMC-releases/releases"><b>Android</b><span>APK, ARM64 (Android 12+)<small></small></span></a>
 <a href="/flatpak.html"><b>Flatpak</b><span>From VortexMC's own repository</span></a>
 </div>
 <h3>Or install in one command</h3>
@@ -132,7 +133,8 @@
 </dl></div>
 <div id="faq"><h2>Quick answers</h2>
 <details><summary>Is VortexMC free?</summary><p>Yes. It is free to download and it has no telemetry.</p></details>
-<details><summary>Which systems does it run on?</summary><p>Windows 10 or 11, and Linux with Wayland or X11 and the usual system fonts. macOS is not officially supported yet. Android is coming soon.</p></details>
+<details><summary>Which systems does it run on?</summary><p>Windows 10 or 11, Linux (x86_64 with Wayland or X11 and the usual system fonts), and Android 12+ (64-bit ARM64 phones and tablets). macOS is not officially supported yet.</p></details>
+<details><summary>How do I install VortexMC on Android?</summary><p>Download the Android ARM64 APK above, open it on your phone, and allow your browser or file manager to install apps when prompted. Java and Horizon runtimes are downloaded inside the app.</p></details>
 <details><summary>Do I need Java?</summary><p>No. VortexMC downloads the right Java for each Minecraft version.</p></details>
 <details><summary>Do I need a Microsoft account?</summary><p>You can sign in with Microsoft or use an offline profile. You must own Minecraft and accept the Minecraft EULA to play online.</p></details>
 <details><summary>Do Java mods work on Horizon?</summary><p>Not for now. Horizon support is an unofficial, experimental integration with the independent <a href="https://playhorizon.dev">Horizon</a> project. Multiplayer is offline-only, and native Horizon mods are compiled on your machine, so VortexMC asks you to confirm before it builds any.</p></details>
@@ -158,7 +160,7 @@
       <!-- list:end -->
       <p class="to">Next</p>
       <a class="next name" href="/ledger/" data-app="ledger">Ledger</a>
-      <nav aria-label="All apps"><a href="/orbit/">Library</a><a href="/vortexmc/" aria-current="page">VortexMC</a><a href="/ledger/">Ledger</a><a href="/cueform/">Cueform</a><a href="/grabbit/">Grabbit</a><a href="/vidsize/">VidSize</a><a href="/lastgig/">Lastgig</a><a href="/boxcar/">Boxcar</a><a href="/sleeve/">Sleeve</a><a href="/underpass/">Underpass</a><a href="/sweep/">Sweep</a><a href="/backseat/">Backseat</a><a href="/yardshift/">YardShift</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
+      <nav aria-label="All apps"><a href="/orbit/">Orbit</a><a href="/vortexmc/" aria-current="page">VortexMC</a><a href="/ledger/">Ledger</a><a href="/cueform/">Cueform</a><a href="/grabbit/">Grabbit</a><a href="/vidsize/">VidSize</a><a href="/lastgig/">Lastgig</a><a href="/boxcar/">Boxcar</a><a href="/sleeve/">Sleeve</a><a href="/underpass/">Underpass</a><a href="/sweep/">Sweep</a><a href="/backseat/">Backseat</a><a href="/yardshift/">YardShift</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
       <!-- /list -->
       <p class="small">VortexMC is an independent project. It is not affiliated with, endorsed by or connected to Mojang AB, Microsoft or Minecraft. "Minecraft" is a trademark of Mojang. VortexMC never bundles Minecraft files: game files are downloaded from Mojang's official servers, and you must own Minecraft and accept the <a href="https://www.minecraft.net/eula">Minecraft EULA</a> to play online.</p>
 <p class="small">Thanks to Modrinth and CurseForge for their APIs, to the Horizon project, and to the authors of the open-source libraries, fonts and icons VortexMC uses. VortexMC is not affiliated with the Horizon project.</p>

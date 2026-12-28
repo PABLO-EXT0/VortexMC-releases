@@ -81,7 +81,7 @@ document.querySelectorAll('button.copy').forEach(copy => copy.addEventListener('
 (()=>{
   const KEY='vmc-dl2',$=id=>document.getElementById(id);
   const ua=navigator.userAgent,os=/Windows/.test(ua)?'win':(/Linux/.test(ua)&&!/Android/.test(ua))?'linux':'';
-  const KINDS={win:[/setup.*\.exe$/i,/\.exe$/i,/\.msi$/i],linux:[/\.AppImage$/i],'zip-win':[/windows.*portable.*\.zip$/i],'zip-linux':[/linux.*portable.*\.(zip|tar\.gz)$/i]};
+  const KINDS={win:[/setup.*\.exe$/i,/\.exe$/i,/\.msi$/i],linux:[/\.AppImage$/i],android:[/android.*\.apk$/i,/\.apk$/i],'zip-win':[/windows.*portable.*\.zip$/i],'zip-linux':[/linux.*portable.*\.(zip|tar\.gz)$/i]};
   const pick=(as,tests)=>{for(const t of tests){const a=as.find(a=>t.test(a.name));if(a)return{url:a.browser_download_url,name:a.name,mb:Math.round(a.size/1e6)}}return null};
   function parse(rels){
     for(const r of rels){

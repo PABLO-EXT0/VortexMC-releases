@@ -12,7 +12,7 @@ export const APPS = [
     about: "Install all of Pablo’s apps and keep them up to date from one place." },
   { id: 'vortexmc', name: 'VortexMC', line: 'Every loader. One vortex.', tint: ['#3a2112', '#140a05'],
     role: 'Minecraft launcher', group: 'play', color: '#ffab79',
-    about: "Launch Minecraft with Fabric, Quilt, Forge, NeoForge or Horizon on Windows and Linux." },
+    about: "Launch Minecraft with Fabric, Quilt, Forge, NeoForge or Horizon on Windows, Linux and Android." },
   { id: 'ledger', name: 'Ledger', line: 'Alarms, routine, money and timers.', tint: ['#3b1d14', '#150a07'],
     role: 'Daily planner', group: 'everyday', color: '#ffae79',
     about: "Set alarms, plan your routine, track your budget and run timers on Android." },

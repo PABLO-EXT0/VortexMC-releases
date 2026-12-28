@@ -1,6 +1,6 @@
 # VortexMC
 
-A modern, fast, secure Minecraft launcher for Windows and Linux, vibecoded for your needs ;)
+A modern, fast, secure Minecraft launcher for Windows, Linux and Android, vibecoded for your needs ;)
 
 [Website](https://vortexmc.space) · [Downloads](https://github.com/PABLO-EXT0/VortexMC-releases/releases/latest) · [Discord](https://discord.gg/PFhXETJvDB)
 
@@ -17,6 +17,8 @@ Linux, in a terminal:
 ```bash
 curl -fsSL https://raw.githubusercontent.com/PABLO-EXT0/VortexMC-releases/main/install.sh | bash
 ```
+
+Android (12+, ARM64): download the `VortexMC-android-arm64-v8a-v*.apk` asset from [GitHub Releases](https://github.com/PABLO-EXT0/VortexMC-releases/releases).
 
 You do not need to install Java: VortexMC downloads the right one. macOS is not officially supported yet.
 
