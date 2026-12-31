@@ -1,8 +1,8 @@
 // The first page: every app as a planet on one map. A mouse or the keyboard previews an app and a click opens its page;
 // with a finger the first tap previews and the second opens. The planets are the swarm's, and pictures where it can't run.
-import { APPS } from './apps.js?v=ea24abb0b2';
-import { Swarm } from './swarm.js?v=ea24abb0b2';
-import { SHAPES, sample } from './shapes.js?v=ea24abb0b2';
+import { APPS } from './apps.js?v=9fd711e224';
+import { Swarm } from './swarm.js?v=9fd711e224';
+import { SHAPES, sample } from './shapes.js?v=9fd711e224';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const body = document.body, stage = $('#stage'), chart = $('#chart'), lines = $('#lines');

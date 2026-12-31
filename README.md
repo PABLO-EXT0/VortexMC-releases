@@ -18,7 +18,7 @@ Linux, in a terminal:
 curl -fsSL https://raw.githubusercontent.com/PABLO-EXT0/VortexMC-releases/main/install.sh | bash
 ```
 
-Android (12+, ARM64): download the `VortexMC-android-arm64-v8a-v*.apk` asset from [GitHub Releases](https://github.com/PABLO-EXT0/VortexMC-releases/releases).
+Android (9+, ARM64): download the [latest Android APK](https://github.com/PABLO-EXT0/VortexMC-releases/releases/download/android-stable/VortexMC-android-arm64-v8a-latest.apk) (or browse [GitHub Releases](https://github.com/PABLO-EXT0/VortexMC-releases/releases)).
 
 You do not need to install Java: VortexMC downloads the right one. macOS is not officially supported yet.
 
