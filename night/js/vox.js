@@ -1,5 +1,5 @@
 /* Block worlds: fill a grid, and this turns it into one mesh with soft corners of shade and lamplight already worked out. */
-import { T, C, rng } from './lib.js?v=9736b5048c';
+import { T, C, rng } from './lib.js?v=2906d389aa';
 export class Vox {
   constructor(seed = 7) { this.m = new Map(); this.r = rng(seed); this.lamps = []; this.bits = []; }
   /* Something smaller than a block: a flower, a blade of grass, a leaf, a string light. */

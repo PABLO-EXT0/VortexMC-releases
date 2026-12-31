@@ -52,7 +52,8 @@ Every page is ordinary HTML with its words and download links, over a still pict
 - **After any change in `night/css` or `night/js`, run `node tools/build.mjs`.** It writes the first page and the app pages from `content.js`, so don't edit those by hand. `--check` tells you if it was forgotten.
 - The still pictures are made with `node tools/stills.mjs` (needs Playwright), then saved as WebP in `night/img/still/`.
 - To look at it locally: `python3 -m http.server`, then open `http://localhost:8000`. `?stills` shows the still version, `?3d` keeps 3D on a slow computer.
-- `orbit/` and `flatpak.html` still use the earlier design in `swarm/`; `tools/stamp.mjs` belongs to them. `universe/`, `hub/`, `shared/`, `cover.*`, `site.js`, `style.css` and `vortex.js` belong to older designs.
+- Orbit’s page (`orbit/`) is written from `ORBIT` in `content.js` and is always the still version.
+- `flatpak.html` still uses the earlier design in `swarm/`; `tools/stamp.mjs` belongs to it. `universe/`, `hub/`, `shared/`, `cover.*`, `site.js`, `style.css` and `vortex.js` belong to older designs.
 
 ## License
 
