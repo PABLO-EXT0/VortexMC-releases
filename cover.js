@@ -149,30 +149,6 @@ const catalog=[
     "key": "yardshift"
   },
   {
-    "name": "Sweep",
-    "role": "Disk cleaner",
-    "color": "#ffb8af",
-    "about": "See your drive as a city, find large files and recover anything you clear for 30 days.",
-    "systems": [
-      "Linux",
-      "Android"
-    ],
-    "link": "/sweep/#download",
-    "icon": "/sweep/img/icon.png",
-    "photos": [
-      "/swarm/img/sweep-1.webp",
-      "/swarm/img/sweep-2.webp",
-      "/swarm/img/sweep-3.webp",
-      "/swarm/img/sweep-4.webp",
-      "/swarm/img/sweep-t1.webp",
-      "/swarm/img/sweep-t2.webp",
-      "/swarm/img/sweep-t3.webp",
-      "/swarm/img/sweep-t4.webp"
-    ],
-    "phone": 4,
-    "key": "sweep"
-  },
-  {
     "name": "Grabbit",
     "role": "Video downloader",
     "color": "#e4acff",
@@ -301,7 +277,6 @@ const drawings=[
 'M-90 -42L-34 -70L-16 -57L26 -85L89 -51V31L23 76L-5 60L-36 81L-90 49ZM-90 -42L-34 -10L-16 -24L23 -2L89 -51M23 -2V76M-34 -10V79M-16 -24V-57M-90 -18L-34 15L-15 0L23 24L89 -24M-60 0V22M55 3V29',
 'M-80 -49H83V75H-80ZM-89 41L-101 -63L51 -83M-80 46L-32 1L4 33L31 11L83 53M12 -14a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M-80 56H83',
 'M-99 31V-53H18V31H-43M18 -27H64L98 8V41H85M40 41H-36M39 -25V6H94M-77 43a20 20 0 1 0 40 0a20 20 0 1 0 -40 0M43 43a20 20 0 1 0 40 0a20 20 0 1 0 -40 0M-90 -27H-27M-90 -7H-47',
-'M-92 43Q-46 46 -30 -13L19 17Q6 63 -23 77Q-70 73 -92 43ZM-30 -13L-12 -34L34 -7L19 17M3 -25L49 -88Q70 -97 69 -75L22 -14M-66 61L-39 44M-44 71L-19 44M66 4V44M46 24H86M41 57V77M31 67H51',
 'M-88 22V-66H83V22M-87 -35H83M-65 -51H-60M-39 -51H-34M0 -9V60M-35 25L0 60L35 25M-77 49V82H77V49',
 'M-94 -54H94V54H-94ZM-94 -30H94M-94 30H94M-68 -54V-30M-34 -54V-30M0 -54V-30M34 -54V-30M68 -54V-30M-68 54V30M-34 54V30M0 54V30M34 54V30M68 54V30M-68 0H-27L-43 -15M-27 0L-43 15M68 0H27L43 -15M27 0L43 15',
 'M10 39H-90V-65H57V-12M-99 39L-104 59H12M29 -19H91V86H29ZM51 70H69M-63 -7L-33 -36L-4 -7M-33 -36V17M-46 4L-33 17L-20 4',
@@ -349,13 +324,13 @@ function press(){
  layer('paper',()=>{for(let k=1;k<52000;k++)rect(w*rnd(k),h*rnd(k+889),1.3,1.3,k%2?'#ffffff16':'#08030025')});
 }
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,aim=0,tx=0,ty=0,last=0,dirty=true,drag=null,block=-1,gate=-1;
-const num=i=>String(i+1).padStart(2,'0'),idx=i=>(i+13)%13;
+const num=i=>String(i+1).padStart(2,'0'),idx=i=>(i+catalog.length)%catalog.length;
 function add(parent,label,fn,on=false){let b=document.createElement('button');b.textContent=label;b.onclick=fn;b.classList.toggle('on',on);$(parent).append(b);return b}
 function animate(el,frames,time=420){if(!paused)el.animate(frames,{duration:time,easing:'cubic-bezier(.15,.75,.22,1)'})}
 function resize(){w=$('stage').clientWidth;h=$('stage').clientHeight;m=w<760||w<=h;d=min(devicePixelRatio||1,1.7,sqrt(2700000/(w*h)));art.width=Math.round(w*d);art.height=Math.round(h*d);g=art.getContext('2d',{alpha:false});g.setTransform(d,0,0,d,0,0);cache={};dirty=true;if($('name').textContent)select(app)}
 const $=id=>document.getElementById(id),art=$('art'),piece=$('piece'),menu=$('menu');
 const names=catalog.map(a=>a.name);
-const lines=['Send files over Wi-Fi at up to 90 MB/s.','Stream music with synced lyrics.','Plan your day, alarms and budget.','Connect to your own VPN server.','Launch Minecraft with your favorite mods.','Browse your memories one day at a time.','Match drivers, trucks and routes.','Find large files and reclaim space.','Download videos and entire playlists.','Shrink videos and keep the originals.','Control your laptop from your phone.','See which apps use your data.','Install apps and keep them up to date.'];
+const lines=['Send files over Wi-Fi at up to 90 MB/s.','Stream music with synced lyrics.','Plan your day, alarms and budget.','Connect to your own VPN server.','Launch Minecraft with your favorite mods.','Browse your memories one day at a time.','Match drivers, trucks and routes.','Download videos and entire playlists.','Shrink videos and keep the originals.','Control your laptop from your phone.','See which apps use your data.','Install apps and keep them up to date.'];
 const os=['Android','Windows','Linux'].find(k=>navigator.userAgent.includes(k));
 function accent(){return current().color}
 function load(src){let img=new Image();img.onload=()=>{dirty=true};img.src=src;return img}
@@ -367,12 +342,12 @@ function select(i,dir=0){
  $('name').textContent=a.name;$('desc').textContent=lines[app];
  $('tag').textContent=a.role;$('sys').textContent=a.systems.join('   ·   ');
  for(let id of ['get']){let link=$(id);link.href=a.link;link.textContent=a.systems.includes(os)?'Download for '+os+' ↗':a.systems.length===1?'Get for Android ↗':'View downloads ↗';$('more').href='/'+a.key+'/';history.replaceState(null,'','#'+a.key)}
- $('cue').textContent=(m?'Tap':'Hover')+' to reveal  /  '+num(app)+' of 13';
+ $('cue').textContent=(m?'Tap':'Hover')+' to reveal  /  '+num(app)+' of '+catalog.length;
  piece.setAttribute('aria-label','Explore '+a.name);
  $('prev').innerHTML='<span class="arrow">←</span><span>'+names[idx(app-1)]+'</span>';
  $('next').innerHTML='<span>'+names[idx(app+1)]+'</span><span class="arrow">→</span>';
- let track=$('track');track.innerHTML='';track.dataset.caption=num(app)+' / 13';
- for(let j=0;j<13;j++){let b=add('track','',()=>{if(j===app)openApp();else select(j,(j-app+13)%13<=6?1:-1)},j===app);b.title=names[j];b.setAttribute('aria-label',names[j]);b.setAttribute('aria-pressed',j===app);b.innerHTML='<img alt="" src="'+catalog[j].icon+'"><span>'+names[j]+'</span>'}
+ let track=$('track');track.innerHTML='';track.dataset.caption=num(app)+' / '+catalog.length;
+ for(let j=0;j<catalog.length;j++){let b=add('track','',()=>{if(j===app)openApp();else select(j,(j-app+catalog.length)%catalog.length<=catalog.length/2?1:-1)},j===app);b.title=names[j];b.setAttribute('aria-label',names[j]);b.setAttribute('aria-pressed',j===app);b.innerHTML='<img alt="" src="'+catalog[j].icon+'"><span>'+names[j]+'</span>'}
  animate($('copy'),[{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}]);
 }
 function openApp(){location.assign($("more").href)}
