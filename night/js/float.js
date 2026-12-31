@@ -1,12 +1,12 @@
 /* Both in one. It opens as the desk at night. Pick something up, or let everything go: the room comes apart, the things
    float out over the city, and each one lands on an island made of its own stuff. Come back and the room builds itself again. */
-import { T, V, C, APPS, stage, Spring, halo, keys, clamp, mix, smooth, add, slab, cyl, std, lit, rng, still } from './lib.js?v=2906d389aa';
-import { freshMat, lampLevel } from './vox.js?v=2906d389aa';
-import { THINGS, makeRoom } from './desk.js?v=2906d389aa';
-import { page } from './content.js?v=2906d389aa';
-import { wireDownloads } from './downloads.js?v=2906d389aa';
+import { T, V, C, APPS, stage, Spring, halo, keys, clamp, mix, smooth, add, slab, cyl, std, lit, rng, still } from './lib.js?v=6ad1b6a041';
+import { freshMat, lampLevel } from './vox.js?v=6ad1b6a041';
+import { THINGS, makeRoom } from './desk.js?v=6ad1b6a041';
+import { page } from './content.js?v=6ad1b6a041';
+import { wireDownloads } from './downloads.js?v=6ad1b6a041';
 const copy = (b) => { const code = b.parentElement.querySelector('code'); navigator.clipboard.writeText(code.textContent).then(() => { b.textContent = 'Copied'; }, () => { getSelection().selectAllChildren(code); b.textContent = 'Selected'; }); setTimeout(() => { b.textContent = 'Copy'; }, 2000); };
-import { LANDS } from './lands.js?v=2906d389aa';
+import { LANDS, LAMPS } from './lands.js?v=6ad1b6a041';
 const PI = Math.PI, TAU = PI * 2, N = 12, RAD = 37, UP = 9, ang = (i) => i / N * TAU, AR = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 /* once it floats: how big the thing is, where it stands on its island, which way the island first faces */
 const SET = { vortexmc: [1, 0, 0, .5], cueform: [1.05, .02, -.1, -.1], boxcar: [1, .02, 0, .35], grabbit: [1.15, 0, -.5, .2], sleeve: [1.02, 2.35, 0, .3], underpass: [1.35, -.16, 0, .75], ledger: [1.15, .02, 0, .1], backseat: [1.35, -.12, .1, .3], vidsize: [1.02, -.02, -.1, .3], spool: [.98, .02, .1, .42], lastgig: [1, 0, -.45, .5], yardshift: [.62, .03, 0, .4] };
@@ -35,10 +35,10 @@ export function start(root, at, onReady, onSlow) {
   const emb = Array.from({ length: 26 }, (_, i) => { const h = halo('#ffcf8a', .22, .8); h.i = i; S.add(h); return h; });
   /* ---- the things and their islands ---- */
   const fog = ['#2a2458', '#2a2060', '#173b58', '#2f1c5c', '#48203c', '#123f3c', '#4a1f22', '#1b3560', '#0f3f4a', '#432a22', '#45212e', '#33235c'];
-  const items = APPS.map((a, i) => { const [x, y, z, , h, f] = THINGS[a.id], g = new T.Group(), inner = new T.Group(), land = new T.Group(); S.add(g); g.add(inner, land); const tick = f(inner); land.visible = false; const o = { id: a.id, i, g, inner, land, tick, h, base: V(x, y, z), lift: new Spring(0, 150, .4), set: SET[a.id], a: ang(i) }; g.traverse((q) => { if (q.isSprite) q.raycast = () => {}; }); if (a.id === 'vortexmc') { o.vox = inner.children.find((c) => c.isGroup); o.jar = inner.children.filter((c) => c.isMesh); o.jar.forEach((m) => { m.p0 = m.position.clone(); }); } return o; });
+  const items = APPS.map((a, i) => { const [x, y, z, , h, f] = THINGS[a.id], g = new T.Group(), inner = new T.Group(), land = new T.Group(); S.add(g); g.add(inner, land); const tick = f(inner); land.visible = false; const o = { id: a.id, i, g, inner, land, tick, h, base: V(x, y, z), lift: new Spring(0, 150, .4), set: SET[a.id], a: ang(i) }; g.traverse((q) => { if (q.isSprite) q.raycast = () => {}; }); if (LAMPS[a.id]) { const [c, p, reach, fall, at] = LAMPS[a.id], l = new T.PointLight(c, 0, reach, fall); g.add(l); o.lamp = { l, p, at: V(...at) }; } if (a.id === 'vortexmc') { o.vox = inner.children.find((c) => c.isGroup); o.jar = inner.children.filter((c) => c.isMesh); o.jar.forEach((m) => { m.p0 = m.position.clone(); }); } return o; });
   const grow = (o) => { if (o.made || !LANDS[o.id]) return; o.made = LANDS[o.id](o.land); o.land.traverse((q) => { if (q.isSprite) q.raycast = () => {}; }); };
   /* ---- moving about ---- */
-  const out = new Spring(0, 2.3, 1), A = new Spring(0, 9, .95), yaw = new Spring(.4, 22, .95), pit = new Spring(.18, 22, 1), dist = new Spring(17, 14, 1), side = new Spring(1.2, 16, 1), look = new Spring(.8, 20, 1), over = new Spring(0, 10, 1), pan = new Spring(0, 40, 1); let OFF = 0, t = 0, sky = false, lifted = false, open = false, cur = 0, drag = 0, dv = 0, px = 0, py = 0, hov = null, down = null, moved = 0, wait = .6;
+  const out = new Spring(0, 2.3, 1), A = new Spring(0, 9, .95), yaw = new Spring(.4, 22, .95), pit = new Spring(.18, 22, 1), dist = new Spring(17, 14, 1), side = new Spring(1.2, 16, 1), look = new Spring(.8, 20, 1), over = new Spring(0, 10, 1), pan = new Spring(0, 40, 1); let OFF = 0, t = 0, sky = false, lifted = false, open = false, cur = 0, drag = 0, dv = 0, px = 0, py = 0, hov = null, down = null, moved = 0;
   const phone = () => st.w < 761, address = () => { const a = APPS[cur], path = open ? `/${a.id}/` : lifted ? '/#islands' : sky ? `/#${a.id}` : '/'; document.title = open ? a.title : 'Pablo’s apps'; if (path === here) return; const push = here !== null && !quiet && (open || here.length > 1 && !here.includes('#')); if (!quiet) history[push ? 'pushState' : 'replaceState'](null, '', path); here = path; }, state = () => { root.classList.toggle('sky', sky); root.classList.toggle('far', lifted); root.classList.toggle('open', open); const ph = phone(); far.textContent = open ? 'Back to the islands' : lifted ? 'Back down' : ph && sky ? 'Every island' : 'See every island'; home.textContent = ph ? 'Desk' : 'Back to the desk'; names.forEach((b, i) => b.classList.toggle('on', sky && !lifted && i === cur)); tag.style.opacity = 0; hov = null; address(); };
   const words = () => { const a = APPS[cur]; root.style.setProperty('--c', a.c); say.className = 'say'; void say.offsetWidth; say.className = 'say in'; say.innerHTML = `<h1>${a.name}</h1><p>${a.line}</p><div class="row"><a class="btn go" href="/${a.id}/#download" data-get>Download</a><button class="btn" data-open>Look around</button></div>`; };
   const goTo = (i) => { i = (i + N) % N; items.forEach(grow); if (!sky && out.x < .2) { OFF = -ang(i); A.x = A.to = 0; A.v = 0; } else { let d = i - cur; if (d > N / 2) d -= N; if (d < -N / 2) d += N; if (!sky) d = i - Math.round((A.to - OFF) / TAU * N); A.to += d * TAU / N; } cur = i; sky = true; lifted = false; drag = 0; out.to = 1; F2.set(fog[i]); items[i].lift.v += 5; words(); if (open) land(); else state(); };
@@ -69,14 +69,14 @@ export function start(root, at, onReady, onSlow) {
   const camAt = () => { const ss = [...pg.querySelectorAll('section')], y = pg.scrollTop + pg.clientHeight * .5; let k = 0; ss.forEach((s, i) => { if (s.offsetTop <= y) k = i; }); const s = ss[k], n = ss[k + 1], one = (q) => { const c = [...SHOTS[+q.dataset.cam % 6]]; if (q.classList.contains('r')) c[4] = -Math.abs(c[4]); else if (!q.classList.contains('wide')) c[4] = Math.abs(c[4]); return c; }; if (!s) return SHOTS[0]; const a = one(s), b = n ? one(n) : a, q = smooth((clamp((y - s.offsetTop) / s.offsetHeight) - .55) / .45); return a.map((v, i) => mix(v, b[i], q)); };
   const P = V(0, 0, 0), Q = V(0, 0, 0), U = V(0, 0, 0), D = V(0, 0, 0), DT = V(0, 0, 0), ring = V(0, 0, 0), vt = V(0, 0, 0), CZ = -14, hgt = (a) => UP + Math.sin(a * 2) * 1.1;
   st.onTick((dt) => {
-    t += dt; if ((wait -= dt) < 0) { const o = items.find((q) => !q.made && LANDS[q.id]); if (o) { grow(o); wait = .18; } } const e = out.step(dt), tall = phone(); [A, yaw, pit, dist, side, look, over, pan].forEach((s) => s.step(dt)); const ov = over.x, sq = tall ? mix(1, .66, ov) : 1;
+    t += dt; const e = out.step(dt), tall = phone(); [A, yaw, pit, dist, side, look, over, pan].forEach((s) => s.step(dt)); const ov = over.x, sq = tall ? mix(1, .66, ov) : 1;
     F.lerp(F2, 1 - Math.exp(-dt * 1.8)); S.fog.color.copy(F).multiplyScalar(1.15); dome.material.uniforms.t.value = sea.uniforms.t.value = t; sea.uniforms.k.value = smooth(e * 2.2); rain.uniforms.t.value = t; rain.uniforms.m.value.set(-px, py);
     /* the room comes apart from the outside in, and drops into the clouds */
     room.visible = e < .985; if (room.visible) bits.forEach((b) => { const k = clamp(e * 1.9 - Math.max(0, b.d)), s = k * k; b.o.visible = k < 1; b.o.position.set(b.p.x * (1 + k * .55), b.p.y + 1.6 * Math.sin(Math.min(1, k * 2.2) * PI) * .3 - s * 30, b.p.z + (b.p.z < -3 ? -14 : 5) * s); b.o.rotation.set(b.r.x + b.s[0] * s * 3.4, b.r.y + b.s[1] * s * 2.4, b.r.z + b.s[2] * s * 3); });
     L0.forEach(([l, v]) => { l.intensity = v * (1 - smooth(e * 1.6)); }); const so = smooth(e * 1.5 - .25); sun.intensity = 3.1 * so; warm.intensity = 2.4 * so;
     items.forEach((o) => { const d = Math.abs(o.i - cur), n = Math.min(d, N - d), k = smooth(clamp(e * 1.5 - n * .045)), [s, y, z, vy] = o.set, a = o.a + OFF, f = o === hov; ring.set(Math.sin(a) * RAD * sq, hgt(a) + Math.sin(t * .55 + o.i * 1.7) * .22, CZ + Math.cos(a) * RAD * sq); o.lift.to = f && k < .5 ? .2 : 0; const lf = o.lift.step(dt);
       o.g.position.lerpVectors(o.base, ring, k); o.g.position.y += Math.sin(k * PI) * 5 + (k > .5 ? lf * .6 : Math.max(0, lf)); o.g.rotation.y = k * a; o.g.scale.setScalar(mix(1, o.id === "boxcar" ? 1.1 : 1.32, k) * (1 + ov * (tall ? .25 : .75))); const near = k < .02 || n < 3 || lifted || ov > .05; if (near) { o.tick(t, dt, f || (o.i === cur && sky)); if (k > 0) o.made?.(t, dt); }
-      const b = smooth((k - .3) / .6), bb = b * (1 + .12 * Math.sin(b * PI)); o.land.visible = b > .001; o.land.scale.set(bb, bb * bb, bb); o.inner.position.set(0, y * b, z * b); o.inner.scale.setScalar(mix(1, s, b)); o.inner.rotation.y = 0;
+      const b = smooth((k - .3) / .6), bb = b * (1 + .12 * Math.sin(b * PI)); o.land.visible = b > .001; o.land.scale.set(bb, bb * bb, bb); if (o.lamp) { const { l, p, at } = o.lamp; l.intensity = p * b; l.position.set(at.x * bb, at.y * bb * bb, at.z * bb); } o.inner.position.set(0, y * b, z * b); o.inner.scale.setScalar(mix(1, s, b)); o.inner.rotation.y = 0;
       if (o.id === 'yardshift' && b > 0) { const q = -t * .32; o.inner.position.set(Math.cos(q) * 2.05 * b, .03, Math.sin(q) * 1.85 * b); o.inner.rotation.y = (-q + PI / 2) * (b < .99 ? b : 1); }
       if (o.vox) { o.vox.scale.setScalar(mix(.083, .172, b)); o.vox.position.y -= b * 2.6; o.jar.forEach((m) => { m.visible = b < .97; m.position.set(m.p0.x * (1 + b * 1.2), m.p0.y - b * b * 9, m.p0.z * (1 + b)); }); } });
     steam.forEach((h) => { const k = (t * .16 + h.i / 6) % 1; h.position.set(-1.95 + Math.sin(k * 6 + t * .6) * .1, .6 + k * 1.3, 2.35); h.scale.setScalar(.25 + k * .7); h.material.opacity = .11 * Math.sin(k * PI) * clamp(1 - e * 6); });
@@ -105,6 +105,12 @@ export function start(root, at, onReady, onSlow) {
   } else state();
   if (shown) { wireDownloads(pg, APPS.find((a) => a.id === shown).repo); motion(); }
   quiet = false; st.onSlow = onSlow;
-  st.step(.016); st.render(); st.start(); onReady();
+  st.step(.016); st.render();
+  /* Get what is off the desk ready while nothing is moving, a little each frame: build the islands, have the graphics card
+     compile their materials, then draw each part once so it is all uploaded before the first flight. */
+  let busy = false;
+  const jobs = [...items.map((o) => () => grow(o)), () => { busy = true; const done = () => { busy = false; }; st.compile().then(done, done); }, ...[room, disc, ...items.map((o) => o.g)].map((q) => () => st.prime(q))];
+  st.onTick(() => { if (!busy && jobs.length) { jobs.shift()(); if (!jobs.length) st.settle(); } });
+  st.start(); onReady();
   return { to(w) { quiet = true; to(w); quiet = false; here = location.pathname === '/' ? '/' + location.hash : location.pathname; }, stop() { off(); ui.removeEventListener('click', onClick); st.stop(); } };
 }
