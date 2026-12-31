@@ -1,12 +1,12 @@
 /* Both in one. It opens as the desk at night. Pick something up, or let everything go: the room comes apart, the things
    float out over the city, and each one lands on an island made of its own stuff. Come back and the room builds itself again. */
-import { T, V, C, APPS, stage, Spring, halo, keys, clamp, mix, smooth, add, slab, cyl, std, lit, rng, still } from './lib.js?v=db4920307c';
-import { freshMat, lampLevel } from './vox.js?v=db4920307c';
-import { THINGS, makeRoom } from './desk.js?v=db4920307c';
-import { page } from './content.js?v=db4920307c';
-import { wireDownloads } from './downloads.js?v=db4920307c';
+import { T, V, C, APPS, stage, Spring, halo, keys, clamp, mix, smooth, add, slab, cyl, std, lit, rng, still } from './lib.js?v=9736b5048c';
+import { freshMat, lampLevel } from './vox.js?v=9736b5048c';
+import { THINGS, makeRoom } from './desk.js?v=9736b5048c';
+import { page } from './content.js?v=9736b5048c';
+import { wireDownloads } from './downloads.js?v=9736b5048c';
 const copy = (b) => { const code = b.parentElement.querySelector('code'); navigator.clipboard.writeText(code.textContent).then(() => { b.textContent = 'Copied'; }, () => { getSelection().selectAllChildren(code); b.textContent = 'Selected'; }); setTimeout(() => { b.textContent = 'Copy'; }, 2000); };
-import { LANDS } from './lands.js?v=db4920307c';
+import { LANDS } from './lands.js?v=9736b5048c';
 const PI = Math.PI, TAU = PI * 2, N = 12, RAD = 37, UP = 9, ang = (i) => i / N * TAU, AR = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 /* once it floats: how big the thing is, where it stands on its island, which way the island first faces */
 const SET = { vortexmc: [1, 0, 0, .5], cueform: [1.05, .02, -.1, -.1], boxcar: [1, .02, 0, .35], grabbit: [1.15, 0, -.5, .2], sleeve: [1.02, 2.35, 0, .3], underpass: [1.35, -.16, 0, .75], ledger: [1.15, .02, 0, .1], backseat: [1.35, -.12, .1, .3], vidsize: [1.02, -.02, -.1, .3], spool: [.98, .02, .1, .42], lastgig: [1, 0, -.45, .5], yardshift: [.62, .03, 0, .4] };
