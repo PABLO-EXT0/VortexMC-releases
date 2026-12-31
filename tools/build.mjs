@@ -6,7 +6,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { APPS, SITE, page, releases } from '../night/js/content.js';
+import { APPS, ORBIT, SITE, page, releases } from '../night/js/content.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url)), check = process.argv.includes('--check');
 const bare = (t) => t.replace(/\?v=[0-9a-z]+(?=['"])/g, '');
@@ -49,7 +49,7 @@ ${data ? `<script type="application/ld+json">${JSON.stringify(data)}</script>\n`
 <script type="module" src="/night/js/main.js?v=${v}"></script>
 </head>
 <body class="desk float loading${a ? ' sky open' : ''}"${a ? ` data-app="${a.id}" style="--c:${a.color}"` : ''}>
-${a ? still(a.id) : still('desk').replace('class="bg"', 'class="bg at-desk"') + still('islands').replace('class="bg"', 'class="bg at-islands"')}
+${a ? still(a === ORBIT ? 'islands' : a.id) : still('desk').replace('class="bg"', 'class="bg at-desk"') + still('islands').replace('class="bg"', 'class="bg at-islands"')}
 <div class="ui">
 <div class="tag"></div>
 <div class="hi"><h1>Things I made.</h1><p>Pick one up, or let them all float away.</p></div>
@@ -67,7 +67,7 @@ ${a ? still(a.id) : still('desk').replace('class="bg"', 'class="bg at-desk"') + 
 `;
 }
 
-const files = [['index.html', html(null)], ...APPS.map((a) => [`${a.id}/index.html`, html(a)])];
+const files = [['index.html', html(null)], ...[...APPS, ORBIT].map((a) => [`${a.id}/index.html`, html(a)])];
 for (const f of assets.filter((f) => f.endsWith('.js'))) files.push([f, readFileSync(root + f, 'utf8').replace(/((?:from |import\()'\.\/[\w.-]+\.js)(?:\?v=\w+)?(?=')/g, `$1?v=${v}`)]);
 let stale = 0;
 for (const [f, next] of files) {

@@ -48,3 +48,4 @@ body,canvas.sc,.bg{position:fixed;inset:0;width:100%;height:100%}canvas.sc{displ
 .stills .at-islands,.stills.islands .at-desk{display:none}.stills.islands .at-islands{display:block}.live .at-islands,.loading .at-islands{display:none}.stills.islands .hi{display:none}
 .desk .names a{padding:8px 13px;border-radius:99px;font-weight:700;font-size:15px;color:#ffe3c4;background:#150d13a6;backdrop-filter:blur(6px);transition:background .15s,color .15s;pointer-events:auto}.desk .names a:hover,.desk .names a.on{background:var(--c);color:#20120d}
 @media(max-width:760px){.desk .names a{text-align:center;padding:10px 2px;font-size:14px}}
+.float .tallrow.phones{justify-content:center}.float .tallrow.phones img{width:auto;max-width:calc(50% - 7px);max-height:68vh;height:auto}.float section.wide h2{text-align:center}

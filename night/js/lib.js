@@ -7,7 +7,7 @@ export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a,
 export const V = (x, y, z) => new T.Vector3(x, y, z), C = (c) => new T.Color(c);
 export function rng(s) { return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
 
-import { APPS as LIST } from './content.js?v=9736b5048c';
+import { APPS as LIST } from './content.js?v=2906d389aa';
 export const APPS = LIST.map((a, i) => ({ ...a, c: a.color, i }));
 
 /* A damped spring: set `to`, read `x`. k is stiffness, z is damping (under 1 overshoots). */

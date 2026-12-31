@@ -1,7 +1,7 @@
 /* The room at night: the desk, the window with its rain, and every app as a real thing standing in it. */
-import { T, V, C, halo, clamp, mix, smooth, add, slab, cyl, box, bas, lit, std, pic, paint, rng, rr } from './lib.js?v=9736b5048c';
-import { freshMat } from './vox.js?v=9736b5048c';
-import { isle } from './isles.js?v=9736b5048c';
+import { T, V, C, halo, clamp, mix, smooth, add, slab, cyl, box, bas, lit, std, pic, paint, rng, rr } from './lib.js?v=2906d389aa';
+import { freshMat } from './vox.js?v=2906d389aa';
+import { isle } from './isles.js?v=2906d389aa';
 const PI = Math.PI;
 const crop = (u, x0, y0, x1, y1) => { const t = pic(u); t.repeat.set(x1 - x0, y1 - y0); t.offset.set(x0, 1 - y1); return t; };
 const GEL = (c, e = .55) => new T.MeshPhysicalMaterial({ color: c, roughness: .16, clearcoat: 1, clearcoatRoughness: .08, emissive: c, emissiveIntensity: e });
