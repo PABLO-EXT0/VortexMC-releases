@@ -61,6 +61,7 @@ ${a ? still(a.id) : still('desk').replace('class="bg"', 'class="bg at-desk"') + 
 <header class="top"><a class="brand" href="/" data-desk>Pablo</a><div class="rt"><a class="t home" href="/" data-desk>Back to the desk</a><a class="t" href="/#islands" data-far>See every island</a></div></header>
 </div>
 <div class="load" aria-hidden="true"><i></i><i></i><i></i></div>
+<noscript><style>.load{display:none}</style></noscript>
 </body>
 </html>
 `;
