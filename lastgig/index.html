@@ -1,141 +1,45 @@
 <!doctype html>
-<html lang="en" data-build="d5d97b2a92">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lastgig: see which apps use your internet quota</title>
-<meta name="description" content="Lastgig shows which apps use your internet quota on Windows, Linux and Android, warns you before it runs out and can pause apps.">
+<title>Lastgig: see and pause what eats your internet quota</title>
+<meta name="description" content="See which apps use your internet quota, get warned before it runs out, and pause the hungry ones.">
 <link rel="canonical" href="https://vortexmc.space/lastgig/">
-<meta name="theme-color" content="#3a1c1a">
+<meta name="theme-color" content="#05060c">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="/lastgig/img/icon.png" type="image/png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%23f4796b'/></svg>">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Apps by Pablo">
-<meta property="og:title" content="Lastgig: where did your internet go?">
-<meta property="og:description" content="See which apps use your quota, get warned, and pause them. Windows, Linux and Android.">
+<meta property="og:title" content="Lastgig: see and pause what eats your internet quota">
+<meta property="og:description" content="See which apps use your internet quota, get warned before it runs out, and pause the hungry ones.">
 <meta property="og:url" content="https://vortexmc.space/lastgig/">
 <meta property="og:image" content="https://vortexmc.space/swarm/og/night-lastgig.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lastgig","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, Linux, Android","description":"Shows which apps use your internet quota, warns you and can pause apps.","url":"https://vortexmc.space/lastgig/","image":"https://vortexmc.space/lastgig/og.jpg","downloadUrl":"https://github.com/PABLO-EXT0/Lastgig/releases/latest","author":{"@type":"Person","name":"Pablo"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
-</script>
-<link rel="preload" href="/swarm/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/swarm/css/style.css?v=d5d97b2a92">
-<link rel="stylesheet" href="/story.css">
-<script type="module" src="/story.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lastgig","url":"https://vortexmc.space/lastgig/","description":"See which apps use your internet quota, get warned before it runs out, and pause the hungry ones.","operatingSystem":"Windows, Linux, Android","downloadUrl":"https://github.com/PABLO-EXT0/Lastgig/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="preload" href="/night/fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/night/css/site.css?v=223f2fa38b">
+<script type="module" src="/night/js/main.js?v=223f2fa38b"></script>
 </head>
-<body style="--accent:#ffa78b" data-app="lastgig">
-<a class="skip" href="#content">Skip to the text</a>
-
-<header id="top" class="first">
-  <a class="brand" href="/">Pablo</a>
-  <a class="btn" id="get" href="/lastgig/#download">Download</a>
-  <a class="btn line" id="all" href="/#lastgig">All apps</a>
-</header>
-
-<main id="content" tabindex="-1">
-<article data-repo="PABLO-EXT0/Lastgig">
-  <section class="step" data-step="picture">
-    <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/lastgig-t1.webp" width="560" height="1212"><img src="/swarm/img/lastgig-1.webp" width="1280" height="800" alt="Lastgig screenshot: What stays home and what leaves"></picture></div>
-    <div class="copy">
-      <img class="app-icon" alt="" src="/lastgig/img/icon.png"><h1 class="name">Lastgig</h1>
-      <p class="lead fd" style="--i:2">Your internet as a house. Every app has a door, and you can shut it.</p>
-      <p class="go fd" style="--i:4"><a class="btn" data-hero href="#download">Download</a><a class="btn line" href="https://github.com/PABLO-EXT0/Lastgig">Source code</a></p>
-    </div>
-  </section>
-  <section class="step" data-step="picture">
-    <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/lastgig-1.webp" width="1280" height="800"><img src="/swarm/img/lastgig-t1.webp" width="560" height="1212" alt="Lastgig screenshot: The house on a phone" loading="lazy"></picture></div>
-    <div class="copy"><h2 class="onwide">The house on a phone</h2><h2 class="ontall">The house on a computer</h2></div>
-  </section>
-  <section class="step" data-step="picture">
-    <div class="frame"><img src="/swarm/img/lastgig-2.webp" width="1280" height="800" alt="Lastgig screenshot: A door for every app" loading="lazy"></div>
-    <div class="copy"><h2>A door for every app</h2></div>
-  </section>
-  <section class="step" data-step="picture">
-    <div class="frame"><img src="/swarm/img/lastgig-3.webp" width="1280" height="800" alt="Lastgig screenshot: Did that file use your quota?" loading="lazy"></div>
-    <div class="copy"><h2>Did that file use your quota?</h2></div>
-  </section>
-  <section class="step" data-step="why">
-    <div class="frame"><img src="/swarm/img/lastgig-planet.webp" width="480" height="480" alt="" loading="lazy"></div>
-    <div class="copy why">
-      <ul>
-        <li><h2>Warned in time</h2><p class="fd" style="--i:1">Before the month runs out, not after.</p></li>
-        <li><h2>Shut a door</h2><p class="fd" style="--i:2">Pause an app and its internet is cut.</p></li>
-        <li><h2>Both devices</h2><p class="fd" style="--i:3">Counts the PC and the phone together.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <div class="sheet">
-    <section id="download">
-<h2>Get Lastgig</h2>
-<div class="get">
-<a data-asset="^Lastgig_.*x64-setup\.exe$" data-os="win" href="https://github.com/PABLO-EXT0/Lastgig/releases/latest"><b>Windows</b><span>Installer, 64-bit<small></small></span></a>
-<a data-asset="^Lastgig_.*\.AppImage$" data-os="linux" href="https://github.com/PABLO-EXT0/Lastgig/releases/latest"><b>AppImage</b><span>Linux, x86_64<small></small></span></a>
-<a data-asset="^Lastgig_.*\.deb$" data-os="linux-deb" href="https://github.com/PABLO-EXT0/Lastgig/releases/latest"><b>Linux .deb</b><span>Debian and Ubuntu, x86_64<small></small></span></a>
-<a data-asset="^Lastgig-.*android-arm64\.apk$" data-os="android" href="https://github.com/PABLO-EXT0/Lastgig/releases/latest"><b>Android</b><span>APK, 64-bit ARM<small></small></span></a>
-</div>
-<p>There is no macOS or iPhone version. <a href="https://github.com/PABLO-EXT0/Lastgig/releases">All releases</a></p>
-</section>
-    <section>
-      <p class="big">See which apps use your internet quota, get warned, and pause the hungry ones. An app for Windows, Linux and Android, drawn as your house. Red dots leave through the wall and use the quota. Teal dots stay home and are free.</p>
-    </section>
-    <section class="topics">
-      <div id="doors">
-<h2>A door for every app</h2>
-<p>Pause an app and its internet is cut. It can still reach your home network.</p>
-<dl class="rows">
-<div><dt>System</dt><dd>What the system itself needs is never paused</dd></div>
-<div><dt>Lifted</dt><dd>If the part that pauses stops, every pause ends</dd></div>
-<div><dt>VPNs</dt><dd>A VPN or proxy app can carry a paused app online. Pause that one too</dd></div>
-</dl>
-      </div>
-      <div id="apps">
-<h2>Who is eating the month</h2>
-<p>Every app with what it has used this month, on the PC and on the phone. The meter says how much is left, how many days to go, and whether it will last.</p>
-<p>Your provider's count is the one that matters. Lastgig does its own counting and does not promise it matches your router or provider.</p>
-      </div>
-      <div id="check">
-<h2>Did that file use your quota?</h2>
-<p>Start the check, then send a big file from the PC to the phone the way you always do. Lastgig watches both devices and shows what stayed home and what came off your internet.</p>
-<p>It can name an app that used the internet meanwhile. It cannot tell whether that was your file.</p>
-      </div>
-      <div id="rules">
-<h2>Warned before it runs out</h2>
-<p>Pick the amounts to be warned at. On the PC, an app that takes a lot in an hour can be paused until you answer. Near the end, everything except the apps you chose can be paused; on a phone it asks first.</p>
-      </div>
-      <div id="rest">
-<h2>The phone, and the rest of the house</h2>
-<p>Pair the phone and PC once with a QR code. They talk over your home network, encrypted, with no server and no account.</p>
-<p>Type in what your provider says is left, and the gap shows what other devices used. A TV or a guest lands there; neither app can see which one it was.</p>
-      </div>
-    </section>
-    <section>
-<h2>What each system can do</h2>
-<dl class="facts">
-<div><dt>PC</dt><dd>Counts each app live, with home and internet traffic apart. A small helper with administrator rights does the measuring and pausing</dd></div>
-<div><dt>Phone</dt><dd>Each app's total, from Android's own usage figures, once you allow Usage access. Android does not say what stayed home</dd></div>
-<div><dt>Phone pausing</dt><dd>Optional. It takes Android's one VPN slot, so another VPN cannot run at the same time</dd></div>
-<div><dt>Privacy</dt><dd>No server and no account. PC and phone only talk at home</dd></div>
-</dl>
-</section>
-    <section class="narrow" id="faq"><h2>Early days</h2>
-<details><summary>How well is it tested?</summary><p>This is the first release. It passes automated builds and tests, but pausing on Windows and on phones has not been tried on real hardware yet.</p></details>
-<details><summary>Will it match my provider's number?</summary><p>No promise. Traffic through a VPN on the PC can be counted twice or under the VPN's name, and other devices use the same quota. Type your provider's number in now and then.</p></details>
-<details><summary>What needs administrator rights?</summary><p>Only the helper that measures and pauses on the PC. The Windows installer and the .deb put it in place; the AppImage asks to install it the first time it starts.</p></details>
-</section>
-    <footer class="end">
-      <!-- list:end -->
-      <p class="to">Next</p>
-      <a class="next name" href="/boxcar/" data-app="boxcar">Boxcar</a>
-      <nav aria-label="All apps"><a href="/orbit/">Orbit</a><a href="/vortexmc/">VortexMC</a><a href="/ledger/">Ledger</a><a href="/cueform/">Cueform</a><a href="/grabbit/">Grabbit</a><a href="/vidsize/">VidSize</a><a href="/lastgig/" aria-current="page">Lastgig</a><a href="/boxcar/">Boxcar</a><a href="/sleeve/">Sleeve</a><a href="/underpass/">Underpass</a><a href="/backseat/">Backseat</a><a href="/yardshift/">YardShift</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
-      <!-- /list -->
-      <p class="small">The pictures show Lastgig 0.1.0 with its built-in sample data, not real use.</p>
-    </footer>
-  </div>
-</article>
+<body class="desk float loading sky open" data-app="lastgig" style="--c:#f4796b">
+<picture class="bg"><source media="(max-aspect-ratio:1/1)" srcset="/night/img/still/lastgig-tall.webp"><img src="/night/img/still/lastgig.webp" alt=""></picture>
+<div class="ui">
+<div class="tag"></div>
+<div class="hi"><h1>Things I made.</h1><p>Pick one up, or let them all float away.</p></div>
+<div class="say"></div>
+<div class="ar"><button type="button" data-d="-1" aria-label="Previous app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-d="1" aria-label="Next app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<nav class="names" aria-label="All apps"><a href="/vortexmc/" data-go="vortexmc" style="--c:#f7a830">VortexMC</a><a href="/cueform/" data-go="cueform" style="--c:#8f9bff">Cueform</a><a href="/boxcar/" data-go="boxcar" style="--c:#4cc6e0">Boxcar</a><a href="/grabbit/" data-go="grabbit" style="--c:#b795ff">Grabbit</a><a href="/sleeve/" data-go="sleeve" style="--c:#ff9fb9">Sleeve</a><a href="/underpass/" data-go="underpass" style="--c:#6edca0">Underpass</a><a href="/ledger/" data-go="ledger" style="--c:#ff8650">Ledger</a><a href="/backseat/" data-go="backseat" style="--c:#8fc1ff">Backseat</a><a href="/vidsize/" data-go="vidsize" style="--c:#4fd1c0">VidSize</a><a href="/spool/" data-go="spool" style="--c:#eab34a">Spool</a><a href="/lastgig/" data-go="lastgig" style="--c:#f4796b">Lastgig</a><a href="/yardshift/" data-go="yardshift" style="--c:#ffc04d">YardShift</a></nav>
+<div class="sd"></div><div class="sd r"></div>
+<main class="pg" tabindex="-1">
+<section data-cam="0"><div><h1>Lastgig</h1><p class="lead">Your internet as a house. Every app has a door you can shut.</p><div class="row"><a class="btn go" href="#download" data-hero>Download</a></div><p class="small">Windows, Linux, Android</p></div></section>
+<section class="r" data-cam="1"><div><div class="fs"><div><h3>Warned in time</h3><p>Before the month runs out, not after.</p></div><div><h3>Shut a door</h3><p>Pause an app and its internet is cut.</p></div><div><h3>Both devices</h3><p>Counts the PC and the phone together.</p></div></div></div></section>
+<section class="wide" data-cam="2"><div><img class="shot" src="/night/img/lastgig-0.webp" alt="Lastgig’s house, with a door for every app" loading="lazy"></div></section>
+<section class="r" data-cam="3" id="download"><div class="pan"><h2>Get Lastgig</h2><div class="dls"><a class="dl" href="https://github.com/PABLO-EXT0/Lastgig/releases/latest" data-asset="^Lastgig_.*x64-setup\.exe$" data-os="win" rel="noopener"><b>Windows</b><span>Installer, 64-bit<small></small></span></a><a class="dl" href="https://github.com/PABLO-EXT0/Lastgig/releases/latest" data-asset="^Lastgig_.*\.AppImage$" data-os="linux" rel="noopener"><b>Linux</b><span>AppImage, x86_64<small></small></span></a><a class="dl" href="https://github.com/PABLO-EXT0/Lastgig/releases/latest" data-asset="^Lastgig_.*\.deb$" data-os="linux-deb" rel="noopener"><b>Linux .deb</b><span>Debian and Ubuntu<small></small></span></a><a class="dl" href="https://github.com/PABLO-EXT0/Lastgig/releases/latest" data-asset="^Lastgig-.*android-arm64\.apk$" data-os="android" rel="noopener"><b>Android</b><span>APK, 64-bit ARM<small></small></span></a></div><p class="small"><a href="https://github.com/PABLO-EXT0/Lastgig/releases" rel="noopener">All releases and changes</a></p><div id="faq"><details><summary>How well is it tested?</summary><p>Lastgig is new. It passes automated tests, but pausing on Windows and on phones has not been tried on real hardware yet.</p></details><details><summary>Will it match my provider’s number?</summary><p>No promise. A VPN on the PC can make traffic count twice, and other devices use the same quota. Type your provider’s number in now and then.</p></details><details><summary>What needs administrator rights?</summary><p>Only the helper that measures and pauses on the PC. The installers put it in place, and the AppImage asks the first time it starts.</p></details><details><summary>How does pausing work on a phone?</summary><p>It takes Android’s one VPN slot, so another VPN cannot run at the same time.</p></details></div><div class="row foot"><a class="btn" href="/yardshift/" data-go="yardshift">Next: YardShift</a><a class="btn" href="/#islands" data-back>Back to the islands</a></div><p class="small"><a href="/orbit/">Library (Orbit)</a> installs and updates these apps. <button type="button" class="motion" data-motion>Motion on</button></p></div></section>
 </main>
-<dialog id="zoom"><button>Close ×</button><img alt=""></dialog></body>
+<header class="top"><a class="brand" href="/" data-desk>Pablo</a><div class="rt"><a class="t home" href="/" data-desk>Back to the desk</a><a class="t" href="/#islands" data-far>See every island</a></div></header>
+</div>
+<div class="load" aria-hidden="true"><i></i><i></i><i></i></div>
+</body>
 </html>

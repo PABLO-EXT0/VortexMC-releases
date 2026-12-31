@@ -1,125 +1,45 @@
 <!doctype html>
-<html lang="en" data-build="d5d97b2a92">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grabbit: a fast download manager with a browser extension</title>
-<meta name="description" content="Grabbit downloads videos and whole playlists over several connections at once, with a Download button on each video in your browser. Windows, Linux and Android; Firefox and Chrome-family extensions.">
+<title>Grabbit: a video downloader for Windows, Linux and Android</title>
+<meta name="description" content="A download manager with a browser extension. It finds the video on a page and saves it, or a whole playlist.">
 <link rel="canonical" href="https://vortexmc.space/grabbit/">
-<meta name="theme-color" content="#2a1a48">
+<meta name="theme-color" content="#05060c">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="/grabbit/img/icon-river.png" type="image/png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%23b795ff'/></svg>">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Grabbit: grab the video, or the whole playlist">
-<meta property="og:description" content="A download manager with a browser extension. Several connections per file, a Download button on each video, playlists in one go.">
+<meta property="og:site_name" content="Apps by Pablo">
+<meta property="og:title" content="Grabbit: a video downloader for Windows, Linux and Android">
+<meta property="og:description" content="A download manager with a browser extension. It finds the video on a page and saves it, or a whole playlist.">
 <meta property="og:url" content="https://vortexmc.space/grabbit/">
 <meta property="og:image" content="https://vortexmc.space/swarm/og/night-grabbit.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Grabbit","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, Linux, Android","description":"A download manager with a browser extension that finds video and audio on a page and downloads it over several connections, including whole playlists.","url":"https://vortexmc.space/grabbit/","image":"https://vortexmc.space/grabbit/og.jpg","downloadUrl":"https://github.com/PABLO-EXT0/grabbit/releases/latest","author":{"@type":"Person","name":"Pablo"}}
-</script>
-<link rel="preload" href="/swarm/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/swarm/css/style.css?v=d5d97b2a92">
-<link rel="stylesheet" href="/story.css">
-<script type="module" src="/story.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Grabbit","url":"https://vortexmc.space/grabbit/","description":"A download manager with a browser extension. It finds the video on a page and saves it, or a whole playlist.","operatingSystem":"Windows, Linux, Android","downloadUrl":"https://github.com/PABLO-EXT0/grabbit/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="preload" href="/night/fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/night/css/site.css?v=223f2fa38b">
+<script type="module" src="/night/js/main.js?v=223f2fa38b"></script>
 </head>
-<body style="--accent:#e4acff" data-app="grabbit">
-<a class="skip" href="#content">Skip to the text</a>
-
-<header id="top" class="first">
-  <a class="brand" href="/">Pablo</a>
-  <a class="btn" id="get" href="/grabbit/#download">Download</a>
-  <a class="btn line" id="all" href="/#grabbit">All apps</a>
-</header>
-
-<main id="content" tabindex="-1">
-<article data-repo="PABLO-EXT0/grabbit">
-  <section class="step" data-step="picture">
-    <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/grabbit-3.webp" width="560" height="830"><img src="/swarm/img/grabbit-1.webp" width="1280" height="781" alt="Grabbit screenshot: Downloads run like rivers"></picture></div>
-    <div class="copy">
-      <img class="app-icon" alt="" src="/grabbit/img/icon-river.png"><h1 class="name">Grabbit</h1>
-      <p class="lead fd" style="--i:2">A download manager that puts a Download button on every video it finds.</p>
-      <p class="go fd" style="--i:4"><a class="btn" data-hero href="#download">Download</a><a class="btn line" href="https://github.com/PABLO-EXT0/grabbit">Source code</a></p>
-    </div>
-  </section>
-  <section class="step" data-step="picture">
-    <div class="frame"><img src="/swarm/img/grabbit-2.webp" width="1280" height="1134" alt="Grabbit screenshot: A whole playlist in one go" loading="lazy"></div>
-    <div class="copy"><h2>A whole playlist in one go</h2></div>
-  </section>
-  <section class="step" data-step="picture">
-    <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/grabbit-1.webp" width="1280" height="781"><img src="/swarm/img/grabbit-3.webp" width="560" height="830" alt="Grabbit screenshot: Everything it found on the page" loading="lazy"></picture></div>
-    <div class="copy"><h2 class="onwide">Everything it found on the page</h2><h2 class="ontall">Downloads run like rivers</h2></div>
-  </section>
-  <section class="step" data-step="why">
-    <div class="frame"><img src="/swarm/img/grabbit-planet.webp" width="480" height="480" alt="" loading="lazy"></div>
-    <div class="copy why">
-      <ul>
-        <li><h2>Fast</h2><p class="fd" style="--i:1">Splits each file over several connections.</p></li>
-        <li><h2>Playlists</h2><p class="fd" style="--i:2">Tick the videos you want and pick a quality.</p></li>
-        <li><h2>Patient</h2><p class="fd" style="--i:3">Pauses survive closing the app.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <div class="sheet">
-    <section id="download">
-<h2>Get Grabbit</h2>
-<div class="get">
-<a data-asset="^Grabbit-Setup\.exe$" data-os="win" href="https://github.com/PABLO-EXT0/grabbit/releases/latest/download/Grabbit-Setup.exe"><b>Windows</b><span>Setup for Windows 10 or newer, 64-bit<small></small></span></a>
-<a data-asset="^grabbit-linux-x64\.tar\.gz$" data-os="linux" href="https://github.com/PABLO-EXT0/grabbit/releases/latest/download/grabbit-linux-x64.tar.gz"><b>Linux</b><span>x86-64, glibc 2.35 or newer<small></small></span></a>
-<a data-asset="^Grabbit-android-arm64\.apk$" data-os="android" href="https://github.com/PABLO-EXT0/grabbit/releases/latest/download/Grabbit-android-arm64.apk"><b>Android</b><span>arm64 APK, installed by hand<small></small></span></a>
-<a data-asset="^grabbit-firefox\.xpi$" data-os="firefox" href="https://github.com/PABLO-EXT0/grabbit/releases/latest/download/grabbit-firefox.xpi"><b>Firefox</b><span>Signed extension, Firefox 140 or newer<small></small></span></a>
-<a data-asset="^grabbit-chrome-extension\.zip$" data-os="chrome" href="https://github.com/PABLO-EXT0/grabbit/releases/latest/download/grabbit-chrome-extension.zip"><b>Chrome</b><span>Extension folder for Chrome, Edge and Brave<small></small></span></a>
-</div>
-<p>On Windows and Linux you need the app and the extension for your browser. Android has its own browser built in. <a href="https://github.com/PABLO-EXT0/grabbit/releases">Changelog</a></p>
-</section>
-    <section>
-      <p class="big">Grabbit is a download manager with a browser extension. It spots the video on the page, puts a Download button on it, and pulls the file over several connections at once. For Windows, Linux and Android, with extensions for Firefox and Chrome-family browsers.</p>
-    </section>
-    <section class="topics">
-      <div id="shot">
-<h2>Watch it arrive</h2>
-<p>Each download is a river from its site to its picture, and the total speed floats over the water. Full, half and quiet set how hard it pulls. Each download is split over several connections to the server: 8 by default, and anything from 1 to 32. Downloads queue, pause, resume and re-download, and a pause survives closing the app.</p>
-      </div>
-      <div id="button">
-<h2>A button on every video</h2>
-<p>With the extension installed, Grabbit finds the video and audio playing on a page and puts a Download button over each one.</p>
-<p>The toolbar popup lists everything it detected, including streams, and each entry downloads on its own.</p>
-<p class="small">The extension hands links to the app, so you need both installed.</p>
-      </div>
-      <div id="playlists">
-<h2>The whole playlist, one go</h2>
-<p>Open a playlist, channel or profile page and ask for its list. Tick the videos you want, pick a quality and a folder, and Grabbit saves them numbered in one folder.</p>
-<p class="small">On Linux, playlists need yt-dlp installed. One run can list up to 5000 videos.</p>
-      </div>
-      <div id="streams">
-<h2>Streams become one file</h2>
-<p>Many videos arrive as hundreds of small pieces. Grabbit reads HLS and DASH streams and saves them as a single mp4. When a page hides its video from the extension, the popup offers a yt-dlp download instead.</p>
-<p>Large downloads your browser starts can be handed to Grabbit too, if you turn that on.</p>
-<p class="small">Streams need ffmpeg. On Windows, Grabbit downloads it by itself, and the Android app has it built in. On Linux, install it with your package manager.</p>
-      </div>
-    </section>
-    <section class="narrow" id="faq"><h2>Good to know before you grab</h2>
-<details><summary>What it will not download</summary><p>Protected (DRM) content and live streams. Grabbit says so rather than saving a broken file. For HLS it only handles plain AES-128 encryption with a key it can fetch.</p></details>
-<details><summary>What do I need installed?</summary><p>The app and the browser extension, together. Streams also need ffmpeg and ffprobe, and playlists and pages the extension cannot read need yt-dlp. On Windows, yt-dlp comes with the app, and Grabbit downloads the rest by itself when it first starts (about 160 MB, once). On Linux, use your package manager for both, and for Deno, which YouTube needs. The Android app has everything built in and needs no extension.</p></details>
-<details><summary>Windows says it is unsafe</summary><p>The Windows build is not code-signed, so Windows may show a warning. The setup needs no administrator. The release lists a SHA256 checksum for every file if you want to check.</p></details>
-<details><summary>Installing on Linux</summary><p>Unpack the tarball and run <code>grabbit-linux-x64/scripts/install.sh</code>. It installs into your home folder. Start Grabbit from the application menu.</p></details>
-<details><summary>Installing the extension</summary><p>Firefox: open <code>about:addons</code>, use the gear menu, choose Install Add-on From File and pick the .xpi. Chrome, Edge and Brave: open the extensions page, turn on Developer mode and choose Load unpacked. On Windows the app brings the folder: pick <code>%LOCALAPPDATA%\Grabbit\chrome-extension</code>. On Linux, unzip the Chrome download, pick that folder and keep it where it is.</p></details>
-<details><summary>Installing on Android</summary><p>The APK is not from an app store, so Android will ask you to allow installing from this source. The Android app has its own in-app browser that spots videos and downloads them, so it does not use the browser extensions.</p></details>
-<details><summary>"Sign in to confirm you're not a bot"</summary><p>YouTube sometimes asks for this. Sign in to YouTube in your browser, then in Grabbit open Settings, choose that browser under "Use a browser's sign-in", and try again. This usually helps. In Firefox, use a normal tab to sign in, not a container or private one, and Grabbit 1.2.3 or newer. yt-dlp reads that browser's cookies on your computer and sends them only to the site they belong to. On Android, sign in once in the app's Browser tab and download from there. YouTube can restrict an account that is used for downloading, so a spare account is safer.</p></details>
-<details><summary>Does it phone home?</summary><p>The app asks GitHub for the latest release at startup and once a day. Nothing about you is sent, and you can turn that off in Settings. An update is checked against the release checksums before it installs, and running downloads are only stopped after you agree.</p></details></section>
-    <footer class="end">
-      <!-- list:end -->
-      <p class="to">Next</p>
-      <a class="next name" href="/vidsize/" data-app="vidsize">VidSize</a>
-      <nav aria-label="All apps"><a href="/orbit/">Orbit</a><a href="/vortexmc/">VortexMC</a><a href="/ledger/">Ledger</a><a href="/cueform/">Cueform</a><a href="/grabbit/" aria-current="page">Grabbit</a><a href="/vidsize/">VidSize</a><a href="/lastgig/">Lastgig</a><a href="/boxcar/">Boxcar</a><a href="/sleeve/">Sleeve</a><a href="/underpass/">Underpass</a><a href="/backseat/">Backseat</a><a href="/yardshift/">YardShift</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
-      <!-- /list -->
-      <p class="small">The sites, videos, pictures and numbers in the pictures are made up.</p>
-    </footer>
-  </div>
-</article>
+<body class="desk float loading sky open" data-app="grabbit" style="--c:#b795ff">
+<picture class="bg"><source media="(max-aspect-ratio:1/1)" srcset="/night/img/still/grabbit-tall.webp"><img src="/night/img/still/grabbit.webp" alt=""></picture>
+<div class="ui">
+<div class="tag"></div>
+<div class="hi"><h1>Things I made.</h1><p>Pick one up, or let them all float away.</p></div>
+<div class="say"></div>
+<div class="ar"><button type="button" data-d="-1" aria-label="Previous app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-d="1" aria-label="Next app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<nav class="names" aria-label="All apps"><a href="/vortexmc/" data-go="vortexmc" style="--c:#f7a830">VortexMC</a><a href="/cueform/" data-go="cueform" style="--c:#8f9bff">Cueform</a><a href="/boxcar/" data-go="boxcar" style="--c:#4cc6e0">Boxcar</a><a href="/grabbit/" data-go="grabbit" style="--c:#b795ff">Grabbit</a><a href="/sleeve/" data-go="sleeve" style="--c:#ff9fb9">Sleeve</a><a href="/underpass/" data-go="underpass" style="--c:#6edca0">Underpass</a><a href="/ledger/" data-go="ledger" style="--c:#ff8650">Ledger</a><a href="/backseat/" data-go="backseat" style="--c:#8fc1ff">Backseat</a><a href="/vidsize/" data-go="vidsize" style="--c:#4fd1c0">VidSize</a><a href="/spool/" data-go="spool" style="--c:#eab34a">Spool</a><a href="/lastgig/" data-go="lastgig" style="--c:#f4796b">Lastgig</a><a href="/yardshift/" data-go="yardshift" style="--c:#ffc04d">YardShift</a></nav>
+<div class="sd"></div><div class="sd r"></div>
+<main class="pg" tabindex="-1">
+<section data-cam="0"><div><h1>Grabbit</h1><p class="lead">Puts a Download button on every video it finds.</p><div class="row"><a class="btn go" href="#download" data-hero>Download</a></div><p class="small">Windows, Linux, Android</p></div></section>
+<section class="r" data-cam="1"><div><div class="fs"><div><h3>Fast</h3><p>Splits each file over several connections.</p></div><div><h3>Playlists</h3><p>Tick the videos you want and pick a quality.</p></div><div><h3>Patient</h3><p>Pauses survive closing the app.</p></div></div></div></section>
+<section class="wide" data-cam="2"><div><img class="shot" src="/night/img/grabbit-0.webp" alt="Grabbit downloading videos" loading="lazy"></div></section>
+<section class="r" data-cam="3" id="download"><div class="pan"><h2>Get Grabbit</h2><div class="dls"><a class="dl" href="https://github.com/PABLO-EXT0/grabbit/releases/latest" data-asset="^Grabbit-Setup\.exe$" data-os="win" rel="noopener"><b>Windows</b><span>Setup, Windows 10 or newer<small></small></span></a><a class="dl" href="https://github.com/PABLO-EXT0/grabbit/releases/latest" data-asset="^grabbit-linux-x64\.tar\.gz$" data-os="linux" rel="noopener"><b>Linux</b><span>x86-64 archive<small></small></span></a><a class="dl" href="https://github.com/PABLO-EXT0/grabbit/releases/latest" data-asset="^Grabbit-android-arm64\.apk$" data-os="android" rel="noopener"><b>Android</b><span>APK, installed by hand<small></small></span></a><a class="dl" href="https://github.com/PABLO-EXT0/grabbit/releases/latest" data-asset="^grabbit-firefox\.xpi$" data-os="firefox" rel="noopener"><b>Firefox</b><span>Extension, Firefox 140 or newer<small></small></span></a><a class="dl" href="https://github.com/PABLO-EXT0/grabbit/releases/latest" data-asset="^grabbit-chrome-extension\.zip$" data-os="chrome" rel="noopener"><b>Chrome</b><span>Extension for Chrome, Edge and Brave<small></small></span></a></div><p class="small"><a href="https://github.com/PABLO-EXT0/grabbit/releases" rel="noopener">All releases and changes</a></p><div id="faq"><details><summary>What do I need?</summary><p>On a computer, the app and the extension for your browser. The Android app has its own browser and needs nothing else.</p></details><details><summary>What will it not download?</summary><p>Protected (DRM) content and live streams. Grabbit says so rather than saving a broken file.</p></details><details><summary>Installing on Linux</summary><p>Unpack the archive and run grabbit-linux-x64/scripts/install.sh. Streams need ffmpeg, and playlists need yt-dlp, from your package manager.</p></details><details><summary>Installing the extension</summary><p>Firefox: open about:addons, use the gear menu and pick the .xpi. Chrome, Edge and Brave: turn on Developer mode on the extensions page, then Load unpacked. On Windows the app brings the folder, at %LOCALAPPDATA%\Grabbit\chrome-extension.</p></details><details><summary>Windows says it is unsafe</summary><p>The Windows build is not code-signed. The release lists a SHA256 checksum for every file.</p></details></div><div class="row foot"><a class="btn" href="/sleeve/" data-go="sleeve">Next: Sleeve</a><a class="btn" href="/#islands" data-back>Back to the islands</a></div><p class="small"><a href="/orbit/">Library (Orbit)</a> installs and updates these apps. <button type="button" class="motion" data-motion>Motion on</button></p></div></section>
 </main>
-<dialog id="zoom"><button>Close ×</button><img alt=""></dialog></body>
+<header class="top"><a class="brand" href="/" data-desk>Pablo</a><div class="rt"><a class="t home" href="/" data-desk>Back to the desk</a><a class="t" href="/#islands" data-far>See every island</a></div></header>
+</div>
+<div class="load" aria-hidden="true"><i></i><i></i><i></i></div>
+</body>
 </html>

@@ -1,125 +1,45 @@
 <!doctype html>
-<html lang="en" data-build="d5d97b2a92">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YardShift: a local truck dispatch board for Linux, Windows and Android</title>
-<meta name="description" content="YardShift is a truck dispatch board that ships empty for any fleet. Drag and drop assignments, fill gaps with your own rules, and sync between desktop and Android over Wi-Fi or Tailscale.">
+<title>YardShift: a truck dispatch board for Linux, Windows and Android</title>
+<meta name="description" content="A truck dispatch board that starts empty. Drag assignments, fill gaps with your own rules, and sync desk and phone.">
 <link rel="canonical" href="https://vortexmc.space/yardshift/">
-<meta name="theme-color" content="#2b1e36">
+<meta name="theme-color" content="#05060c">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="/yardshift/img/icon.png" type="image/png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%23ffc04d'/></svg>">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Apps by Pablo">
-<meta property="og:title" content="YardShift: assign trucks without the spreadsheet">
-<meta property="og:description" content="YardShift is a truck dispatch board that ships empty for any fleet. Drag and drop assignments, fill gaps with your own rules, and sync between desktop and Android over Wi-Fi or Tailscale.">
+<meta property="og:title" content="YardShift: a truck dispatch board for Linux, Windows and Android">
+<meta property="og:description" content="A truck dispatch board that starts empty. Drag assignments, fill gaps with your own rules, and sync desk and phone.">
 <meta property="og:url" content="https://vortexmc.space/yardshift/">
 <meta property="og:image" content="https://vortexmc.space/swarm/og/night-yardshift.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"YardShift","applicationCategory":"BusinessApplication","operatingSystem":"Linux, Windows, Android","description":"YardShift is a truck dispatch board that ships empty for any fleet. Drag and drop assignments, fill gaps with your own rules, and sync between desktop and Android over Wi-Fi or Tailscale.","url":"https://vortexmc.space/yardshift/","image":"https://vortexmc.space/swarm/og/night-yardshift.jpg","author":{"@type":"Person","name":"Pablo"},"downloadUrl":"https://github.com/PABLO-EXT0/YardShift/releases","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
-</script>
-<link rel="preload" href="/swarm/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/swarm/css/style.css?v=d5d97b2a92">
-<link rel="stylesheet" href="/story.css">
-<script type="module" src="/story.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"YardShift","url":"https://vortexmc.space/yardshift/","description":"A truck dispatch board that starts empty. Drag assignments, fill gaps with your own rules, and sync desk and phone.","operatingSystem":"Windows, Linux, Android","downloadUrl":"https://github.com/PABLO-EXT0/YardShift/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="preload" href="/night/fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/night/css/site.css?v=223f2fa38b">
+<script type="module" src="/night/js/main.js?v=223f2fa38b"></script>
 </head>
-<body style="--accent:#ffb438" data-app="yardshift">
-<a class="skip" href="#content">Skip to the text</a>
-
-<header id="top" class="first">
-  <a class="brand" href="/">Pablo</a>
-  <a class="btn" id="get" href="/yardshift/#download">Download</a>
-  <a class="btn line" id="all" href="/#yardshift">All apps</a>
-</header>
-
-<main id="content" tabindex="-1">
-<article data-repo="PABLO-EXT0/YardShift">
-  <section class="step" data-step="picture">
-    <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/yardshift-t1.webp" width="560" height="1212"><img src="/swarm/img/yardshift-1.webp" width="1280" height="800" alt="YardShift dispatch board with made-up data: driver rows, truck pills, spare trucks on the right, and a button to copy the truck column"></picture></div>
-    <div class="copy">
-      <img class="app-icon" alt="" src="/yardshift/img/icon.png"><h1 class="name">YardShift</h1>
-      <p class="lead fd" style="--i:2">A local truck dispatch board that ships completely empty. Set up your own fleet, rules and routes.</p>
-      <p class="go fd" style="--i:4"><a class="btn" data-hero href="#download">Download</a><a class="btn line" href="https://github.com/PABLO-EXT0/YardShift">Source code</a></p>
-    </div>
-  </section>
-  <section class="step" data-step="picture">
-    <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/yardshift-t2.webp" width="560" height="1212"><img src="/swarm/img/yardshift-2.webp" width="1280" height="800" alt="YardShift fleet screen with made-up trucks: unit IDs, makes, sleeper and day cab badges, status flags and notes" loading="lazy"></picture></div>
-    <div class="copy"><h2>Keep your fleet and flags in one list</h2></div>
-  </section>
-  <section class="step" data-step="picture">
-    <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/yardshift-t3.webp" width="560" height="1212"><img src="/swarm/img/yardshift-3.webp" width="1280" height="800" alt="YardShift rules and settings screen: tour labels, priority match pattern, sleeper reserve count, reuse hour pairs and per-driver custom rules" loading="lazy"></picture></div>
-    <div class="copy"><h2>Your own rules, no hardcoded company</h2></div>
-  </section>
-  <section class="step" data-step="picture">
-    <div class="frame"><picture><source media="(max-aspect-ratio:1/1)" srcset="/swarm/img/yardshift-t4.webp" width="560" height="1212"><img src="/swarm/img/yardshift-4.webp" width="1280" height="800" alt="YardShift sync screen: local sync server, one-time QR pairing offer, and paired devices list" loading="lazy"></picture></div>
-    <div class="copy"><h2>Sync desk and phone, with no cloud</h2></div>
-  </section>
-  <section class="step" data-step="why">
-    <div class="frame"><img src="/swarm/img/yardshift-planet.webp" width="480" height="480" alt="" loading="lazy"></div>
-    <div class="copy why">
-      <ul>
-        <li><h2>Starts empty</h2><p class="fd" style="--i:1">No trucks, drivers, or company rules baked in. You paste or enter your own.</p></li>
-        <li><h2>Drag, solve, copy</h2><p class="fd" style="--i:2">Move trucks between rows, fill gaps with your rules, and copy the truck column out.</p></li>
-        <li><h2>Stays on your devices</h2><p class="fd" style="--i:3">Encrypted peer sync over Wi-Fi or Tailscale, with automatic local backups before every merge.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <div class="sheet">
-    <section id="download">
-<h2>Get YardShift</h2>
-<div class="get">
-<a data-asset="^YardShift_.*_amd64\.AppImage$" data-os="linux" href="https://github.com/PABLO-EXT0/YardShift/releases/latest"><b>AppImage</b><span>Linux, x86_64<small></small></span></a>
-<a data-asset="^YardShift_.*_amd64\.deb$" href="https://github.com/PABLO-EXT0/YardShift/releases/latest"><b>.deb</b><span>Debian and Ubuntu<small></small></span></a>
-<a data-asset="^YardShift_.*_x64-setup\.exe$" data-os="windows" href="https://github.com/PABLO-EXT0/YardShift/releases/latest"><b>Windows</b><span>Installer, x64<small></small></span></a>
-<a data-asset="^YardShift-.*-android-arm64\.apk$" data-os="android" href="https://github.com/PABLO-EXT0/YardShift/releases/latest"><b>Android</b><span>APK, 64-bit ARM<small></small></span></a>
-</div>
-<p>The easiest way to install YardShift and keep it updated is through <a href="/orbit/">Library</a>, so you do not have to come back to GitHub for each release. You can also grab the right installer above. <a href="https://github.com/PABLO-EXT0/YardShift/releases">All releases</a></p>
-</section>
-    <section>
-      <p class="big">YardShift replaces the daily spreadsheet shuffle: paste your roster, drag trucks into place, let the solver fill the gaps around sleeper reserves and driver restrictions, and copy the finished truck column back out.</p>
-    </section>
-    <section class="topics">
-      <div id="board">
-<h2>Built for daily dispatch</h2>
-<dl class="rows">
-<div><dt>Drag &amp; drop</dt><dd>Swap trucks between rows or pull spares straight onto the board</dd></div>
-<div><dt>Solver</dt><dd>Fill unassigned rows using your priority tour pattern, sleeper reserves, reuse hour pairs and driver rules</dd></div>
-<div><dt>Edit inline</dt><dd>Add, edit, lock or delete rows right on the board, and filter by assigned, unassigned or flagged</dd></div>
-<div><dt>Copy out</dt><dd>Copy the truck column or the spare list with one button when the board is ready</dd></div>
-</dl>
-      </div>
-      <div id="empty">
-<h2>Ready for any fleet</h2>
-<p>YardShift ships with zero hardcoded trucks, drivers, routes or company names. Add your units by hand, paste a list, or import issues and flags. Every tour label, reserve count, reuse window and per-driver restriction lives in your own settings.</p>
-      </div>
-      <div id="sync">
-<h2>Desktop to Android</h2>
-<p>Run the local sync server on one device, scan the one-time QR code on another, and exchange signed keys. Changes sync directly between desktop and Android, encrypted, over your local Wi-Fi or Tailscale network — no account and no cloud server required.</p>
-      </div>
-      <div id="license">
-<h2>Free and open source</h2>
-<p>YardShift is released under the GPL-3.0-only license. A local backup is written automatically before every sync merge.</p>
-      </div>
-    </section>
-    <section class="narrow" id="faq"><h2>Good to know</h2>
-<details><summary>Does it come with any company data?</summary><p>No. A fresh install is completely empty. The screenshots on this page use made-up drivers, trucks and routes shown in preview mode.</p></details>
-<details><summary>Do I need a cloud account to sync?</summary><p>No. YardShift uses direct, encrypted peer-to-peer sync between devices you pair with a one-time QR code or pairing JSON. It works over local Wi-Fi or Tailscale.</p></details>
-<details><summary>Can I change how priority and sleeper trucks are picked?</summary><p>Yes. Set your own tour labels, match pattern, preferred prefix, sleeper reserve count, retention days, reuse hour pairs and per-driver rules in Rules &amp; settings.</p></details>
-<details><summary>What license is it under?</summary><p>GPL-3.0-only. You can inspect or build the source code from the GitHub repository.</p></details></section>
-    <footer class="end">
-      <!-- list:end -->
-      <p class="to">Next</p>
-      <a class="next name" href="/orbit/" data-app="orbit">Orbit</a>
-      <nav aria-label="All apps"><a href="/orbit/">Orbit</a><a href="/vortexmc/">VortexMC</a><a href="/ledger/">Ledger</a><a href="/cueform/">Cueform</a><a href="/grabbit/">Grabbit</a><a href="/vidsize/">VidSize</a><a href="/lastgig/">Lastgig</a><a href="/boxcar/">Boxcar</a><a href="/sleeve/">Sleeve</a><a href="/underpass/">Underpass</a><a href="/backseat/">Backseat</a><a href="/yardshift/" aria-current="page">YardShift</a><button type="button" data-motion aria-pressed="true">Motion on</button></nav>
-      <!-- /list -->
-      <p class="small">The pictures show YardShift 0.1.0 with made-up drivers, trucks and routes loaded in preview mode. Licensed under GPL-3.0-only.</p>
-    </footer>
-  </div>
-</article>
+<body class="desk float loading sky open" data-app="yardshift" style="--c:#ffc04d">
+<picture class="bg"><source media="(max-aspect-ratio:1/1)" srcset="/night/img/still/yardshift-tall.webp"><img src="/night/img/still/yardshift.webp" alt=""></picture>
+<div class="ui">
+<div class="tag"></div>
+<div class="hi"><h1>Things I made.</h1><p>Pick one up, or let them all float away.</p></div>
+<div class="say"></div>
+<div class="ar"><button type="button" data-d="-1" aria-label="Previous app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-d="1" aria-label="Next app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<nav class="names" aria-label="All apps"><a href="/vortexmc/" data-go="vortexmc" style="--c:#f7a830">VortexMC</a><a href="/cueform/" data-go="cueform" style="--c:#8f9bff">Cueform</a><a href="/boxcar/" data-go="boxcar" style="--c:#4cc6e0">Boxcar</a><a href="/grabbit/" data-go="grabbit" style="--c:#b795ff">Grabbit</a><a href="/sleeve/" data-go="sleeve" style="--c:#ff9fb9">Sleeve</a><a href="/underpass/" data-go="underpass" style="--c:#6edca0">Underpass</a><a href="/ledger/" data-go="ledger" style="--c:#ff8650">Ledger</a><a href="/backseat/" data-go="backseat" style="--c:#8fc1ff">Backseat</a><a href="/vidsize/" data-go="vidsize" style="--c:#4fd1c0">VidSize</a><a href="/spool/" data-go="spool" style="--c:#eab34a">Spool</a><a href="/lastgig/" data-go="lastgig" style="--c:#f4796b">Lastgig</a><a href="/yardshift/" data-go="yardshift" style="--c:#ffc04d">YardShift</a></nav>
+<div class="sd"></div><div class="sd r"></div>
+<main class="pg" tabindex="-1">
+<section data-cam="0"><div><h1>YardShift</h1><p class="lead">Drag trucks onto the board and let it fill the gaps.</p><div class="row"><a class="btn go" href="#download" data-hero>Download</a></div><p class="small">Windows, Linux, Android</p></div></section>
+<section class="r" data-cam="1"><div><div class="fs"><div><h3>Starts empty</h3><p>You add your own trucks, drivers and rules.</p></div><div><h3>Fills the gaps</h3><p>It follows your rules and flags what clashes.</p></div><div><h3>Desk and phone</h3><p>They sync directly, encrypted, with no cloud.</p></div></div></div></section>
+<section class="wide" data-cam="2"><div><img class="shot" src="/night/img/yardshift-0.webp" alt="YardShift’s dispatch board" loading="lazy"><p class="small">The picture uses made-up drivers and trucks.</p></div></section>
+<section class="r" data-cam="3" id="download"><div class="pan"><h2>Get YardShift</h2><div class="dls"><a class="dl" href="https://github.com/PABLO-EXT0/YardShift/releases/latest" data-asset="^YardShift_.*_amd64\.AppImage$" data-os="linux" rel="noopener"><b>Linux</b><span>AppImage, x86_64<small></small></span></a><a class="dl" href="https://github.com/PABLO-EXT0/YardShift/releases/latest" data-asset="^YardShift_.*_amd64\.deb$" data-os="linux-deb" rel="noopener"><b>Linux .deb</b><span>Debian and Ubuntu<small></small></span></a><a class="dl" href="https://github.com/PABLO-EXT0/YardShift/releases/latest" data-asset="^YardShift_.*_x64-setup\.exe$" data-os="win" rel="noopener"><b>Windows</b><span>Installer, 64-bit<small></small></span></a><a class="dl" href="https://github.com/PABLO-EXT0/YardShift/releases/latest" data-asset="^YardShift-.*-android-arm64\.apk$" data-os="android" rel="noopener"><b>Android</b><span>APK, 64-bit ARM<small></small></span></a></div><p class="small"><a href="https://github.com/PABLO-EXT0/YardShift/releases" rel="noopener">All releases and changes</a></p><div id="faq"><details><summary>Does it come with any company data?</summary><p>No. A new install is completely empty.</p></details><details><summary>Do I need a cloud account to sync?</summary><p>No. Devices you pair with a one-time code sync directly, over your Wi-Fi or Tailscale.</p></details><details><summary>Is the source open?</summary><p>Yes, under GPL-3.0.</p></details></div><div class="row foot"><a class="btn" href="/vortexmc/" data-go="vortexmc">Next: VortexMC</a><a class="btn" href="/#islands" data-back>Back to the islands</a></div><p class="small"><a href="/orbit/">Library (Orbit)</a> installs and updates these apps. <button type="button" class="motion" data-motion>Motion on</button></p></div></section>
 </main>
-<dialog id="zoom"><button>Close ×</button><img alt=""></dialog></body>
+<header class="top"><a class="brand" href="/" data-desk>Pablo</a><div class="rt"><a class="t home" href="/" data-desk>Back to the desk</a><a class="t" href="/#islands" data-far>See every island</a></div></header>
+</div>
+<div class="load" aria-hidden="true"><i></i><i></i><i></i></div>
+</body>
 </html>
