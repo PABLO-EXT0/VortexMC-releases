@@ -7,7 +7,7 @@ export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a,
 export const V = (x, y, z) => new T.Vector3(x, y, z), C = (c) => new T.Color(c);
 export function rng(s) { return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
 
-import { APPS as LIST } from './content.js?v=223f2fa38b';
+import { APPS as LIST } from './content.js?v=8f731c6dcc';
 export const APPS = LIST.map((a, i) => ({ ...a, c: a.color, i }));
 
 /* A damped spring: set `to`, read `x`. k is stiffness, z is damping (under 1 overshoots). */
@@ -35,7 +35,7 @@ export function stage(canvas, { glow = .8, from = 1, expo = 1, vig = .35, shadow
     { t: { value: main.texture }, a: { value: mips[0][0].texture }, b: { value: mips[1][0].texture }, c: { value: mips[2][0].texture }, d: { value: mips[3][0].texture }, g: { value: glow }, e: { value: expo }, v: { value: vig }, s: { value: 0 }, dim: { value: 1 }, tint: { value: V(1, 1, 1) } });
   const full = new T.Mesh(new T.PlaneGeometry(2, 2), out), QS = new T.Scene(), qc = new T.Camera(); full.frustumCulled = false; QS.add(full);
   const draw = (m, to) => { full.material = m; R.setRenderTarget(to); R.render(QS, qc); };
-  let pr = Math.min(devicePixelRatio || 1, 2), w = 0, h = 0, dead = false, last = 0, slow = 0, n = 0;
+  let pr = Math.min(devicePixelRatio || 1, 2), w = 0, h = 0, dead = false, last = 0, slow = 0, n = 0, crawl = 0;
   const tickers = [], sizers = [];
   function size() {
     w = canvas.clientWidth || innerWidth; h = canvas.clientHeight || innerHeight; R.setPixelRatio(pr); R.setSize(w, h, false);
@@ -54,6 +54,8 @@ export function stage(canvas, { glow = .8, from = 1, expo = 1, vig = .35, shadow
     const d = ms - last; last = ms; if (d > 400) { step(.016); render(); return; }
     if (n++ > 50) { slow = mix(slow, d, .05); if (slow > 24 && pr > .8) { pr = Math.max(.75, pr * .8); slow = 12; n = 0; size(); } }
     step(Math.min(.05, d / 1000)); render();
+    /* a computer that can't keep up even at the lowest sharpness gets the still pictures */
+    crawl = pr <= .8 && slow > 110 ? crawl + d : 0; if (crawl > 5000) me.onSlow?.();
   }
   addEventListener('resize', size);
   const me = { R, S, cam, out: out.uniforms, bright: bright.uniforms, size, render, step, onTick: (f) => tickers.push(f), onSize: (f) => sizers.push(f), start() { size(); requestAnimationFrame(loop); }, get w() { return w; }, get h() { return h; },

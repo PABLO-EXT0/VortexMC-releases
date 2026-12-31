@@ -1,19 +1,23 @@
 /* Both in one. It opens as the desk at night. Pick something up, or let everything go: the room comes apart, the things
    float out over the city, and each one lands on an island made of its own stuff. Come back and the room builds itself again. */
-import { T, V, C, APPS, stage, Spring, halo, keys, clamp, mix, smooth, add, slab, cyl, std, lit, rng } from './lib.js?v=223f2fa38b';
-import { freshMat, lampLevel } from './vox.js?v=223f2fa38b';
-import { THINGS, makeRoom } from './desk.js?v=223f2fa38b';
-import { page } from './sky.js?v=223f2fa38b';
-import { LANDS } from './lands.js?v=223f2fa38b';
-const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'float.css'; document.head.append(css);
+import { T, V, C, APPS, stage, Spring, halo, keys, clamp, mix, smooth, add, slab, cyl, std, lit, rng, still } from './lib.js?v=8f731c6dcc';
+import { freshMat, lampLevel } from './vox.js?v=8f731c6dcc';
+import { THINGS, makeRoom } from './desk.js?v=8f731c6dcc';
+import { page } from './content.js?v=8f731c6dcc';
+import { wireDownloads } from './downloads.js?v=8f731c6dcc';
+const copy = (b) => { const code = b.parentElement.querySelector('code'); navigator.clipboard.writeText(code.textContent).then(() => { b.textContent = 'Copied'; }, () => { getSelection().selectAllChildren(code); b.textContent = 'Selected'; }); setTimeout(() => { b.textContent = 'Copy'; }, 2000); };
+import { LANDS } from './lands.js?v=8f731c6dcc';
 const PI = Math.PI, TAU = PI * 2, N = 12, RAD = 37, UP = 9, ang = (i) => i / N * TAU, AR = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 /* once it floats: how big the thing is, where it stands on its island, which way the island first faces */
 const SET = { vortexmc: [1, 0, 0, .5], cueform: [1.05, .02, -.1, -.1], boxcar: [1, .02, 0, .35], grabbit: [1.15, 0, -.5, .2], sleeve: [1.02, 2.35, 0, .3], underpass: [1.35, -.16, 0, .75], ledger: [1.15, .02, 0, .1], backseat: [1.35, -.12, .1, .3], vidsize: [1.02, -.02, -.1, .3], spool: [.98, .02, .1, .42], lastgig: [1, 0, -.45, .5], yardshift: [.62, .03, 0, .4] };
 const SHOTS = [[.42, .17, 16, .7, 1.25], [1.05, .26, 15, .8, -1.5], [-.55, .2, 14.5, .7, 1.5], [.16, .4, 16, .4, -1.5], [.62, .12, 10.5, 1.2, 0], [2.6, .3, 18, .6, -1.25]];
-export function start(root, go) {
-  root.classList.add('desk'); freshMat(); lampLevel.value = .62; const cv = document.createElement('canvas'); cv.className = 'sc'; root.append(cv); const st = stage(cv, { glow: .5, from: 1.25, expo: 1, vig: .46 }), { S, R, cam } = st;
-  const ui = document.createElement('div'); ui.className = 'ui'; root.append(ui); ui.innerHTML = `<div class="tag"></div><div class="hi"><h1>Things I made.</h1><p>Pick one up, or let them all float away.</p></div><div class="say"></div><div class="ar"><button data-d="-1" aria-label="Previous app">${AR('M15 5l-7 7 7 7')}</button><button data-d="1" aria-label="Next app">${AR('M9 5l7 7-7 7')}</button></div><nav class="names" aria-label="All apps">${APPS.map((a) => `<button data-go="${a.i}" style="--c:${a.c}">${a.name}</button>`).join('')}</nav><div class="sd"></div><div class="sd r"></div><div class="pg"></div><header class="top"><button class="brand" data-desk>Pablo</button><div class="rt"><button class="t home" data-desk>Back to the desk</button><button class="t" data-far>See every island</button></div></header>`;
-  const $ = (q) => ui.querySelector(q), tag = $('.tag'), pg = $('.pg'), say = $('.say'), sd = ui.querySelectorAll('.sd'), far = $('[data-far]');
+/* The page arrives with its words and links already in it (tools/build.mjs); this puts the room and the islands behind them.
+   at: { app: id or null, open: show its page, far: see every island, anchor: a section to scroll to } */
+export function start(root, at, onReady, onSlow) {
+  freshMat(); lampLevel.value = .62; const cv = document.createElement('canvas'); cv.className = 'sc'; root.prepend(cv); const st = stage(cv, { glow: .5, from: 1.25, expo: 1, vig: .46 }), { S, R, cam } = st;
+  const ui = root.querySelector('.ui');
+  const $ = (q) => ui.querySelector(q), tag = $('.tag'), pg = $('.pg'), say = $('.say'), sd = ui.querySelectorAll('.sd'), far = $('[data-far]'), home = $('.home'), names = [...ui.querySelectorAll('.names a')];
+  let shown = root.dataset.app || '', here = null, quiet = true;
   /* ---- the room, and how each piece of it leaves ---- */
   const { room, rain, steam, key, moon, lp, fill } = makeRoom(S, R); S.background = null; const rr = rng(77), bits = room.children.map((o) => ({ o, p: o.position.clone(), r: o.rotation.clone(), d: Math.abs(o.position.x) * .018 + rr() * .12 + (o.position.z < -3 ? -.12 : .06), s: [rr() - .5, rr() - .5, rr() - .5], cast: o.castShadow }));
   /* ---- the night outside ---- */
@@ -35,19 +39,33 @@ export function start(root, go) {
   const grow = (o) => { if (o.made || !LANDS[o.id]) return; o.made = LANDS[o.id](o.land); o.land.traverse((q) => { if (q.isSprite) q.raycast = () => {}; }); };
   /* ---- moving about ---- */
   const out = new Spring(0, 2.3, 1), A = new Spring(0, 9, .95), yaw = new Spring(.4, 22, .95), pit = new Spring(.18, 22, 1), dist = new Spring(17, 14, 1), side = new Spring(1.2, 16, 1), look = new Spring(.8, 20, 1), over = new Spring(0, 10, 1), pan = new Spring(0, 40, 1); let OFF = 0, t = 0, sky = false, lifted = false, open = false, cur = 0, drag = 0, dv = 0, px = 0, py = 0, hov = null, down = null, moved = 0, wait = .6;
-  const phone = () => st.w < 761, state = () => { root.classList.toggle('sky', sky); root.classList.toggle('far', lifted); root.classList.toggle('open', open); const ph = phone(); far.textContent = open ? 'Back to the islands' : lifted ? 'Back down' : ph && sky ? 'Every island' : 'See every island'; $('.home').textContent = ph ? 'Desk' : 'Back to the desk'; ui.querySelectorAll('.names button').forEach((b, i) => b.classList.toggle('on', sky && !lifted && i === cur)); tag.style.opacity = 0; hov = null; };
-  const words = () => { const a = APPS[cur]; root.style.setProperty('--c', a.c); say.className = 'say'; void say.offsetWidth; say.className = 'say in'; say.innerHTML = `<h1>${a.name}</h1><p>${a.line}</p><div class="row"><a class="btn go" href="${a.url}" target="_blank" rel="noopener">Download</a><button class="btn" data-open>Look around</button></div>`; };
-  const goTo = (i) => { i = (i + N) % N; items.forEach(grow); if (!sky && out.x < .2) { OFF = -ang(i); A.x = A.to = 0; A.v = 0; } else { let d = i - cur; if (d > N / 2) d -= N; if (d < -N / 2) d += N; if (!sky) d = i - Math.round((A.to - OFF) / TAU * N); A.to += d * TAU / N; } cur = i; sky = true; lifted = false; drag = 0; out.to = 1; F2.set(fog[i]); items[i].lift.v += 5; words(); if (open) land(); state(); };
-  const land = () => { open = true; lifted = false; pg.innerHTML = page(APPS[cur]).replace('Next island: ', 'Next: ').replace('All apps</button>', 'Back to the islands</button>'); pg.scrollTop = 0; state(); }, leave = () => { open = false; state(); }, desk = () => { sky = lifted = open = false; out.to = 0; F2.set('#2a1b45'); state(); };
+  const phone = () => st.w < 761, address = () => { const a = APPS[cur], path = open ? `/${a.id}/` : lifted ? '/#islands' : sky ? `/#${a.id}` : '/'; document.title = open ? a.title : 'Pablo’s apps'; if (path === here) return; const push = here !== null && !quiet && (open || here.length > 1 && !here.includes('#')); if (!quiet) history[push ? 'pushState' : 'replaceState'](null, '', path); here = path; }, state = () => { root.classList.toggle('sky', sky); root.classList.toggle('far', lifted); root.classList.toggle('open', open); const ph = phone(); far.textContent = open ? 'Back to the islands' : lifted ? 'Back down' : ph && sky ? 'Every island' : 'See every island'; home.textContent = ph ? 'Desk' : 'Back to the desk'; names.forEach((b, i) => b.classList.toggle('on', sky && !lifted && i === cur)); tag.style.opacity = 0; hov = null; address(); };
+  const words = () => { const a = APPS[cur]; root.style.setProperty('--c', a.c); say.className = 'say'; void say.offsetWidth; say.className = 'say in'; say.innerHTML = `<h1>${a.name}</h1><p>${a.line}</p><div class="row"><a class="btn go" href="/${a.id}/#download" data-get>Download</a><button class="btn" data-open>Look around</button></div>`; };
+  const goTo = (i) => { i = (i + N) % N; items.forEach(grow); if (!sky && out.x < .2) { OFF = -ang(i); A.x = A.to = 0; A.v = 0; } else { let d = i - cur; if (d > N / 2) d -= N; if (d < -N / 2) d += N; if (!sky) d = i - Math.round((A.to - OFF) / TAU * N); A.to += d * TAU / N; } cur = i; sky = true; lifted = false; drag = 0; out.to = 1; F2.set(fog[i]); items[i].lift.v += 5; words(); if (open) land(); else state(); };
+  const fillPage = (a) => { if (shown !== a.id) { pg.innerHTML = page(a); shown = a.id; wireDownloads(pg, a.repo); motion(); } pg.scrollTop = 0; };
+  const motion = () => { for (const b of pg.querySelectorAll('[data-motion]')) b.textContent = still ? 'Motion off' : 'Motion on'; };
+  const scrollTo = (id) => { const el = id && pg.querySelector('#' + CSS.escape(id)); if (el) { for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; pg.scrollTop = el.getBoundingClientRect().top - pg.getBoundingClientRect().top + pg.scrollTop; } };
+  const land = (anchor) => { open = true; lifted = false; fillPage(APPS[cur]); state(); scrollTo(anchor); pg.focus({ preventScroll: true }); }, leave = () => { open = false; state(); }, desk = () => { sky = lifted = open = false; out.to = 0; F2.set('#2a1b45'); state(); };
   const every = () => { if (open) return leave(); items.forEach(grow); if (!sky) { sky = lifted = true; out.to = 1; if (out.x < .2) { OFF = A.x = A.to = 0; cur = 0; } words(); } else lifted = !lifted; state(); };
   const ray = new T.Raycaster(), hit = (x, y) => { ray.setFromCamera(new T.Vector2(x / st.w * 2 - 1, 1 - y / st.h * 2), cam); const h = ray.intersectObjects(items.map((o) => o.g), true)[0]; let o = h?.object; while (o && !items.some((i) => i.g === o)) o = o.parent; return o && items.find((i) => i.g === o); };
-  const name = (o) => { if (hov === o) return; hov = o; cv.style.cursor = o ? 'pointer' : ''; if (o) { o.lift.v += 3.4; const a = APPS[o.i]; tag.innerHTML = `${a.name}<small>${a.role}</small>`; } tag.style.opacity = o ? 1 : 0; if (!sky || lifted) ui.querySelectorAll('.names button').forEach((b, i) => b.classList.toggle('on', i === o?.i)); };
+  const name = (o) => { if (hov === o) return; hov = o; cv.style.cursor = o ? 'pointer' : ''; if (o) { o.lift.v += 3.4; const a = APPS[o.i]; tag.innerHTML = `${a.name}<small>${a.role}</small>`; } tag.style.opacity = o ? 1 : 0; if (!sky || lifted) names.forEach((b, i) => b.classList.toggle('on', i === o?.i)); };
   cv.style.touchAction = 'none'; cv.onpointerdown = (e) => { down = e.clientX; moved = 0; try { cv.setPointerCapture(e.pointerId); } catch {} }; cv.onpointermove = (e) => { px = e.clientX / st.w - .5; py = e.clientY / st.h - .5; if (down !== null) { const d = e.clientX - down; moved += Math.abs(d); down = e.clientX; if (sky) { drag -= d * .008; dv = -d * .4; } else if (phone()) pan.to = clamp(pan.to - d * .022, -6.8, 6.8); } else if (!open && t > .5 && e.pointerType !== 'touch') { const o = hit(e.clientX, e.clientY) || null; name(sky && !lifted && o?.i === cur ? null : o); } }; cv.onpointerleave = () => { name(null); down = null; }; cv.onpointercancel = () => { down = null; };
   cv.onpointerup = (e) => { down = null; if (moved > 8 || open) return; const o = hit(e.clientX, e.clientY); if (o) sky && !lifted && o.i === cur ? land() : goTo(o.i); };
   let wl = 0; cv.onwheel = (e) => { e.preventDefault(); const n = performance.now(); if (!sky || n - wl < 650 || Math.abs(e.deltaY) + Math.abs(e.deltaX) < 8) return; wl = n; goTo(cur + (e.deltaY + e.deltaX > 0 ? 1 : -1)); };
   const nm = $('.names'); nm.onpointerover = (e) => { const b = e.target.closest('[data-go]'); if (b && e.pointerType !== 'touch' && (!sky || lifted)) name(items[+b.dataset.go]); }; nm.onpointerleave = () => name(null);
-  ui.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if ('go' in d) goTo(+d.go); else if ('d' in d) goTo(cur + +d.d); else if ('open' in d) land(); else if ('far' in d) every(); else if ('desk' in d) desk(); else if ('back' in d) leave(); });
+  const onClick = (e) => {
+    const b = e.target.closest('button, a[data-go], a[data-desk], a[data-far], a[data-back], a[data-get], a[data-hero]'); if (!b || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return; const d = b.dataset;
+    if ('go' in d) goTo(APPS.findIndex((a) => a.id === d.go)); else if ('d' in d) goTo(cur + +d.d); else if ('open' in d) land(); else if ('get' in d) land('download'); else if ('far' in d) every(); else if ('desk' in d) desk(); else if ('back' in d) leave();
+    else if (b.getAttribute('href') === '#download') scrollTo('download');
+    else if ('motion' in d) { try { localStorage.setItem('vmc-motion', JSON.stringify(still ? 'full' : 'calm')); } catch {} location.reload(); }
+    else if ('copy' in d) { copy(b); return; }
+    else return;
+    e.preventDefault(); if (document.activeElement === b && e.detail) b.blur();
+  };
+  ui.addEventListener('click', onClick);
   const off = keys((k) => (k === 'back' ? (open ? leave() : desk()) : sky ? goTo(cur + (k === 'next' ? 1 : -1)) : goTo(k === 'next' ? 0 : N - 1)));
+  /* Go where an address says. */
+  const to = (w) => { const i = APPS.findIndex((a) => a.id === w.app); if (w.far) { if (open) leave(); if (!sky || !lifted) every(); } else if (i < 0) { if (sky) desk(); } else { open = false; goTo(i); if (w.open) land(w.anchor); } };
   const camAt = () => { const ss = [...pg.querySelectorAll('section')], y = pg.scrollTop + pg.clientHeight * .5; let k = 0; ss.forEach((s, i) => { if (s.offsetTop <= y) k = i; }); const s = ss[k], n = ss[k + 1], one = (q) => { const c = [...SHOTS[+q.dataset.cam % 6]]; if (q.classList.contains('r')) c[4] = -Math.abs(c[4]); else if (!q.classList.contains('wide')) c[4] = Math.abs(c[4]); return c; }; if (!s) return SHOTS[0]; const a = one(s), b = n ? one(n) : a, q = smooth((clamp((y - s.offsetTop) / s.offsetHeight) - .55) / .45); return a.map((v, i) => mix(v, b[i], q)); };
   const P = V(0, 0, 0), Q = V(0, 0, 0), U = V(0, 0, 0), D = V(0, 0, 0), DT = V(0, 0, 0), ring = V(0, 0, 0), vt = V(0, 0, 0), CZ = -14, hgt = (a) => UP + Math.sin(a * 2) * 1.1;
   st.onTick((dt) => {
@@ -77,5 +95,16 @@ export function start(root, go) {
     sd[0].style.opacity = open ? clamp(side.x) : 0; sd[1].style.opacity = open ? clamp(-side.x) : 0;
     if (hov) { hov.g.getWorldPosition(vt); vt.y += sky ? 5 * (1 + ov * .6) : hov.id === 'sleeve' ? .6 : hov.id === 'vortexmc' ? 4 : hov.h * 1.75 + .75; if (!sky && hov.id === 'boxcar') vt.set(-2.4, .9, 1); vt.project(cam); tag.style.transform = `translate(${(vt.x * .5 + .5) * st.w}px,${Math.max(74, (.5 - vt.y * .5) * st.h)}px) translate(-50%,-100%)`; }
   });
-  st.start(); state(); if (go === 'islands') every(); else if (go) { goTo(Math.max(0, APPS.findIndex((a) => a.id === (go === 'page' ? 'vortexmc' : go)))); if (go === 'page') land(); } return () => { off(); st.stop(); };
+  st.size();
+  const i = APPS.findIndex((a) => a.id === at.app);
+  if (at.far) every();
+  else if (i >= 0) {
+    items.forEach(grow); cur = i; sky = true; OFF = -ang(i); out.x = out.to = 1; F.set(fog[i]); F2.set(fog[i]); words(); open = !!at.open; if (open) fillPage(APPS[i]); state();
+    for (let n = 0; n < 90; n++) st.step(.05);
+    scrollTo(at.anchor);
+  } else state();
+  if (shown) { wireDownloads(pg, APPS.find((a) => a.id === shown).repo); motion(); }
+  quiet = false; st.onSlow = onSlow;
+  st.step(.016); st.render(); st.start(); onReady();
+  return { to(w) { quiet = true; to(w); quiet = false; here = location.pathname === '/' ? '/' + location.hash : location.pathname; }, stop() { off(); ui.removeEventListener('click', onClick); st.stop(); } };
 }
