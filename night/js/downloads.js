@@ -40,12 +40,14 @@ function hero(el) {
 }
 
 export function wireDownloads(el, repo) {
+  el.dataset.repo = repo; // one box shows one app after another: a late answer must not fill the next one
   const key = 'night-dl:' + repo, kept = store.get(key);
   if (Array.isArray(kept?.rels)) { apply(el, kept.rels); if (Date.now() - kept.t < TTL) return; }
   fetch(`https://api.github.com/repos/PABLO-EXT0/${repo}/releases?per_page=30`, { headers: { Accept: 'application/vnd.github+json' } })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((all) => {
       const rels = all.map((r) => ({ tag_name: r.tag_name, draft: r.draft, prerelease: r.prerelease, published_at: r.published_at, assets: (r.assets || []).map((a) => ({ name: a.name, size: a.size, browser_download_url: a.browser_download_url })) }));
-      apply(el, rels); store.set(key, { t: Date.now(), rels });
+      if (el.dataset.repo === repo) apply(el, rels);
+      store.set(key, { t: Date.now(), rels });
     }).catch(() => {}); // blocked, offline or rate-limited
 }
