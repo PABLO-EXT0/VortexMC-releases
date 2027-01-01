@@ -1,12 +1,12 @@
 /* Both in one. It opens as the desk at night. Pick something up, or let everything go: the room comes apart, the things
    float out over the city, and each one lands on an island made of its own stuff. Come back and the room builds itself again. */
-import { T, V, C, APPS, stage, Spring, halo, keys, clamp, mix, smooth, add, slab, cyl, std, lit, rng, still } from './lib.js?v=c8243f46f4';
-import { freshMat, lampLevel } from './vox.js?v=c8243f46f4';
-import { THINGS, makeRoom } from './desk.js?v=c8243f46f4';
-import { page } from './content.js?v=c8243f46f4';
-import { wireDownloads } from './downloads.js?v=c8243f46f4';
+import { T, V, C, APPS, stage, Spring, halo, keys, clamp, mix, smooth, add, slab, cyl, std, lit, rng, still } from './lib.js?v=29e6e528cc';
+import { freshMat, lampLevel } from './vox.js?v=29e6e528cc';
+import { THINGS, makeRoom } from './desk.js?v=29e6e528cc';
+import { page } from './content.js?v=29e6e528cc';
+import { wireDownloads } from './downloads.js?v=29e6e528cc';
 const copy = (b) => { const code = b.parentElement.querySelector('code'); navigator.clipboard.writeText(code.textContent).then(() => { b.textContent = 'Copied'; }, () => { getSelection().selectAllChildren(code); b.textContent = 'Selected'; }); setTimeout(() => { b.textContent = 'Copy'; }, 2000); };
-import { LANDS, LAMPS } from './lands.js?v=c8243f46f4';
+import { LANDS, LAMPS } from './lands.js?v=29e6e528cc';
 /* How much room a thing takes, leaving out its glows, beams and rings. */
 function extent(g, id) {
   const all = new T.Box3(), one = new T.Box3(); g.updateMatrixWorld(true);

@@ -1,6 +1,6 @@
 /* The twelve islands. Each one is built around the thing its app is about. */
-import { T, add, box, lam, halo } from './lib.js?v=c8243f46f4';
-import { Vox, fall } from './vox.js?v=c8243f46f4';
+import { T, add, box, lam, halo } from './lib.js?v=29e6e528cc';
+import { Vox, fall } from './vox.js?v=29e6e528cc';
 const GR = ['#3f7a5f', '#468467', '#386f5a', '#4d8c68'], WD = ['#a5683f', '#96593a', '#b3744a', '#8a5136'], LOG = '#4a332c', WIN = '#ffb347', ST = ['#565a78', '#4b4f6c', '#62668a'];
 function house(v, x, y, z, w, h, d, { wall = WD, roof = ['#3a5c94', '#335287', '#4468a3'], trim = '#c98a4e' } = {}) {
   v.box(x - 1, y - 1, z - 1, w + 2, 1, d + 2, ST); v.box(x, y, z, w, h, d, wall); for (const [a, b] of [[x, z], [x + w - 1, z], [x, z + d - 1], [x + w - 1, z + d - 1]]) v.box(a, y, b, 1, h, 1, LOG);
