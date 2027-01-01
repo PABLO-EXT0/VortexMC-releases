@@ -55,7 +55,7 @@ ${a ? still(a === ORBIT ? 'islands' : a.id) : still('desk').replace('class="bg"'
 <div class="hi"><h1>Things I made.</h1><p>Pick one up, or let them all float away.</p></div>
 <div class="say"></div>
 <div class="ar"><button type="button" data-d="-1" aria-label="Previous app">${arrow('M15 5l-7 7 7 7')}</button><button type="button" data-d="1" aria-label="Next app">${arrow('M9 5l7 7-7 7')}</button></div>
-<nav class="names" aria-label="All apps">${APPS.map((x) => `<a href="/${x.id}/" data-go="${x.id}" style="--c:${x.color}">${x.name}</a>`).join('')}</nav>
+<nav class="names" aria-label="All apps">${APPS.map((x) => `<a href="/${x.id}/" data-go="${x.id}" style="--c:${x.color}"><b>${x.name}</b><small>${x.does}</small></a>`).join('')}</nav>
 <div class="sd"></div><div class="sd r"></div>
 <main class="pg" tabindex="-1">${a ? '\n' + page(a) + '\n' : ''}</main>
 <header class="top"><a class="brand" href="/" data-desk>Pablo</a><div class="rt"><a class="t home" href="/" data-desk>Back to the desk</a><a class="t" href="/#islands" data-far>See every island</a></div></header>
