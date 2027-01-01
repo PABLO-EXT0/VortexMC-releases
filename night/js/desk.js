@@ -1,7 +1,7 @@
 /* The room at night: the desk, the window with its rain, and every app as a real thing standing in it. */
-import { T, V, C, halo, clamp, mix, smooth, add, slab, cyl, box, bas, lit, std, pic, paint, rng, rr } from './lib.js?v=c8243f46f4';
-import { freshMat } from './vox.js?v=c8243f46f4';
-import { isle } from './isles.js?v=c8243f46f4';
+import { T, V, C, halo, clamp, mix, smooth, add, slab, cyl, box, bas, lit, std, pic, paint, rng, rr } from './lib.js?v=29e6e528cc';
+import { freshMat } from './vox.js?v=29e6e528cc';
+import { isle } from './isles.js?v=29e6e528cc';
 const PI = Math.PI;
 const crop = (u, x0, y0, x1, y1) => { const t = pic(u); t.repeat.set(x1 - x0, y1 - y0); t.offset.set(x0, 1 - y1); return t; };
 const GEL = (c, e = .55) => new T.MeshPhysicalMaterial({ color: c, roughness: .16, clearcoat: 1, clearcoatRoughness: .08, emissive: c, emissiveIntensity: e });
@@ -29,6 +29,23 @@ export function scaleGeo() {
 export const scaleMat = () => std('#fff', .28, { metalness: .45, side: T.DoubleSide, emissive: '#12072e', emissiveIntensity: 1 });
 /* the colors of the first server: turquoise on top, violet below, pink marks between */
 export const armor = (y, a = 0) => { const c = new T.Color().setRGB(.14, .08, 1).lerp(new T.Color().setRGB(0, .85, .7), smooth(.5 + y * .55)); return c.lerp(new T.Color().setRGB(1, .22, .8), clamp(Math.sin(y * 10 + Math.sin(a * 3) * 1.3) * 1.6 - .7) * .85); };
+/* The flower that holds the scale. A petal grows from the origin towards +z, cupped, violet at the root and turquoise at the
+   tip with a light vein. Three rings of them open a little further and cup higher when the app is picked. */
+function petalGeo() {
+  const U = 6, W = 10, pos = [], col = [], idx = [], c = new T.Color();
+  for (let j = 0; j <= W; j++) for (let i = 0; i <= U; i++) { const u = i / U * 2 - 1, v = j / W, w = Math.sin(PI * Math.min(1, .1 + .9 * v ** .9)) ** .55; pos.push(u * w * .5, .14 * u * u * w * (.35 + v) + .38 * v * v, v);
+    c.setRGB(.2, .09, .75).lerp(new T.Color().setRGB(0, .85, .72), smooth(v * 1.6 - .2)); if (!u && v < .85) c.lerp(new T.Color().setRGB(.75, .6, 1), .6); if (Math.abs(u) === 1 || j === W) c.lerp(new T.Color().setRGB(.2, 1, .85), .5); col.push(c.r, c.g, c.b); }
+  for (let j = 0; j < W; j++) for (let i = 0; i < U; i++) { const a = j * (U + 1) + i, b = a + U + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+/* front: the side that is looked at, where the petals lie lower so the scale stays in sight. lift: how far each ring rises. */
+export function flower(p, { y = 0, size = 1, front = 0, lift = [1.05, .7, .34] } = {}) {
+  const ps = [[7, .92, .68, 0], [8, 1.1, .74, .4], [9, 1.25, .74, .1]].flatMap(([n, len, wd, off], ring) => Array.from({ length: n }, (_, i) => ({ a: (i + off) / n * 2 * PI, len, wd, ring })));
+  const o = new T.InstancedMesh(petalGeo(), std('#fff', .34, { vertexColors: true, metalness: .25, side: T.DoubleSide, emissive: '#1d1260', emissiveIntensity: 1 }), ps.length), d = new T.Object3D(); d.rotation.order = 'YXZ'; o.frustumCulled = false; o.raycast = () => {}; o.receiveShadow = true; p.add(o);
+  let k = 0;
+  const pose = (t, dt, on) => { k += ((on ? 1 : .6) - k) * Math.min(1, dt * 3); ps.forEach((q, i) => { const low = 1 - .45 * Math.max(0, Math.cos(q.a - front)); d.position.set(0, y + (2 - q.ring) * .025 * size, 0); d.rotation.set(-(lift[q.ring] * low * (.35 + .65 * k) + .03 * Math.sin(t * 1.4 - q.ring + q.a * 2)), q.a, 0); d.scale.set(q.wd * size, q.len * size * .5, q.len * size); d.updateMatrix(); o.setMatrixAt(i, d.matrix); }); o.instanceMatrix.needsUpdate = true; };
+  pose(0, 1, false); return pose;
+}
 /* Every thing in the room: where it stands, how close you lean in, and how it is made. Each returns what it does over time. */
 export const THINGS = {
   vortexmc: [0, .02, -.7, 6.6, 1.55, (g, t0) => {
@@ -50,14 +67,14 @@ export const THINGS = {
     const st = new T.QuadraticBezierCurve3(V(-1.85, .1, 0), V(0, -.35, 0), V(1.85, .1, 0)); add(g, new T.TubeGeometry(st, 30, .014, 5), std('#e9d3b5')); const ph = [[.08, .225, .65, .475], [.68, .225, .93, .343], [.68, .355, .93, .475]].map((c, i) => { const p = st.getPoint([.17, .5, .83][i]), q = group(g, p.x, p.y, .03); add(q, slab(1.06, 1.24, .03, .04, .01), std(['#fdf3e2', '#1f8f84', '#ffb0c4'][i], .6), 0, -.68, 0); add(q, new T.PlaneGeometry(.92, .92), bas('#d8d0c8', { map: crop('/night/img/sleeve-0.webp', ...c) }), 0, -.6, .02, false); add(q, box(.08, .2, .08), std('#c98548'), 0, -.04, .02); return q; });
     return (t, dt, on) => ph.forEach((q, i) => { q.rotation.z = Math.sin(t * 1.1 + i * 1.6) * (on ? .11 : .035); }); }],
   underpass: [7.35, .62, -1.35, 5, .85, (g) => {
-    g.rotation.y = -.5; add(g, cyl(1.18, 1.3, .16, 48), std('#161226', .35, { metalness: .5 }), 0, .08, 0); const rings = [1.08, .86].map((r, i) => add(g, new T.TorusGeometry(r, .024, 8, 64).rotateX(PI / 2), lit(i ? '#a05cff' : '#2ff0d0', 2.2), 0, .18, 0, false));
+    g.rotation.y = -.5; add(g, cyl(1.18, 1.3, .16, 48), std('#161226', .35, { metalness: .5 }), 0, .08, 0); const bloom = flower(g, { y: .2, front: .5 });
     const CY = 1.38, core = add(g, new T.SphereGeometry(.8, 32, 24), std('#1a0f38', .5, { emissive: '#2a1670', emissiveIntensity: .8 }), 0, CY, 0); core.scale.y = 1.14;
     const N = 210, LOOSE = 12, o = new T.InstancedMesh(scaleGeo(), scaleMat(), N + LOOSE), cells = Array.from({ length: N }, (_, i) => { const y = 1 - 2 * (i + .5) / N, q = Math.sqrt(1 - y * y), a = i * 2.3999632, n = V(q * Math.cos(a), y, q * Math.sin(a)), taper = 1 - .1 * y, up = V(0, 1, 0).addScaledVector(n, -y).normalize(), side = V(0, 0, 0).crossVectors(up, n), at = V(n.x * .84 * taper, CY + y * .98, n.z * .84 * taper); o.setColorAt(i, armor(y, a)); return { y, m: new T.Matrix4().makeBasis(side, up, n).setPosition(at.addScaledVector(up, .13)) }; });
     const tilt = new T.Matrix4(), m = new T.Matrix4(), size = new T.Matrix4().makeScale(.3, .34, .3), d = new T.Object3D(); o.frustumCulled = false; g.add(o); o.castShadow = o.receiveShadow = true;
     const pose = (t, on) => { cells.forEach((c, i) => { const w = Math.max(0, Math.sin(t * 1.5 - c.y * 2.6)) ** 6; o.setMatrixAt(i, m.copy(c.m).multiply(tilt.makeRotationX(-(.24 + w * (on ? 1 : .6)))).multiply(size)); }); for (let i = 0; i < LOOSE; i++) { const a = i / LOOSE * 2 * PI + t * .28; d.position.set(Math.cos(a) * 1.2, CY + Math.sin(i * 2.7 + t * .7) * .75, Math.sin(a) * 1.2); d.rotation.set(t * .6 + i, t * .4 + i * 2, i); d.scale.setScalar(.17); d.updateMatrix(); o.setMatrixAt(N + i, d.matrix); } o.instanceMatrix.needsUpdate = true; };
     for (let i = 0; i < LOOSE; i++) o.setColorAt(N + i, armor(Math.sin(i * 2.7), i)); pose(0, false);
     const h = halo('#37e8e0', 4.4, .26); h.position.y = CY; g.add(h); const l = new T.PointLight('#54e6ff', 3, 6, 1.8); l.position.set(0, .9, 1.5); g.add(l);
-    return (t, dt, on) => { pose(t, on); rings.forEach((r, i) => r.material.color.set(i ? '#a05cff' : '#2ff0d0').multiplyScalar(1.1 + .35 * Math.sin(t * 2 - i * 2))); }; }],
+    return (t, dt, on) => { pose(t, on); bloom(t, dt, on); }; }],
   ledger: [-3.3, 0, 1.6, 4.6, .7, (g) => {
     g.rotation.y = .24; add(g, slab(3.9, .2, 1, .09), std('#2a1a14', .5), 0, .1, 0);
     /* the bed of sand, where the day collects in layers */
