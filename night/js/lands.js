@@ -1,6 +1,6 @@
 /* The ground each thing stands on once it floats. Every island is made of its own app's stuff: records, gel, film, cards, cloud. */
-import { T, V, C, add, slab, cyl, box, std, lit, bas, halo, rng, paint, mix, clamp } from './lib.js?v=30286cb40a';
-import { grains, trickle, scaleGeo, scaleMat, armor, glass } from './desk.js?v=30286cb40a';
+import { T, V, C, add, slab, cyl, box, std, lit, bas, halo, rng, paint, mix, clamp } from './lib.js?v=c8243f46f4';
+import { grains, trickle, scaleGeo, scaleMat, armor, glass } from './desk.js?v=c8243f46f4';
 const PI = Math.PI, TAU = PI * 2, G = (p, x = 0, y = 0, z = 0) => { const g = new T.Group(); g.position.set(x, y, z); p.add(g); return g; }, metal = (c, r = .32) => std(c, r, { metalness: .85 });
 /* a smooth lump: flat on top, tapering below. o: r, z (depth squash), h, top, side, deep, amp, pow, mat */
 function mound(p, o) {
