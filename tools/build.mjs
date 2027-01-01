@@ -34,7 +34,7 @@ function html(a) {
 <link rel="canonical" href="${SITE}${path}">
 <meta name="theme-color" content="#05060c">
 <meta name="color-scheme" content="dark">
-<link rel="icon" type="image/svg+xml" href="${a ? (a.id === 'vortexmc' ? '/img/icon.svg' : icon(a.color)) : '/img/icon.svg'}">
+<link rel="icon" type="${a && a.logo ? 'image/webp' : 'image/svg+xml'}" href="${a ? a.logo || (a.id === 'vortexmc' ? '/img/icon.svg' : icon(a.color)) : '/img/icon.svg'}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Apps by Pablo">
 <meta property="og:title" content="${esc(title)}">
