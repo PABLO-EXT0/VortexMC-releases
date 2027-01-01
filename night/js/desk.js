@@ -1,7 +1,7 @@
 /* The room at night: the desk, the window with its rain, and every app as a real thing standing in it. */
-import { T, V, C, halo, clamp, mix, smooth, add, slab, cyl, box, bas, lit, std, pic, paint, rng, rr } from './lib.js?v=56c6e79d89';
-import { freshMat } from './vox.js?v=56c6e79d89';
-import { isle } from './isles.js?v=56c6e79d89';
+import { T, V, C, halo, clamp, mix, smooth, add, slab, cyl, box, bas, lit, std, pic, paint, rng, rr } from './lib.js?v=0243230a1b';
+import { freshMat } from './vox.js?v=0243230a1b';
+import { isle } from './isles.js?v=0243230a1b';
 const PI = Math.PI;
 const crop = (u, x0, y0, x1, y1) => { const t = pic(u); t.repeat.set(x1 - x0, y1 - y0); t.offset.set(x0, 1 - y1); return t; };
 const GEL = (c, e = .55) => new T.MeshPhysicalMaterial({ color: c, roughness: .16, clearcoat: 1, clearcoatRoughness: .08, emissive: c, emissiveIntensity: e });
@@ -66,7 +66,9 @@ export const THINGS = {
 export function makeRoom(S, R) {
   { const e = new T.Scene(); e.background = C('#160c12'); const p = (c, k, w, h, x, y, z) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), bas(c, { side: T.DoubleSide })); m.material.color.multiplyScalar(k); m.position.set(x, y, z); m.lookAt(0, 0, 0); e.add(m); }; p('#ffd29a', 7, 3, 2, -4, 6, 4); p('#7d9cff', 2.4, 7, 5, 0, 3, -7); p('#ff9a6a', 1.6, 2, 5, 7, 1, 3); const g = new T.PMREMGenerator(R); S.environment = g.fromScene(e, .03).texture; S.environmentIntensity = .55; }
   const room = new T.Group(); S.add(room); const wall = std('#4a2a35', .95), WX = 4.7, WY0 = 1.35, WY1 = 7.7;
-  const wm = add(room, box(18, 30, .4), wall, -WX - 9, 8, -3.6); wm.castShadow = false; add(room, box(18, 30, .4), wall, WX + 9, 8, -3.6).castShadow = false; add(room, box(WX * 2, 4, .4), wall, 0, WY0 - 2, -3.6); add(room, box(WX * 2, 16, .4), wall, 0, WY1 + 8, -3.6);
+  /* the wall is laid in blocks, so that it comes apart in pieces and no one slab crosses the picture */
+  const brick = (x0, x1, y0, y1) => { const nx = Math.ceil((x1 - x0) / 4.8), ny = Math.ceil((y1 - y0) / 4), w = (x1 - x0) / nx, h = (y1 - y0) / ny, g = box(w, h, .4); for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) add(room, g, wall, x0 + w * (i + .5), y0 + h * (j + .5), -3.6).castShadow = false; };
+  brick(-WX - 18, -WX, -7, 23); brick(WX, WX + 18, -7, 23); brick(-WX, WX, WY0 - 4, WY0); brick(-WX, WX, WY1, 23);
   const fr = std('#2c171c', .5); for (const [w, h, x, y] of [[WX * 2 + .4, .26, 0, WY0], [WX * 2 + .4, .26, 0, WY1], [.26, WY1 - WY0, -WX, (WY0 + WY1) / 2], [.26, WY1 - WY0, WX, (WY0 + WY1) / 2], [.12, WY1 - WY0, -1.6, (WY0 + WY1) / 2], [.12, WY1 - WY0, 1.6, (WY0 + WY1) / 2]]) add(room, box(w, h, .5), fr, x, y, -3.5); add(room, slab(WX * 2 + 1, .7, .14, .05).rotateX(PI / 2), fr, 0, WY0 + .1, -3.2);
   /* The city behind the glass doesn't change, so it is painted once, sharp and blurred; only the rain is worked out live. */
   const paintCity = (bl) => { const to = new T.WebGLRenderTarget(1024, 692, { type: T.HalfFloatType, depthBuffer: false }), q = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { bl: { value: bl } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 u;uniform float bl;
