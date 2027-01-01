@@ -7,7 +7,7 @@
 //   color   what the app glows with on the map
 //   about   one sentence, which the map's search looks through too
 export const APPS = [
-  { id: 'orbit', name: 'Orbit', line: 'One app that installs the rest.', tint: ['#123a33', '#061412'],
+  { id: 'orbit', name: 'Skydock', line: 'One app that installs the rest.', tint: ['#123a33', '#061412'],
     role: 'App installer', group: 'system', color: '#ffd47d',
     about: "Install all of Pablo’s apps and keep them up to date from one place." },
   { id: 'vortexmc', name: 'VortexMC', line: 'Every loader. One vortex.', tint: ['#3a2112', '#140a05'],

@@ -105,16 +105,16 @@ export const APPS = [
 ];
 
 // Orbit installs the others, so it has a page but no island. It is drawn over the still picture only.
-export const ORBIT = { id: 'orbit', name: 'Library', color: '#ffd47d', line: 'Every app is an island over the city. Install, open and update them from one place.', repo: 'Orbit',
-  title: 'Library (Orbit): get Pablo’s apps and keep them up to date',
-  about: 'Orbit installs, opens and updates Pablo’s apps on Linux, Windows and Android.',
+export const ORBIT = { id: 'orbit', name: 'Skydock', color: '#ffd47d', logo: '/orbit/img/icon.webp', line: 'Every app is an island over the city. Install, open and update them from one place.', repo: 'Orbit',
+  title: 'Skydock: get Pablo’s apps and keep them up to date',
+  about: 'Skydock installs, opens and updates Pablo’s apps on Linux, Windows and Android.',
   systems: 'Windows, Linux, Android 7 or newer',
   points: [['Asleep until you want it', 'An app you don’t have is a grey island. Install it and it wakes up.'], ['Updates by parachute', 'A parcel drops onto the island. Update one, or all at once.'], ['Checked first', 'Every download is verified before it is installed. If something fails, the app you had stays.'], ['Your choice', 'A daily check, a question before big downloads, updating on its own, or going back a version on a PC.']],
-  shots: [img('orbit-0', 1280, 800, 'Orbit on a computer: every app is an island in a ring, with two updates waiting'), img('orbit-1', 1280, 800, 'Cueform’s island up close, with its update arriving by parachute'), img('orbit-2', 1280, 800, 'Orbit’s settings beside the islands')],
+  shots: [img('orbit-0', 1280, 800, 'Skydock on a computer: every app is an island in a ring, with two updates waiting'), img('orbit-1', 1280, 800, 'Cueform’s island up close, with its update arriving by parachute'), img('orbit-2', 1280, 800, 'Skydock’s settings beside the islands')],
   phone: [img('orbit-phone-0', 560, 1212, 'The islands on a phone'), img('orbit-phone-1', 560, 1212, 'Ledger’s island on a phone')],
-  note: 'The pictures are Orbit 0.1.20 with sample data: what is installed is made up.',
+  note: 'The pictures are Skydock 0.1.22 with sample data: what is installed is made up.',
   dl: [d('Windows', 'Installer, 64-bit', '^Orbit_.*x64-setup\\.exe$', 'win'), d('Linux', 'AppImage, x86_64', '^Orbit_.*\\.AppImage$', 'linux'), d('Linux .deb', 'Ubuntu, Debian and Mint', '^Orbit_.*\\.deb$', 'linux-deb'), d('Android', 'APK, 64-bit ARM, Android 7 or newer', '^Orbit-.*android-arm64\\.apk$', 'android')],
-  faq: [['Is Library the same as Orbit?', 'Yes. Library is the new name, and the app and its installers still say Orbit.'], ['How well is it tested?', 'This look is new. It passes automated tests, but it has not been tried on a real phone or graphics card yet.'], ['Windows or my phone warns me. What now?', 'On Windows, press More info, then Run anyway. On the phone, allow installing unknown apps; Android then asks you to confirm installs.'], ['Do I need it to use the apps?', 'No. Every app has its own page here with its own download.'], ['How does it update itself?', 'Windows, the AppImage and the phone update from inside Orbit. For the .deb, download the new one.']] };
+  faq: [['Why does the download say Orbit?', 'Orbit was the app’s name before. The files still carry it, and an Orbit you already have updates itself to Skydock.'], ['How well is it tested?', 'This look is new. It passes automated tests, but it has not been tried on a real phone or graphics card yet.'], ['Windows or my phone warns me. What now?', 'On Windows, press More info, then Run anyway. On the phone, allow installing unknown apps; Android then asks you to confirm installs.'], ['Do I need it to use the apps?', 'No. Every app has its own page here with its own download.'], ['How does it update itself?', 'Windows, the AppImage and the phone update from inside Skydock. For the .deb, download the new one.']] };
 
 export const releases = (a) => `${gh}${a.repo}/${a.releases || 'releases/latest'}`;
 const APK = `${gh}VortexMC-releases/releases/download/android-stable/VortexMC-android-arm64-v8a-latest.apk`;
@@ -129,7 +129,7 @@ const faq = (list) => list.map(([q, t]) => `<details><summary>${q}</summary><p>$
 const points = (list) => `<div class="fs">${list.map(([t, x]) => `<div><h3>${t}</h3><p>${x}</p></div>`).join('')}</div>`;
 const foot = (a) => {
   const n = APPS[(APPS.indexOf(a) + 1) % APPS.length];
-  return `<div class="row foot"><a class="btn" href="/${n.id}/" data-go="${n.id}">Next: ${n.name}</a><a class="btn" href="/#islands" data-back>Back to the islands</a></div>${a.id === 'orbit' ? '' : '<p class="small"><a href="/orbit/">Library (Orbit)</a> installs and updates these apps. <button type="button" class="motion" data-motion>Motion on</button></p>'}`;
+  return `<div class="row foot"><a class="btn" href="/${n.id}/" data-go="${n.id}">Next: ${n.name}</a><a class="btn" href="/#islands" data-back>Back to the islands</a></div>${a.id === 'orbit' ? '' : '<p class="small"><a href="/orbit/">Skydock</a> installs and updates these apps. <button type="button" class="motion" data-motion>Motion on</button></p>'}`;
 };
 const shot = (s) => `<img class="shot" src="${s.src}"${s.w ? ` width="${s.w}" height="${s.h}"` : ''} alt="${s.alt}" loading="lazy">`;
 
@@ -140,7 +140,7 @@ export function page(a) {
   if (a.id !== 'vortexmc') {
     const more = a.phone ? shots.slice(1).map((s) => `<section class="wide" data-cam="2"><div>${shot(s)}</div></section>`).join('') + `<section class="wide" data-cam="2"><div><h2>On your phone</h2><div class="tallrow phones">${a.phone.map(shot).join('')}</div></div></section>` : '';
     const pics = !shots.length ? '' : a.tall ? `<section data-cam="2"><div><div class="tallrow">${shots.map(shot).join('')}</div>${note}</div></section>` : `<section class="wide" data-cam="2"><div>${shot(shots[0])}${note}</div></section>`;
-    return `<section data-cam="0"><div><h1>${a.name}</h1><p class="lead">${a.line}</p><div class="row"><a class="btn go" href="#download" data-hero>Download</a></div><p class="small">${a.systems}</p></div></section>
+    return `<section data-cam="0"><div>${a.logo ? `<img class="logo" src="${a.logo}" width="96" height="96" alt="">` : ''}<h1>${a.name}</h1><p class="lead">${a.line}</p><div class="row"><a class="btn go" href="#download" data-hero>Download</a></div><p class="small">${a.systems}</p></div></section>
 <section class="r" data-cam="1"><div>${points(a.points)}</div></section>
 ${pics}${more}
 <section class="r" data-cam="3" id="download"><div class="pan"><h2>Get ${a.name}</h2><div class="dls">${a.dl.map((x) => link(a, x)).join('')}</div><p class="small"><a href="${gh}${a.repo}/releases" rel="noopener">All releases and changes</a></p><div id="faq">${faq(a.faq)}</div>${foot(a)}</div></section>`;
