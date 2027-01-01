@@ -1,12 +1,12 @@
 /* Both in one. It opens as the desk at night. Pick something up, or let everything go: the room comes apart, the things
    float out over the city, and each one lands on an island made of its own stuff. Come back and the room builds itself again. */
-import { T, V, C, APPS, stage, Spring, halo, keys, clamp, mix, smooth, add, slab, cyl, std, lit, rng, still } from './lib.js?v=a0c088c248';
-import { freshMat, lampLevel } from './vox.js?v=a0c088c248';
-import { THINGS, makeRoom } from './desk.js?v=a0c088c248';
-import { page } from './content.js?v=a0c088c248';
-import { wireDownloads } from './downloads.js?v=a0c088c248';
+import { T, V, C, APPS, stage, Spring, halo, keys, clamp, mix, smooth, add, slab, cyl, std, lit, rng, still } from './lib.js?v=30286cb40a';
+import { freshMat, lampLevel } from './vox.js?v=30286cb40a';
+import { THINGS, makeRoom } from './desk.js?v=30286cb40a';
+import { page } from './content.js?v=30286cb40a';
+import { wireDownloads } from './downloads.js?v=30286cb40a';
 const copy = (b) => { const code = b.parentElement.querySelector('code'); navigator.clipboard.writeText(code.textContent).then(() => { b.textContent = 'Copied'; }, () => { getSelection().selectAllChildren(code); b.textContent = 'Selected'; }); setTimeout(() => { b.textContent = 'Copy'; }, 2000); };
-import { LANDS, LAMPS } from './lands.js?v=a0c088c248';
+import { LANDS, LAMPS } from './lands.js?v=30286cb40a';
 /* How much room a thing takes, leaving out its glows, beams and rings. */
 function extent(g, id) {
   const all = new T.Box3(), one = new T.Box3(); g.updateMatrixWorld(true);
@@ -26,7 +26,7 @@ function clouds() {
   const t = new T.DataTexture(d, N, N); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t;
 }
 /* once it floats: how big the thing is, where it stands on its island, which way the island first faces */
-const SET = { vortexmc: [1, 0, 0, .5], cueform: [1.05, .02, -.1, -.1], boxcar: [1, .02, 0, .35], grabbit: [1.15, 0, -.5, .2], sleeve: [1.02, 2.35, 0, .3], underpass: [1.35, -.16, 0, .75], ledger: [1.15, .02, 0, .1], backseat: [1.35, -.12, .1, .3], vidsize: [1.02, -.02, -.1, .3], spool: [.98, .02, .1, .42], lastgig: [1, 0, -.45, .5], yardshift: [.62, .03, 0, .4] };
+const SET = { vortexmc: [1, 0, 0, .5], cueform: [1.05, .02, -.1, -.1], boxcar: [1, .02, 0, .35], grabbit: [1.15, 0, -.5, .2], sleeve: [1.02, 2.35, 0, .3], underpass: [1.05, 0, 0, .75], ledger: [1.15, .02, 0, .1], backseat: [1.35, -.12, .1, .3], vidsize: [1.02, -.02, -.1, .3], spool: [.98, .02, .1, .42], lastgig: [1, 0, -.45, .5], yardshift: [.62, .03, 0, .4] };
 const SHOTS = [[.42, .17, 16, .7, 1.25], [1.05, .26, 15, .8, -1.5], [-.55, .2, 14.5, .7, 1.5], [.16, .4, 16, .4, -1.5], [.62, .12, 10.5, 1.2, 0], [2.6, .3, 18, .6, -1.25]];
 /* The page arrives with its words and links already in it (tools/build.mjs); this puts the room and the islands behind them.
    at: { app: id or null, open: show its page, far: see every island, anchor: a section to scroll to } */
