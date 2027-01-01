@@ -63,5 +63,5 @@ body,canvas.sc,.bg{position:fixed;inset:0;width:100%;height:100%}canvas.sc{displ
 .float:not(.live):not(.sky) .names a,.float.stills.islands .names a{display:flex;flex-direction:column;justify-content:center;text-align:center;border-radius:18px;padding:6px 8px;overflow:hidden}
 .float:not(.live):not(.sky) .hi,.float.stills .hi{display:none}
 @media(max-width:760px){.desk .names b{font-size:15px}.desk .names small{font-size:12px}.float.live:not(.sky) .hi{display:none}.float.live:not(.sky) .names a{padding:5px 3px}.float:not(.live):not(.sky) .names,.float.stills.islands .names{grid-template-columns:repeat(2,1fr)}.float.sky .names b{font-size:14px}}
-@media(max-height:520px) and (min-width:600px){.desk .names small{display:none}.float:not(.live):not(.sky) .names{grid-template-columns:repeat(4,1fr)}}
+@media(max-height:520px) and (min-width:600px){.desk .names small{font-size:11px}.desk .names b{font-size:15px}.float:not(.live):not(.sky) .names{grid-template-columns:repeat(4,1fr)}}
 .float:not(.live):not(.sky) .bg.at-desk{filter:brightness(.55)}
