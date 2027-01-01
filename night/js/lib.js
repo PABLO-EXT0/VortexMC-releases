@@ -7,7 +7,7 @@ export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a,
 export const V = (x, y, z) => new T.Vector3(x, y, z), C = (c) => new T.Color(c);
 export function rng(s) { return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
 
-import { APPS as LIST } from './content.js?v=a793a04059';
+import { APPS as LIST } from './content.js?v=a0c088c248';
 export const APPS = LIST.map((a, i) => ({ ...a, c: a.color, i }));
 
 /* A damped spring: set `to`, read `x`. k is stiffness, z is damping (under 1 overshoots). */
@@ -36,8 +36,8 @@ export function stage(canvas, { glow = .8, from = 1, expo = 1, vig = .35, shadow
   const full = new T.Mesh(new T.PlaneGeometry(2, 2), out), QS = new T.Scene(), qc = new T.Camera(); full.frustumCulled = false; QS.add(full);
   const draw = (m, to) => { full.material = m; R.setRenderTarget(to); R.render(QS, qc); };
   /* Never draw more dots than a middling graphics card can fill at full speed, however sharp the screen is. */
-  const budget = matchMedia('(pointer: coarse)').matches ? 1.3e6 : 2.3e6;
-  let pr = Math.min(devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(budget / (innerWidth * innerHeight)))), w = 0, h = 0, dead = false, last = 0, slow = 0, n = 0, crawl = 0, tried = null, held = false;
+  const budget = matchMedia('(pointer: coarse)').matches ? 1.3e6 : 1.7e6;
+  let pr = Math.min(devicePixelRatio || 1, 2, Math.max(.85, Math.sqrt(budget / (innerWidth * innerHeight)))), w = 0, h = 0, dead = false, last = 0, slow = 0, n = 0, crawl = 0, tried = null, held = false;
   const tickers = [], sizers = [];
   function size() {
     w = canvas.clientWidth || innerWidth; h = canvas.clientHeight || innerHeight; R.setPixelRatio(pr); R.setSize(w, h, false);
@@ -58,7 +58,7 @@ export function stage(canvas, { glow = .8, from = 1, expo = 1, vig = .35, shadow
     if (dead) return; requestAnimationFrame(loop); if (window.frozen) return;
     const d = ms - last; last = ms; if (d > 400) { step(.016); render(); return; }
     if (n++ > 50) {
-      slow = slow ? mix(slow, d, .05) : d;
+      slow = slow ? mix(slow, Math.min(d, 100), .05) : Math.min(d, 100);
       /* Drawing less sharply only helps if the card was the limit. If a step down bought nothing (a browser held to 30 frames
          to save power, say), go back up and leave it. */
       if (tried && n > 90) { if (slow > tried.slow * .9) { pr = tried.pr; size(); held = true; } tried = null; n = 51; }
@@ -82,6 +82,7 @@ export function stage(canvas, { glow = .8, from = 1, expo = 1, vig = .35, shadow
     was.forEach(([q, v, c]) => { q.visible = v; q.frustumCulled = c; });
   };
   /* start judging the frame rate afresh, so getting ready doesn't count against it */
+  let sharpPr = pr; me.sharp = (on) => { if (on) pr = sharpPr; else { sharpPr = pr; pr = .2; } size(); };
   me.settle = () => { n = 0; slow = 0; tried = null; };
   window.stageNow = me; return me;
 }

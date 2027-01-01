@@ -1,12 +1,12 @@
 /* Both in one. It opens as the desk at night. Pick something up, or let everything go: the room comes apart, the things
    float out over the city, and each one lands on an island made of its own stuff. Come back and the room builds itself again. */
-import { T, V, C, APPS, stage, Spring, halo, keys, clamp, mix, smooth, add, slab, cyl, std, lit, rng, still } from './lib.js?v=a793a04059';
-import { freshMat, lampLevel } from './vox.js?v=a793a04059';
-import { THINGS, makeRoom } from './desk.js?v=a793a04059';
-import { page } from './content.js?v=a793a04059';
-import { wireDownloads } from './downloads.js?v=a793a04059';
+import { T, V, C, APPS, stage, Spring, halo, keys, clamp, mix, smooth, add, slab, cyl, std, lit, rng, still } from './lib.js?v=a0c088c248';
+import { freshMat, lampLevel } from './vox.js?v=a0c088c248';
+import { THINGS, makeRoom } from './desk.js?v=a0c088c248';
+import { page } from './content.js?v=a0c088c248';
+import { wireDownloads } from './downloads.js?v=a0c088c248';
 const copy = (b) => { const code = b.parentElement.querySelector('code'); navigator.clipboard.writeText(code.textContent).then(() => { b.textContent = 'Copied'; }, () => { getSelection().selectAllChildren(code); b.textContent = 'Selected'; }); setTimeout(() => { b.textContent = 'Copy'; }, 2000); };
-import { LANDS, LAMPS } from './lands.js?v=a793a04059';
+import { LANDS, LAMPS } from './lands.js?v=a0c088c248';
 /* How much room a thing takes, leaving out its glows, beams and rings. */
 function extent(g, id) {
   const all = new T.Box3(), one = new T.Box3(); g.updateMatrixWorld(true);
@@ -99,12 +99,15 @@ export function start(root, at, onReady, onSlow) {
   const to = (w) => { const i = APPS.findIndex((a) => a.id === w.app); if (w.far) { if (open) leave(); if (!sky || !lifted) every(); } else if (i < 0) { if (sky) desk(); } else { open = false; goTo(i); if (w.open) land(w.anchor); } };
   const camAt = () => { const ss = [...pg.querySelectorAll('section')], y = pg.scrollTop + pg.clientHeight * .5; let k = 0; ss.forEach((s, i) => { if (s.offsetTop <= y) k = i; }); const s = ss[k], n = ss[k + 1], one = (q) => { const c = [...SHOTS[+q.dataset.cam % 6]]; if (q.classList.contains('r')) c[4] = -Math.abs(c[4]); else if (!q.classList.contains('wide')) c[4] = Math.abs(c[4]); return c; }; if (!s) return SHOTS[0]; const a = one(s), b = n ? one(n) : a, q = smooth((clamp((y - s.offsetTop) / s.offsetHeight) - .55) / .45); return a.map((v, i) => mix(v, b[i], q)); };
   const P = V(0, 0, 0), Q = V(0, 0, 0), U = V(0, 0, 0), D = V(0, 0, 0), DT = V(0, 0, 0), ring = V(0, 0, 0), vt = V(0, 0, 0), CZ = -14, hgt = (a) => UP + Math.sin(a * 2) * 1.1;
+  /* A light that is off still costs every dot on the screen, so it is taken out: the room's lamps among the islands, the
+     islands' sun at the desk. Each mix of lights has its own shaders, all compiled before the room is shown. */
+  const lights = (desk, sky) => { L0.forEach(([l]) => { l.visible = desk; }); sun.visible = warm.visible = sky; };
   st.onTick((dt) => {
     t += dt; const e = out.step(dt), tall = phone(); [A, yaw, pit, dist, side, look, over].forEach((s) => s.step(dt)); const ov = over.x, sq = tall ? mix(1, .66, ov) : 1;
     F.lerp(F2, 1 - Math.exp(-dt * 1.8)); S.fog.color.copy(F).multiplyScalar(1.15); dome.material.uniforms.t.value = sea.uniforms.t.value = t; sea.uniforms.k.value = smooth(e * 2.2); seas.forEach((m) => { m.visible = e > .002; }); rain.uniforms.t.value = t; rain.uniforms.m.value.set(-px, py);
     /* the room comes apart from the outside in, and drops into the clouds */
     room.visible = e < .985; if (room.visible) bits.forEach((b) => { const k = clamp(e * 1.9 - Math.max(0, b.d)), s = k * k; b.o.visible = k < 1 && !b.off; b.o.position.set(b.p.x * (1 + k * .55), b.p.y + 1.6 * Math.sin(Math.min(1, k * 2.2) * PI) * .3 - s * 30, b.p.z + (b.p.z < -3 ? -14 : 5) * s); b.o.rotation.set(b.r.x + b.s[0] * s * 3.4, b.r.y + b.s[1] * s * 2.4, b.r.z + b.s[2] * s * 3); });
-    L0.forEach(([l, v]) => { l.intensity = v * (1 - smooth(e * 1.6)); }); const so = smooth(e * 1.5 - .25); sun.intensity = 3.1 * so; warm.intensity = 2.4 * so;
+    L0.forEach(([l, v]) => { l.intensity = v * (1 - smooth(e * 1.6)); }); const so = smooth(e * 1.5 - .25); lights(e < .625, so > 0); sun.intensity = 3.1 * so; warm.intensity = 2.4 * so;
     items.forEach((o) => { const d = Math.abs(o.i - cur), n = Math.min(d, N - d), k = smooth(clamp(e * 1.5 - n * .045)), [s, y, z, vy] = o.set, a = o.a + OFF, f = o === hov; ring.set(Math.sin(a) * RAD * sq, hgt(a) + Math.sin(t * .55 + o.i * 1.7) * .22, CZ + Math.cos(a) * RAD * sq); o.lift.to = f && k < .5 ? .2 : 0; const lf = o.lift.step(dt);
       o.g.position.lerpVectors(o.base, ring, k); o.g.rotation.x = o.id === 'boxcar' ? .5 * (1 - k) : 0; if (o.id === 'boxcar') o.inner.userData.desk = 1 - k; o.g.position.y += Math.sin(k * PI) * 5 + (k > .5 ? lf * .6 : Math.max(0, lf)); o.g.rotation.y = k * a; o.g.scale.setScalar(mix(o.size, o.id === "boxcar" ? 1.1 : 1.32, k) * (1 + ov * (tall ? .25 : .75))); const near = k < .02 || n < 3 || lifted || ov > .05; if (near) { o.tick(t, dt, f || (o.i === cur && sky)); if (k > 0) o.made?.(t, dt); }
       const b = smooth((k - .3) / .6), bb = b * (1 + .12 * Math.sin(b * PI)); o.land.visible = b > .001; o.land.scale.set(bb, bb * bb, bb); if (o.lamp) { const { l, p, at } = o.lamp; l.intensity = p * b; l.position.set(at.x * bb, at.y * bb * bb, at.z * bb); } o.inner.position.set(0, y * b, z * b); o.inner.scale.setScalar(mix(1, s, b)); o.inner.rotation.y = 0;
@@ -140,10 +143,13 @@ export function start(root, at, onReady, onSlow) {
      compile their materials, then draw each part once so it is all uploaded. No flight then has to stop for any of it.
      Anyone who picks something before that is done gets the rest at once. */
   let busy = false, ready = false;
-  const jobs = [...items.map((o) => () => grow(o)), () => { busy = true; const done = () => { busy = false; }; st.compile().then(done, done); }, ...[room, disc, dome, ...seas, ...items.map((o) => o.g)].map((q) => () => st.prime(q))];
-  const show = () => { if (ready) return; ready = true; st.settle(); onReady(); };
+  const compile = (desk, sky) => () => { busy = true; lights(desk, sky); const done = () => { busy = false; }; st.compile().then(done, done); };
+  const jobs = [...items.map((o) => () => grow(o)), compile(true, false), compile(true, true), compile(false, true), ...[room, disc, dome, ...seas, ...items.map((o) => o.g)].map((q) => () => st.prime(q))];
+  const show = () => { if (ready) return; ready = true; st.sharp(true); st.settle(); onReady(); };
   st.onTick(() => { if (!busy && jobs.length) jobs.shift()(); else if (!busy) show(); });
   ui.addEventListener('click', show, { once: true }); setTimeout(show, 6000);
+  /* nobody sees these frames, so draw them tiny */
+  st.sharp(false);
   st.start();
   return { to(w) { quiet = true; to(w); quiet = false; here = location.pathname === '/' ? '/' + location.hash : location.pathname; }, stop() { off(); ui.removeEventListener('click', onClick); st.stop(); } };
 }
