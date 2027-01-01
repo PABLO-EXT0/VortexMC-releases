@@ -1,12 +1,12 @@
 /* Both in one. It opens as the desk at night. Pick something up, or let everything go: the room comes apart, the things
    float out over the city, and each one lands on an island made of its own stuff. Come back and the room builds itself again. */
-import { T, V, C, APPS, stage, Spring, halo, keys, clamp, mix, smooth, add, slab, cyl, std, lit, rng, still } from './lib.js?v=9298d032f5';
-import { freshMat, lampLevel } from './vox.js?v=9298d032f5';
-import { THINGS, makeRoom } from './desk.js?v=9298d032f5';
-import { page } from './content.js?v=9298d032f5';
-import { wireDownloads } from './downloads.js?v=9298d032f5';
+import { T, V, C, APPS, stage, Spring, halo, keys, clamp, mix, smooth, add, slab, cyl, std, lit, rng, still } from './lib.js?v=a793a04059';
+import { freshMat, lampLevel } from './vox.js?v=a793a04059';
+import { THINGS, makeRoom } from './desk.js?v=a793a04059';
+import { page } from './content.js?v=a793a04059';
+import { wireDownloads } from './downloads.js?v=a793a04059';
 const copy = (b) => { const code = b.parentElement.querySelector('code'); navigator.clipboard.writeText(code.textContent).then(() => { b.textContent = 'Copied'; }, () => { getSelection().selectAllChildren(code); b.textContent = 'Selected'; }); setTimeout(() => { b.textContent = 'Copy'; }, 2000); };
-import { LANDS, LAMPS } from './lands.js?v=9298d032f5';
+import { LANDS, LAMPS } from './lands.js?v=a793a04059';
 /* How much room a thing takes, leaving out its glows, beams and rings. */
 function extent(g, id) {
   const all = new T.Box3(), one = new T.Box3(); g.updateMatrixWorld(true);
@@ -136,11 +136,14 @@ export function start(root, at, onReady, onSlow) {
   if (shown) { wireDownloads(pg, APPS.find((a) => a.id === shown).repo); motion(); }
   quiet = false; st.onSlow = onSlow;
   st.step(.016); st.render();
-  /* Get what is off the desk ready while nothing is moving, a little each frame: build the islands, have the graphics card
-     compile their materials, then draw each part once so it is all uploaded before the first flight. */
-  let busy = false;
-  const jobs = [...items.map((o) => () => grow(o)), () => { busy = true; const done = () => { busy = false; }; st.compile().then(done, done); }, ...[room, disc, ...items.map((o) => o.g)].map((q) => () => st.prime(q))];
-  st.onTick(() => { if (!busy && jobs.length) { jobs.shift()(); if (!jobs.length) st.settle(); } });
-  st.start(); onReady();
+  /* Get everything ready before the room is shown, behind the still picture: build the islands, have the graphics card
+     compile their materials, then draw each part once so it is all uploaded. No flight then has to stop for any of it.
+     Anyone who picks something before that is done gets the rest at once. */
+  let busy = false, ready = false;
+  const jobs = [...items.map((o) => () => grow(o)), () => { busy = true; const done = () => { busy = false; }; st.compile().then(done, done); }, ...[room, disc, dome, ...seas, ...items.map((o) => o.g)].map((q) => () => st.prime(q))];
+  const show = () => { if (ready) return; ready = true; st.settle(); onReady(); };
+  st.onTick(() => { if (!busy && jobs.length) jobs.shift()(); else if (!busy) show(); });
+  ui.addEventListener('click', show, { once: true }); setTimeout(show, 6000);
+  st.start();
   return { to(w) { quiet = true; to(w); quiet = false; here = location.pathname === '/' ? '/' + location.hash : location.pathname; }, stop() { off(); ui.removeEventListener('click', onClick); st.stop(); } };
 }

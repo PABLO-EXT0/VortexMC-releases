@@ -1,7 +1,7 @@
 // Every page works as plain HTML over a still picture. Where the browser can, this swaps the picture for the 3D room and
 // islands. ?stills keeps the pictures; ?3d keeps the 3D on a slow computer.
-import { wireDownloads } from './downloads.js?v=9298d032f5';
-import { APPS, ORBIT } from './content.js?v=9298d032f5';
+import { wireDownloads } from './downloads.js?v=a793a04059';
+import { APPS, ORBIT } from './content.js?v=a793a04059';
 
 const root = document.body, app = root.dataset.app || '', q = new URLSearchParams(location.search);
 const ids = APPS.map((a) => a.id);
@@ -40,7 +40,7 @@ const gaveUp = () => { try { return sessionStorage.getItem('night-stills') === '
 async function live() {
   const fail = (why) => { console.warn('3D is off:', why); try { sessionStorage.setItem('night-stills', '1'); } catch { return; } location.reload(); };
   try {
-    const [{ start }] = await Promise.all([import('./float.js?v=9298d032f5'), document.fonts.load('900 40px Figtree').catch(() => {})]);
+    const [{ start }] = await Promise.all([import('./float.js?v=a793a04059'), document.fonts.load('900 40px Figtree').catch(() => {})]);
     const scene = start(root, where(), () => { root.classList.remove('loading'); root.classList.add('live'); }, () => { if (!q.has('3d')) fail('too slow'); });
     addEventListener('popstate', () => { if (!old()) scene.to(where()); });
     document.querySelector('canvas.sc').addEventListener('webglcontextlost', () => { if (document.visibilityState === 'visible') fail('lost'); });
